@@ -1,0 +1,261 @@
+[Prof] FPS 60.9  frame 16.4ms | Present 15.17 Engine 0.44 Update 0.36 EngUI 0.31 EngShadow 0.05 EngTrans 0.03 EngPost 0.03 ImGui 0.03 Visual 0.02 EngOpaque 0.01 Clouds 0.01 Render 0.00
+[Prof] draws: shadow 1  opaque 3  trans 62 (inst 62)  ui 1
+[Prof] ui:
+[Prof] FPS 62.2  frame 16.1ms | Present 14.72 Engine 0.78 EngUI 0.66 Update 0.33 EngShadow 0.05 EngTrans 0.03 EngPost 0.03 Visual 0.02 ImGui 0.01 EngOpaque 0.01 Clouds 0.01 Render 0.00
+[Prof] draws: shadow 1  opaque 3  trans 65 (inst 65)  ui 1
+[Prof] ui:
+[Prof] FPS 62.2  frame 16.1ms | Present 14.55 Engine 0.96 EngUI 0.85 Update 0.34 EngShadow 0.04 EngTrans 0.03 EngPost 0.03 Visual 0.02 ImGui 0.01 EngOpaque 0.01 Clouds 0.01 Render 0.00
+[Prof] draws: shadow 1  opaque 3  trans 67 (inst 67)  ui 1
+[Prof] ui:
+[Prof] FPS 23.1  frame 43.3ms | Update 28.23 Present 13.88 Engine 0.95 EngUI 0.83 EngShadow 0.04 EngTrans 0.03 EngPost 0.03 Visual 0.02 EngOpaque 0.01 ImGui 0.01 Clouds 0.01 Render 0.00
+[Prof] draws: shadow 1  opaque 3  trans 65 (inst 65)  ui 1
+[Prof] ui:
+[Prof] FPS 59.4  frame 16.8ms | Present 15.13 Engine 1.21 EngUI 1.11 Update 0.29 EngShadow 0.04 EngPost 0.03 Visual 0.02 EngTrans 0.02 ImGui 0.01 EngOpaque 0.01 Clouds 0.00 Render 0.00
+[Prof] draws: shadow 0  opaque 2  trans 33 (inst 33)  ui 1
+[Prof] ui:
+[Prof] FPS 62.4  frame 16.0ms | Present 14.32 Engine 1.24 EngUI 1.15 Update 0.29 EngShadow 0.04 EngPost 0.03 Visual 0.02 EngTrans 0.02 ImGui 0.01 EngOpaque 0.01 Clouds 0.00 Render 0.00
+[Prof] draws: shadow 0  opaque 2  trans 30 (inst 30)  ui 1
+[Prof] ui:
+[Prof] FPS 62.3  frame 16.1ms | Present 14.28 Engine 1.28 EngUI 1.19 Update 0.29 EngShadow 0.04 EngPost 0.03 Visual 0.02 EngTrans 0.01 ImGui 0.01 EngOpaque 0.01 Clouds 0.00 Render 0.00
+[Prof] draws: shadow 0  opaque 2  trans 28 (inst 28)  ui 1
+[Prof] ui:
+[Prof] FPS 3.6  frame 275.6ms | Update 214.96 Present 58.98 Engine 1.40 EngUI 1.31 EngShadow 0.04 EngPost 0.03 Visual 0.01 EngTrans 0.01 ImGui 0.01 EngOpaque 0.01 Clouds 0.00 Render 0.00
+[Prof] draws: shadow 0  opaque 2  trans 24 (inst 24)  ui 1
+[Prof] ui:
+[Prof] FPS 50.2  frame 19.9ms | Present 9.89 Engine 5.14 EngUI 5.04 Update 4.61 EngShadow 0.06 EngPost 0.04 ImGui 0.02 EngOpaque 0.01 Render 0.00 Missile 0.00 EngTrans 0.00 Aircraft 0.00
+[Prof] draws: shadow 3  opaque 3  trans 0 (inst 0)  ui 1
+[Prof] ui:
+[Prof] FPS 60.7  frame 16.5ms | Present 11.36 Engine 4.55 EngUI 4.45 Update 0.33 UiHud 0.09 UiGuide 0.08 UiAltimeter 0.07 UiMinimap 0.06 UiTimer 0.06 EngShadow 0.05 EngPost 0.03 ImGui 0.01 EngOpaque 0.01 Render 0.01 EngTrans 0.00 Aircraft 0.00 Sound 0.00 Hud 0.00 Visual 0.00 Clouds 0.00 Minimap 0.00 Missile 0.00 OtherUI 0.00 Terrain 0.00 UiRadio 0.00 Particles 0.00
+[Prof] draws: shadow 3  opaque 3  trans 4 (inst 4)  ui 1
+[Prof] ui: | Hud txt 1 ch 34 rect 1 batch 0 | Minimap txt 0 ch 1 rect 0 batch 0 | Guide txt 0 ch 15 rect 0 batch 0 | Altimeter txt 0 ch 3 rect 1 batch 0 | Timer txt 0 ch 4 rect 0 batch 0 | Radio txt 0 ch 0 rect 0 batch 0
+[Prof] FPS 61.5  frame 16.3ms | Present 11.84 Engine 3.65 EngUI 3.50 UiHud 0.89 UiMinimap 0.69 UiGuide 0.68 UiTimer 0.63 UiAltimeter 0.62 Update 0.45 Render 0.10 Aircraft 0.07 EngShadow 0.05 Hud 0.05 EngTrans 0.04 EngPost 0.04 Sound 0.04 Visual 0.03 Clouds 0.03 Minimap 0.02 EngOpaque 0.02 OtherUI 0.02 ImGui 0.01 Particles 0.00 Terrain 0.00 UiRadio 0.00 Missile 0.00
+[Prof] draws: shadow 3  opaque 5  trans 82 (inst 154)  ui 6
+[Prof] ui: | Hud txt 12 ch 700 rect 22 batch 1 | Minimap txt 1 ch 11 rect 6 batch 1 | Guide txt 9 ch 305 rect 9 batch 1 | Altimeter txt 3 ch 60 rect 19 batch 1 | Timer txt 2 ch 85 rect 0 batch 1 | Radio txt 0 ch 0 rect 0 batch 0
+[Prof] FPS 62.2  frame 16.1ms | Present 13.35 Engine 1.91 EngUI 1.78 UiHud 0.57 Update 0.50 UiMinimap 0.35 UiGuide 0.33 UiAltimeter 0.29 UiTimer 0.25 Render 0.09 Aircraft 0.06 EngShadow 0.05 Hud 0.04 EngTrans 0.04 Sound 0.03 EngPost 0.03 Visual 0.03 Clouds 0.02 OtherUI 0.02 Minimap 0.02 EngOpaque 0.01 ImGui 0.01 Particles 0.01 Terrain 0.00 UiRadio 0.00 Missile 0.00
+[Prof] draws: shadow 3  opaque 5  trans 82 (inst 183)  ui 6
+[Prof] ui: | Hud txt 12 ch 700 rect 22 batch 1 | Minimap txt 1 ch 11 rect 6 batch 1 | Guide txt 9 ch 305 rect 9 batch 1 | Altimeter txt 3 ch 60 rect 18 batch 1 | Timer txt 2 ch 85 rect 0 batch 1 | Radio txt 0 ch 0 rect 0 batch 0
+[Prof] FPS 61.9  frame 16.2ms | Present 10.16 Engine 4.92 EngUI 4.76 UiHud 1.42 UiMinimap 0.83 UiGuide 0.77 UiTimer 0.70 UiAltimeter 0.68 Update 0.63 UiRadio 0.36 Render 0.13 Aircraft 0.08 EngShadow 0.06 Hud 0.06 EngTrans 0.05 Sound 0.04 Visual 0.04 EngPost 0.04 Clouds 0.03 OtherUI 0.03 Minimap 0.02 ImGui 0.02 EngOpaque 0.01 Particles 0.01 Terrain 0.00 Missile 0.00
+[Prof] draws: shadow 3  opaque 5  trans 82 (inst 218)  ui 6
+[Prof] ui: | Hud txt 12 ch 700 rect 22 batch 1 | Minimap txt 1 ch 11 rect 6 batch 1 | Guide txt 9 ch 305 rect 9 batch 1 | Altimeter txt 3 ch 60 rect 18 batch 1 | Timer txt 2 ch 85 rect 0 batch 1 | Radio txt 1 ch 90 rect 1 batch 1
+[Prof] FPS 61.8  frame 16.2ms | Present 13.06 Engine 2.21 EngUI 2.07 UiHud 0.60 Update 0.48 UiMinimap 0.35 UiGuide 0.31 UiAltimeter 0.29 UiRadio 0.26 UiTimer 0.26 Render 0.10 Aircraft 0.06 EngShadow 0.05 Hud 0.04 EngTrans 0.04 EngPost 0.03 Sound 0.03 Visual 0.03 Clouds 0.02 OtherUI 0.02 Minimap 0.02 EngOpaque 0.01 ImGui 0.01 Particles 0.01 Terrain 0.00 Missile 0.00
+[Prof] draws: shadow 3  opaque 5  trans 82 (inst 244)  ui 6
+[Prof] ui: | Hud txt 12 ch 700 rect 22 batch 1 | Minimap txt 1 ch 11 rect 6 batch 1 | Guide txt 9 ch 305 rect 9 batch 1 | Altimeter txt 3 ch 60 rect 18 batch 1 | Timer txt 2 ch 85 rect 0 batch 1 | Radio txt 2 ch 155 rect 1 batch 1
+[Prof] FPS 61.9  frame 16.1ms | Present 10.80 Engine 4.38 EngUI 4.22 UiHud 1.02 UiMinimap 0.75 UiAltimeter 0.66 UiGuide 0.64 UiRadio 0.58 UiTimer 0.57 Update 0.56 Render 0.13 Aircraft 0.07 EngShadow 0.06 Hud 0.05 EngTrans 0.05 OtherUI 0.04 Sound 0.04 EngPost 0.04 Visual 0.03 Clouds 0.03 Minimap 0.02 Particles 0.02 ImGui 0.01 EngOpaque 0.01 Terrain 0.00 Missile 0.00
+[Prof] draws: shadow 3  opaque 5  trans 82 (inst 277)  ui 6
+[Prof] ui: | Hud txt 12 ch 684 rect 22 batch 1 | Minimap txt 1 ch 11 rect 6 batch 1 | Guide txt 9 ch 305 rect 9 batch 1 | Altimeter txt 3 ch 60 rect 18 batch 1 | Timer txt 2 ch 85 rect 0 batch 1 | Radio txt 2 ch 155 rect 1 batch 1
+[Prof] FPS 62.2  frame 16.1ms | Present 13.11 Engine 2.22 EngUI 2.08 UiHud 0.59 Update 0.43 UiGuide 0.34 UiMinimap 0.33 UiAltimeter 0.30 UiRadio 0.27 UiTimer 0.25 Render 0.10 Aircraft 0.06 EngShadow 0.05 Hud 0.05 EngTrans 0.04 EngPost 0.03 Sound 0.03 Visual 0.03 Clouds 0.02 OtherUI 0.02 Minimap 0.02 Particles 0.02 EngOpaque 0.01 ImGui 0.01 Missile 0.00 Terrain 0.00
+[Prof] draws: shadow 3  opaque 6  trans 82 (inst 323)  ui 6
+[Prof] ui: | Hud txt 10 ch 505 rect 22 batch 1 | Minimap txt 1 ch 11 rect 7 batch 1 | Guide txt 9 ch 305 rect 9 batch 1 | Altimeter txt 3 ch 60 rect 18 batch 1 | Timer txt 2 ch 85 rect 0 batch 1 | Radio txt 2 ch 155 rect 1 batch 1
+[Prof] FPS 62.0  frame 16.1ms | Present 11.54 Engine 3.71 EngUI 3.56 UiHud 0.96 UiMinimap 0.68 UiGuide 0.54 Update 0.49 UiAltimeter 0.47 UiRadio 0.46 UiTimer 0.45 Render 0.12 Aircraft 0.06 EngShadow 0.05 Hud 0.05 EngTrans 0.04 EngPost 0.03 Sound 0.03 Visual 0.03 Clouds 0.03 Particles 0.02 OtherUI 0.02 Minimap 0.02 EngOpaque 0.02 ImGui 0.01 Missile 0.00 Terrain 0.00
+[Prof] draws: shadow 3  opaque 6  trans 82 (inst 404)  ui 6
+[Prof] ui: | Hud txt 10 ch 505 rect 22 batch 1 | Minimap txt 1 ch 11 rect 7 batch 1 | Guide txt 9 ch 305 rect 9 batch 1 | Altimeter txt 3 ch 60 rect 18 batch 1 | Timer txt 2 ch 85 rect 0 batch 1 | Radio txt 2 ch 155 rect 1 batch 1
+[Prof] FPS 62.3  frame 16.1ms | Present 12.81 Engine 2.51 EngUI 2.38 UiHud 0.66 Update 0.42 UiMinimap 0.39 UiGuide 0.38 UiAltimeter 0.34 UiRadio 0.31 UiTimer 0.30 Render 0.11 Aircraft 0.05 EngShadow 0.05 Hud 0.04 EngTrans 0.04 EngPost 0.03 Sound 0.03 Visual 0.03 Particles 0.03 Clouds 0.03 OtherUI 0.02 Minimap 0.02 EngOpaque 0.02 ImGui 0.01 Missile 0.00 Terrain 0.00
+[Prof] draws: shadow 3  opaque 6  trans 82 (inst 447)  ui 6
+[Prof] ui: | Hud txt 10 ch 505 rect 22 batch 1 | Minimap txt 1 ch 11 rect 7 batch 1 | Guide txt 9 ch 305 rect 9 batch 1 | Altimeter txt 3 ch 60 rect 18 batch 1 | Timer txt 2 ch 85 rect 0 batch 1 | Radio txt 2 ch 155 rect 1 batch 1
+[Prof] FPS 61.4  frame 16.3ms | Present 12.14 Engine 2.99 EngUI 2.85 UiHud 0.80 Update 0.59 UiMinimap 0.48 UiAltimeter 0.40 UiRadio 0.40 UiGuide 0.40 UiTimer 0.36 Render 0.12 Aircraft 0.06 EngShadow 0.05 Hud 0.05 EngTrans 0.04 EngPost 0.03 Visual 0.03 Sound 0.03 Particles 0.03 Clouds 0.03 OtherUI 0.02 Minimap 0.02 EngOpaque 0.02 ImGui 0.01 Missile 0.00 Terrain 0.00
+[Prof] draws: shadow 3  opaque 6  trans 82 (inst 473)  ui 6
+[Prof] ui: | Hud txt 10 ch 505 rect 22 batch 1 | Minimap txt 1 ch 11 rect 7 batch 1 | Guide txt 9 ch 305 rect 9 batch 1 | Altimeter txt 3 ch 60 rect 18 batch 1 | Timer txt 2 ch 85 rect 0 batch 1 | Radio txt 2 ch 155 rect 1 batch 1
+[Prof] FPS 61.7  frame 16.2ms | Present 12.38 Engine 2.75 EngUI 2.61 UiHud 0.83 Update 0.60 UiMinimap 0.45 UiAltimeter 0.43 UiGuide 0.43 UiTimer 0.36 Render 0.11 UiRadio 0.10 Aircraft 0.06 EngShadow 0.05 Hud 0.04 EngTrans 0.04 EngPost 0.03 Visual 0.03 Sound 0.03 Clouds 0.03 Particles 0.03 OtherUI 0.02 Minimap 0.02 EngOpaque 0.01 ImGui 0.01 Missile 0.00 Terrain 0.00
+[Prof] draws: shadow 3  opaque 6  trans 82 (inst 468)  ui 6
+[Prof] ui: | Hud txt 10 ch 505 rect 22 batch 1 | Minimap txt 1 ch 11 rect 7 batch 1 | Guide txt 9 ch 305 rect 9 batch 1 | Altimeter txt 3 ch 60 rect 18 batch 1 | Timer txt 2 ch 85 rect 0 batch 1 | Radio txt 1 ch 50 rect 0 batch 0
+[Prof] FPS 62.0  frame 16.1ms | Present 13.33 Engine 1.95 EngUI 1.81 UiHud 0.59 Update 0.46 UiMinimap 0.34 UiGuide 0.33 UiAltimeter 0.29 UiTimer 0.26 Render 0.11 Aircraft 0.05 EngShadow 0.05 Hud 0.04 EngTrans 0.04 EngPost 0.03 Particles 0.03 Visual 0.03 Sound 0.03 Clouds 0.03 OtherUI 0.02 Minimap 0.02 EngOpaque 0.01 ImGui 0.01 Missile 0.00 UiRadio 0.00 Terrain 0.00
+[Prof] draws: shadow 3  opaque 6  trans 82 (inst 539)  ui 6
+[Prof] ui: | Hud txt 10 ch 505 rect 22 batch 1 | Minimap txt 1 ch 11 rect 7 batch 1 | Guide txt 9 ch 305 rect 9 batch 1 | Altimeter txt 3 ch 60 rect 18 batch 1 | Timer txt 2 ch 85 rect 0 batch 1 | Radio txt 0 ch 0 rect 0 batch 0
+[Prof] FPS 61.5  frame 16.3ms | Present 11.88 Engine 3.15 EngUI 3.00 UiHud 1.03 Update 0.69 UiMinimap 0.54 UiGuide 0.54 UiAltimeter 0.47 UiTimer 0.41 Render 0.12 Aircraft 0.06 EngShadow 0.06 Hud 0.05 EngTrans 0.04 Sound 0.03 Visual 0.03 EngPost 0.03 Clouds 0.03 Particles 0.03 OtherUI 0.02 Minimap 0.02 EngOpaque 0.02 ImGui 0.01 Missile 0.00 UiRadio 0.00 Terrain 0.00
+[Prof] draws: shadow 3  opaque 6  trans 82 (inst 475)  ui 6
+[Prof] ui: | Hud txt 10 ch 505 rect 22 batch 1 | Minimap txt 1 ch 11 rect 7 batch 1 | Guide txt 9 ch 305 rect 9 batch 1 | Altimeter txt 3 ch 60 rect 18 batch 1 | Timer txt 2 ch 85 rect 0 batch 1 | Radio txt 0 ch 0 rect 0 batch 0
+[Prof] FPS 61.7  frame 16.2ms | Present 13.24 Engine 1.98 EngUI 1.85 UiHud 0.59 Update 0.52 UiGuide 0.35 UiMinimap 0.34 UiAltimeter 0.29 UiTimer 0.27 Render 0.11 Aircraft 0.05 EngShadow 0.05 Hud 0.04 EngTrans 0.04 Sound 0.03 Visual 0.03 EngPost 0.03 Clouds 0.03 Particles 0.02 OtherUI 0.02 Minimap 0.02 EngOpaque 0.01 ImGui 0.01 Missile 0.00 UiRadio 0.00 Terrain 0.00
+[Prof] draws: shadow 3  opaque 6  trans 82 (inst 454)  ui 6
+[Prof] ui: | Hud txt 10 ch 505 rect 22 batch 1 | Minimap txt 1 ch 11 rect 7 batch 1 | Guide txt 9 ch 305 rect 9 batch 1 | Altimeter txt 3 ch 60 rect 18 batch 1 | Timer txt 2 ch 85 rect 0 batch 1 | Radio txt 0 ch 0 rect 0 batch 0
+[Prof] FPS 62.2  frame 16.1ms | Present 12.59 Engine 2.68 EngUI 2.55 UiHud 0.82 UiMinimap 0.48 UiGuide 0.47 Update 0.46 UiAltimeter 0.41 UiTimer 0.37 Render 0.12 Aircraft 0.06 EngShadow 0.05 Hud 0.04 EngTrans 0.04 Visual 0.03 Particles 0.03 Sound 0.03 EngPost 0.03 Clouds 0.03 OtherUI 0.02 Minimap 0.02 EngOpaque 0.01 ImGui 0.01 Missile 0.00 UiRadio 0.00 Terrain 0.00
+[Prof] draws: shadow 3  opaque 6  trans 82 (inst 571)  ui 6
+[Prof] ui: | Hud txt 10 ch 505 rect 22 batch 1 | Minimap txt 1 ch 11 rect 7 batch 1 | Guide txt 9 ch 305 rect 9 batch 1 | Altimeter txt 3 ch 60 rect 18 batch 1 | Timer txt 2 ch 85 rect 0 batch 1 | Radio txt 0 ch 0 rect 0 batch 0
+[Prof] FPS 62.0  frame 16.1ms | Present 12.82 Engine 2.45 EngUI 2.32 UiHud 0.77 Update 0.48 UiGuide 0.43 UiMinimap 0.42 UiAltimeter 0.36 UiTimer 0.34 Render 0.11 Aircraft 0.05 EngShadow 0.05 Hud 0.04 EngTrans 0.04 Visual 0.03 EngPost 0.03 Sound 0.03 Particles 0.03 Clouds 0.03 OtherUI 0.02 Minimap 0.02 EngOpaque 0.01 ImGui 0.01 Missile 0.00 UiRadio 0.00 Terrain 0.00
+[Prof] draws: shadow 3  opaque 6  trans 82 (inst 554)  ui 6
+[Prof] ui: | Hud txt 10 ch 505 rect 22 batch 1 | Minimap txt 1 ch 11 rect 7 batch 1 | Guide txt 9 ch 305 rect 9 batch 1 | Altimeter txt 3 ch 60 rect 18 batch 1 | Timer txt 2 ch 85 rect 0 batch 1 | Radio txt 0 ch 0 rect 0 batch 0
+[Prof] FPS 62.3  frame 16.1ms | Present 13.27 Engine 2.04 EngUI 1.90 UiHud 0.59 Update 0.43 UiMinimap 0.36 UiGuide 0.33 UiAltimeter 0.29 UiTimer 0.27 Render 0.12 UiRadio 0.06 Aircraft 0.05 EngShadow 0.05 Hud 0.05 EngTrans 0.04 EngPost 0.03 Visual 0.03 Sound 0.03 Particles 0.03 Clouds 0.03 OtherUI 0.02 Minimap 0.02 EngOpaque 0.01 ImGui 0.01 Missile 0.00 Terrain 0.00
+[Prof] draws: shadow 3  opaque 6  trans 82 (inst 570)  ui 6
+[Prof] ui: | Hud txt 10 ch 509 rect 23 batch 1 | Minimap txt 1 ch 11 rect 7 batch 1 | Guide txt 9 ch 305 rect 9 batch 1 | Altimeter txt 3 ch 60 rect 18 batch 1 | Timer txt 2 ch 85 rect 0 batch 1 | Radio txt 0 ch 8 rect 0 batch 0
+[Prof] FPS 62.4  frame 16.0ms | Present 12.23 Engine 3.00 EngUI 2.86 UiHud 0.76 UiMinimap 0.48 Update 0.46 UiGuide 0.45 UiAltimeter 0.42 UiRadio 0.37 UiTimer 0.37 Render 0.13 Aircraft 0.06 EngShadow 0.05 Hud 0.05 EngTrans 0.04 EngPost 0.03 Sound 0.03 Visual 0.03 Particles 0.03 Clouds 0.03 OtherUI 0.02 Minimap 0.02 EngOpaque 0.02 ImGui 0.01 Missile 0.00 Terrain 0.00
+[Prof] draws: shadow 3  opaque 6  trans 82 (inst 541)  ui 6
+[Prof] ui: | Hud txt 11 ch 543 rect 26 batch 1 | Minimap txt 1 ch 11 rect 7 batch 1 | Guide txt 9 ch 305 rect 9 batch 1 | Altimeter txt 3 ch 60 rect 18 batch 1 | Timer txt 2 ch 85 rect 0 batch 1 | Radio txt 2 ch 70 rect 1 batch 1
+[Prof] FPS 62.3  frame 16.1ms | Present 12.86 Engine 2.42 EngUI 2.29 UiHud 0.64 Update 0.45 UiMinimap 0.39 UiGuide 0.35 UiAltimeter 0.32 UiTimer 0.29 UiRadio 0.28 Render 0.12 Aircraft 0.06 EngShadow 0.05 Hud 0.05 EngTrans 0.04 Sound 0.03 Visual 0.03 Particles 0.03 EngPost 0.03 Clouds 0.03 OtherUI 0.02 Minimap 0.02 EngOpaque 0.01 ImGui 0.01 Missile 0.00 Terrain 0.00
+[Prof] draws: shadow 3  opaque 6  trans 82 (inst 600)  ui 6
+[Prof] ui: | Hud txt 12 ch 560 rect 26 batch 1 | Minimap txt 1 ch 11 rect 7 batch 1 | Guide txt 9 ch 305 rect 9 batch 1 | Altimeter txt 2 ch 42 rect 18 batch 1 | Timer txt 2 ch 85 rect 0 batch 1 | Radio txt 2 ch 70 rect 1 batch 1
+[Prof] FPS 61.9  frame 16.2ms | Present 10.93 Engine 4.17 EngUI 4.01 UiHud 1.03 UiMinimap 0.72 UiGuide 0.63 UiAltimeter 0.60 Update 0.58 UiRadio 0.54 UiTimer 0.49 Render 0.15 Aircraft 0.07 Hud 0.06 EngShadow 0.06 EngTrans 0.05 Sound 0.04 Particles 0.04 EngPost 0.04 Visual 0.04 Clouds 0.03 OtherUI 0.02 Minimap 0.02 EngOpaque 0.02 ImGui 0.01 Missile 0.01 Terrain 0.00
+[Prof] draws: shadow 3  opaque 7  trans 82 (inst 647)  ui 6
+[Prof] ui: | Hud txt 13 ch 569 rect 26 batch 1 | Minimap txt 1 ch 11 rect 8 batch 1 | Guide txt 9 ch 305 rect 9 batch 1 | Altimeter txt 2 ch 40 rect 18 batch 1 | Timer txt 2 ch 85 rect 0 batch 1 | Radio txt 2 ch 70 rect 1 batch 1
+[Prof] FPS 62.2  frame 16.1ms | Present 13.33 Engine 1.96 EngUI 1.82 UiHud 0.56 Update 0.44 UiMinimap 0.33 UiGuide 0.32 UiAltimeter 0.29 UiTimer 0.27 Render 0.13 Aircraft 0.05 EngShadow 0.05 UiRadio 0.05 Hud 0.05 Particles 0.04 EngTrans 0.04 Sound 0.03 EngPost 0.03 Visual 0.03 Clouds 0.02 OtherUI 0.02 Minimap 0.02 EngOpaque 0.01 ImGui 0.01 Missile 0.01 Terrain 0.00
+[Prof] draws: shadow 3  opaque 8  trans 82 (inst 826)  ui 6
+[Prof] ui: | Hud txt 13 ch 580 rect 26 batch 1 | Minimap txt 1 ch 11 rect 9 batch 1 | Guide txt 9 ch 305 rect 9 batch 1 | Altimeter txt 2 ch 40 rect 18 batch 1 | Timer txt 2 ch 85 rect 0 batch 1 | Radio txt 0 ch 13 rect 0 batch 0
+[Prof] FPS 62.2  frame 16.1ms | Present 11.92 Engine 3.28 EngUI 3.14 UiHud 1.08 UiMinimap 0.58 UiGuide 0.54 Update 0.49 UiAltimeter 0.49 UiTimer 0.44 Render 0.16 Particles 0.07 Aircraft 0.06 EngShadow 0.05 Hud 0.05 EngTrans 0.04 Sound 0.03 EngPost 0.03 Visual 0.03 Clouds 0.03 OtherUI 0.02 Minimap 0.02 EngOpaque 0.02 ImGui 0.01 Missile 0.01 Terrain 0.00 UiRadio 0.00
+[Prof] draws: shadow 3  opaque 9  trans 82 (inst 1084)  ui 6
+[Prof] ui: | Hud txt 13 ch 580 rect 26 batch 1 | Minimap txt 1 ch 11 rect 10 batch 1 | Guide txt 9 ch 305 rect 9 batch 1 | Altimeter txt 2 ch 46 rect 18 batch 1 | Timer txt 2 ch 85 rect 0 batch 1 | Radio txt 0 ch 0 rect 0 batch 0
+[Prof] FPS 62.1  frame 16.1ms | Present 13.25 Engine 1.92 EngUI 1.78 UiHud 0.56 Update 0.53 UiMinimap 0.34 UiGuide 0.32 UiAltimeter 0.28 UiTimer 0.26 Render 0.17 Particles 0.08 Aircraft 0.05 EngShadow 0.05 Hud 0.05 EngTrans 0.04 Sound 0.03 EngPost 0.03 Visual 0.03 Clouds 0.02 OtherUI 0.02 UiRadio 0.02 Minimap 0.02 EngOpaque 0.02 ImGui 0.01 Missile 0.01 Terrain 0.00
+[Prof] draws: shadow 3  opaque 10  trans 82 (inst 1329)  ui 6
+[Prof] ui: | Hud txt 13 ch 583 rect 26 batch 1 | Minimap txt 1 ch 11 rect 11 batch 1 | Guide txt 9 ch 305 rect 9 batch 1 | Altimeter txt 3 ch 60 rect 18 batch 1 | Timer txt 2 ch 85 rect 0 batch 1 | Radio txt 0 ch 6 rect 0 batch 0
+[Prof] FPS 62.1  frame 16.1ms | Present 11.05 Engine 3.94 EngUI 3.81 UiHud 1.09 Update 0.66 UiMinimap 0.63 UiGuide 0.57 UiTimer 0.52 UiAltimeter 0.50 UiRadio 0.48 Render 0.21 Particles 0.12 Aircraft 0.07 Hud 0.05 EngShadow 0.05 EngTrans 0.04 Sound 0.04 Visual 0.03 EngPost 0.03 Clouds 0.03 OtherUI 0.02 Minimap 0.02 EngOpaque 0.02 Missile 0.01 ImGui 0.01 Terrain 0.00
+[Prof] draws: shadow 3  opaque 12  trans 82 (inst 1663)  ui 6
+[Prof] ui: | Hud txt 13 ch 615 rect 31 batch 1 | Minimap txt 1 ch 11 rect 13 batch 1 | Guide txt 9 ch 305 rect 9 batch 1 | Altimeter txt 3 ch 59 rect 18 batch 1 | Timer txt 2 ch 85 rect 0 batch 1 | Radio txt 2 ch 80 rect 1 batch 1
+[Prof] FPS 62.0  frame 16.1ms | Present 12.66 Engine 2.30 EngUI 2.16 Update 0.64 UiHud 0.59 UiMinimap 0.36 UiGuide 0.33 UiAltimeter 0.32 UiTimer 0.29 UiRadio 0.28 Render 0.24 Particles 0.14 Aircraft 0.07 EngShadow 0.05 Hud 0.05 EngTrans 0.04 Sound 0.03 EngPost 0.03 Visual 0.03 Clouds 0.02 OtherUI 0.02 Minimap 0.02 EngOpaque 0.02 Missile 0.01 ImGui 0.01 Terrain 0.00
+[Prof] draws: shadow 3  opaque 12  trans 82 (inst 1750)  ui 6
+[Prof] ui: | Hud txt 11 ch 571 rect 26 batch 1 | Minimap txt 1 ch 11 rect 13 batch 1 | Guide txt 9 ch 305 rect 9 batch 1 | Altimeter txt 3 ch 52 rect 18 batch 1 | Timer txt 2 ch 85 rect 0 batch 1 | Radio txt 2 ch 80 rect 1 batch 1
+[Prof] FPS 60.8  frame 16.5ms | Present 10.40 Engine 4.59 EngUI 4.44 UiHud 1.23 UiMinimap 0.77 Update 0.77 UiGuide 0.68 UiAltimeter 0.62 UiRadio 0.59 UiTimer 0.54 Render 0.28 Particles 0.18 Aircraft 0.06 Hud 0.06 EngShadow 0.06 EngTrans 0.04 Sound 0.04 EngPost 0.03 Visual 0.03 Clouds 0.03 OtherUI 0.02 Minimap 0.02 EngOpaque 0.02 ImGui 0.01 Missile 0.01 Terrain 0.00
+[Prof] draws: shadow 2  opaque 10  trans 82 (inst 1769)  ui 6
+[Prof] ui: | Hud txt 12 ch 614 rect 25 batch 1 | Minimap txt 1 ch 11 rect 11 batch 1 | Guide txt 9 ch 305 rect 9 batch 1 | Altimeter txt 3 ch 56 rect 18 batch 1 | Timer txt 2 ch 85 rect 0 batch 1 | Radio txt 2 ch 80 rect 1 batch 1
+[Prof] FPS 61.5  frame 16.3ms | Present 12.57 Engine 2.40 EngUI 2.27 UiHud 0.69 Update 0.68 UiMinimap 0.43 UiGuide 0.35 UiAltimeter 0.32 UiTimer 0.31 Render 0.21 UiRadio 0.17 Particles 0.13 EngShadow 0.05 Hud 0.05 EngTrans 0.04 Aircraft 0.04 Sound 0.03 EngPost 0.03 Visual 0.03 Clouds 0.02 OtherUI 0.02 Minimap 0.02 EngOpaque 0.02 ImGui 0.01 Missile 0.01 Terrain 0.00
+[Prof] draws: shadow 2  opaque 9  trans 82 (inst 1692)  ui 6
+[Prof] ui: | Hud txt 12 ch 654 rect 23 batch 1 | Minimap txt 1 ch 11 rect 10 batch 1 | Guide txt 9 ch 305 rect 9 batch 1 | Altimeter txt 3 ch 60 rect 18 batch 1 | Timer txt 2 ch 85 rect 0 batch 1 | Radio txt 1 ch 40 rect 1 batch 1
+[Prof] FPS 61.7  frame 16.2ms | Present 12.46 Engine 2.63 EngUI 2.50 UiHud 0.70 Update 0.57 UiGuide 0.41 UiMinimap 0.40 UiAltimeter 0.37 UiTimer 0.31 UiRadio 0.30 Render 0.19 Particles 0.11 EngShadow 0.05 Hud 0.04 EngTrans 0.04 Aircraft 0.04 Sound 0.03 EngPost 0.03 Visual 0.03 Clouds 0.02 OtherUI 0.02 Minimap 0.02 EngOpaque 0.02 ImGui 0.01 Missile 0.01 Terrain 0.00
+[Prof] draws: shadow 2  opaque 9  trans 82 (inst 1680)  ui 6
+[Prof] ui: | Hud txt 10 ch 555 rect 18 batch 1 | Minimap txt 1 ch 11 rect 10 batch 1 | Guide txt 9 ch 305 rect 9 batch 1 | Altimeter txt 3 ch 55 rect 18 batch 1 | Timer txt 2 ch 85 rect 0 batch 1 | Radio txt 2 ch 65 rect 1 batch 1
+[Prof] FPS 48.3  frame 20.7ms | Present 17.18 Engine 1.73 EngUI 1.62 Update 1.32 UiHud 0.46 UiMinimap 0.27 UiGuide 0.24 UiRadio 0.23 UiAltimeter 0.22 UiTimer 0.20 Render 0.12 Particles 0.07 EngShadow 0.05 EngPost 0.03 Hud 0.03 EngTrans 0.02 Aircraft 0.02 Sound 0.02 Visual 0.02 Clouds 0.02 OtherUI 0.01 EngOpaque 0.01 ImGui 0.01 Minimap 0.01 Missile 0.00 Terrain 0.00
+[Prof] draws: shadow 1  opaque 6  trans 52 (inst 1095)  ui 4
+[Prof] ui: | Hud txt 6 ch 297 rect 11 batch 1 | Minimap txt 1 ch 7 rect 6 batch 1 | Guide txt 6 ch 193 rect 6 batch 1 | Altimeter txt 2 ch 38 rect 11 batch 1 | Timer txt 1 ch 54 rect 0 batch 1 | Radio txt 1 ch 42 rect 1 batch 1
+[Prof] FPS 62.3  frame 16.1ms | Present 14.42 Engine 1.01 EngUI 0.93 Update 0.42 EngShadow 0.04 EngPost 0.03 ImGui 0.01 EngOpaque 0.01 EngTrans 0.00 Render 0.00
+[Prof] draws: shadow 0  opaque 0  trans 0 (inst 0)  ui 1
+[Prof] ui:
+[Prof] FPS 56.6  frame 17.7ms | Present 12.38 Engine 3.03 EngUI 2.96 Update 2.06 EngShadow 0.04 EngPost 0.03 ImGui 0.01 EngOpaque 0.01 EngTrans 0.00 Render 0.00
+[Prof] draws: shadow 0  opaque 0  trans 0 (inst 0)  ui 1
+[Prof] ui:
+[Prof] FPS 0.8  frame 1290.0ms | Update 1263.24 Present 24.58 Engine 0.21 EngShadow 0.08 EngUI 0.07 EngTrans 0.03 EngPost 0.03 Visual 0.02 ImGui 0.01 Clouds 0.01 EngOpaque 0.01 Render 0.00
+[Prof] draws: shadow 1  opaque 3  trans 62 (inst 62)  ui 1
+[Prof] ui:
+[Prof] FPS 62.3  frame 16.0ms | Present 13.42 Engine 2.10 EngUI 1.99 Update 0.33 EngShadow 0.04 Visual 0.03 EngTrans 0.03 EngPost 0.03 Clouds 0.02 ImGui 0.01 EngOpaque 0.01 Render 0.00
+[Prof] draws: shadow 1  opaque 3  trans 63 (inst 63)  ui 1
+[Prof] ui:
+[Prof] FPS 19.0  frame 52.6ms | Update 36.42 Present 12.40 Engine 3.51 EngUI 3.40 EngShadow 0.04 EngTrans 0.03 EngPost 0.03 Visual 0.02 ImGui 0.01 EngOpaque 0.01 Clouds 0.01 Render 0.00
+[Prof] draws: shadow 1  opaque 3  trans 63 (inst 63)  ui 1
+[Prof] ui:
+[Prof] FPS 1.0  frame 1011.4ms | Present 1004.62 Engine 4.17 EngUI 4.06 Update 0.35 EngShadow 0.05 EngPost 0.03 Visual 0.02 EngTrans 0.02 ImGui 0.01 EngOpaque 0.01 Clouds 0.00 Render 0.00
+[Prof] draws: shadow 0  opaque 2  trans 35 (inst 35)  ui 1
+[Prof] ui:
+[Prof] FPS 61.2  frame 16.3ms | Present 10.64 Engine 5.06 EngUI 4.96 Update 0.38 EngShadow 0.04 EngPost 0.03 Visual 0.02 EngTrans 0.02 ImGui 0.01 EngOpaque 0.01 Clouds 0.00 Render 0.00
+[Prof] draws: shadow 0  opaque 2  trans 33 (inst 33)  ui 1
+[Prof] ui:
+[Prof] FPS 62.0  frame 16.1ms | Present 13.18 Engine 2.34 EngUI 2.25 Update 0.34 EngShadow 0.04 EngPost 0.03 Visual 0.02 EngOpaque 0.01 ImGui 0.01 EngTrans 0.01 Clouds 0.00 Render 0.00
+[Prof] draws: shadow 0  opaque 3  trans 9 (inst 9)  ui 1
+[Prof] ui:
+[Prof] FPS 4.2  frame 239.0ms | Update 182.01 Present 55.31 Engine 1.49 EngUI 1.40 EngShadow 0.04 EngPost 0.03 Visual 0.01 ImGui 0.01 EngOpaque 0.01 Render 0.00 EngTrans 0.00 Clouds 0.00
+[Prof] draws: shadow 0  opaque 3  trans 0 (inst 0)  ui 1
+[Prof] ui:
+[Prof] FPS 44.9  frame 22.3ms | Present 7.98 Update 7.33 Engine 6.73 EngUI 6.61 EngShadow 0.06 EngPost 0.04 ImGui 0.02 EngOpaque 0.01 Render 0.00 Missile 0.00 EngTrans 0.00 Aircraft 0.00
+[Prof] draws: shadow 3  opaque 3  trans 0 (inst 0)  ui 1
+[Prof] ui:
+[Prof] FPS 60.9  frame 16.4ms | Present 10.30 Engine 5.57 EngUI 5.48 Update 0.30 UiHud 0.08 UiMinimap 0.06 UiGuide 0.05 UiAltimeter 0.05 EngShadow 0.05 UiTimer 0.04 EngPost 0.03 ImGui 0.01 EngOpaque 0.01 Render 0.00 Aircraft 0.00 Hud 0.00 EngTrans 0.00 Sound 0.00 Visual 0.00 Clouds 0.00 Missile 0.00 Minimap 0.00 OtherUI 0.00 Terrain 0.00 UiRadio 0.00 Particles 0.00
+[Prof] draws: shadow 3  opaque 3  trans 2 (inst 2)  ui 1
+[Prof] ui: | Hud txt 0 ch 23 rect 1 batch 0 | Minimap txt 0 ch 0 rect 0 batch 0 | Guide txt 0 ch 10 rect 0 batch 0 | Altimeter txt 0 ch 2 rect 1 batch 0 | Timer txt 0 ch 3 rect 0 batch 0 | Radio txt 0 ch 0 rect 0 batch 0
+[Prof] FPS 61.9  frame 16.2ms | Present 10.86 Engine 4.50 EngUI 4.34 UiHud 1.17 UiMinimap 0.84 UiAltimeter 0.80 UiGuide 0.80 UiTimer 0.73 Update 0.47 Render 0.10 Aircraft 0.06 EngShadow 0.06 Hud 0.05 EngTrans 0.05 EngPost 0.03 Sound 0.03 Visual 0.02 Minimap 0.02 Clouds 0.02 EngOpaque 0.02 ImGui 0.02 OtherUI 0.01 Particles 0.00 Terrain 0.00 UiRadio 0.00 Missile 0.00
+[Prof] draws: shadow 3  opaque 6  trans 82 (inst 156)  ui 6
+[Prof] ui: | Hud txt 12 ch 700 rect 22 batch 1 | Minimap txt 1 ch 11 rect 6 batch 1 | Guide txt 9 ch 305 rect 9 batch 1 | Altimeter txt 3 ch 60 rect 19 batch 1 | Timer txt 2 ch 85 rect 0 batch 1 | Radio txt 0 ch 0 rect 0 batch 0
+[Prof] FPS 62.1  frame 16.1ms | Present 13.44 Engine 1.91 EngUI 1.78 UiHud 0.56 Update 0.40 UiMinimap 0.34 UiGuide 0.33 UiAltimeter 0.29 UiTimer 0.27 Render 0.09 Aircraft 0.05 EngShadow 0.05 Hud 0.04 EngTrans 0.04 EngPost 0.03 Sound 0.03 OtherUI 0.02 Visual 0.02 Minimap 0.02 EngOpaque 0.02 Clouds 0.01 ImGui 0.01 Particles 0.01 Terrain 0.00 UiRadio 0.00 Missile 0.00
+[Prof] draws: shadow 3  opaque 6  trans 82 (inst 207)  ui 6
+[Prof] ui: | Hud txt 12 ch 700 rect 21 batch 1 | Minimap txt 1 ch 11 rect 6 batch 1 | Guide txt 9 ch 305 rect 9 batch 1 | Altimeter txt 3 ch 60 rect 18 batch 1 | Timer txt 2 ch 85 rect 0 batch 1 | Radio txt 0 ch 0 rect 0 batch 0
+[Prof] FPS 62.2  frame 16.1ms | Present 12.75 Engine 2.64 EngUI 2.52 UiHud 0.78 UiMinimap 0.45 UiGuide 0.42 Update 0.37 UiAltimeter 0.36 UiTimer 0.35 UiRadio 0.15 Render 0.09 Aircraft 0.05 EngShadow 0.05 Hud 0.04 EngTrans 0.04 EngPost 0.03 Sound 0.03 OtherUI 0.02 Visual 0.02 Minimap 0.02 EngOpaque 0.01 Clouds 0.01 ImGui 0.01 Particles 0.01 Terrain 0.00 Missile 0.00
+[Prof] draws: shadow 3  opaque 6  trans 82 (inst 224)  ui 6
+[Prof] ui: | Hud txt 12 ch 700 rect 22 batch 1 | Minimap txt 1 ch 11 rect 6 batch 1 | Guide txt 9 ch 305 rect 9 batch 1 | Altimeter txt 3 ch 60 rect 18 batch 1 | Timer txt 2 ch 85 rect 0 batch 1 | Radio txt 1 ch 86 rect 1 batch 1
+[Prof] FPS 62.2  frame 16.1ms | Present 13.17 Engine 2.21 EngUI 2.07 UiHud 0.57 Update 0.38 UiMinimap 0.33 UiGuide 0.31 UiAltimeter 0.30 UiTimer 0.29 UiRadio 0.27 Render 0.09 EngShadow 0.05 Aircraft 0.05 Hud 0.04 EngTrans 0.04 EngPost 0.03 Sound 0.03 OtherUI 0.02 Visual 0.02 Minimap 0.02 EngOpaque 0.01 Clouds 0.01 ImGui 0.01 Particles 0.01 Terrain 0.00 Missile 0.00
+[Prof] draws: shadow 3  opaque 6  trans 82 (inst 233)  ui 6
+[Prof] ui: | Hud txt 12 ch 700 rect 22 batch 1 | Minimap txt 1 ch 11 rect 6 batch 1 | Guide txt 9 ch 305 rect 9 batch 1 | Altimeter txt 3 ch 60 rect 18 batch 1 | Timer txt 2 ch 85 rect 0 batch 1 | Radio txt 2 ch 155 rect 1 batch 1
+[Prof] FPS 62.3  frame 16.0ms | Present 12.35 Engine 3.02 EngUI 2.89 UiHud 0.75 UiMinimap 0.48 UiGuide 0.46 UiAltimeter 0.40 UiRadio 0.40 UiTimer 0.40 Update 0.39 Render 0.10 Aircraft 0.05 EngShadow 0.05 Hud 0.05 EngTrans 0.04 EngPost 0.03 Sound 0.03 OtherUI 0.02 Visual 0.02 Minimap 0.02 Clouds 0.02 EngOpaque 0.01 ImGui 0.01 Particles 0.01 Terrain 0.00 Missile 0.00
+[Prof] draws: shadow 3  opaque 6  trans 82 (inst 265)  ui 6
+[Prof] ui: | Hud txt 12 ch 681 rect 22 batch 1 | Minimap txt 1 ch 11 rect 6 batch 1 | Guide txt 9 ch 305 rect 9 batch 1 | Altimeter txt 3 ch 60 rect 18 batch 1 | Timer txt 2 ch 85 rect 0 batch 1 | Radio txt 2 ch 155 rect 1 batch 1
+[Prof] FPS 62.4  frame 16.0ms | Present 13.08 Engine 2.29 EngUI 2.16 UiHud 0.62 Update 0.39 UiMinimap 0.35 UiGuide 0.33 UiAltimeter 0.30 UiTimer 0.28 UiRadio 0.28 Render 0.09 EngShadow 0.05 Aircraft 0.05 Hud 0.04 EngTrans 0.04 EngPost 0.03 Sound 0.03 OtherUI 0.02 Visual 0.02 Minimap 0.02 Clouds 0.01 EngOpaque 0.01 ImGui 0.01 Particles 0.01 Terrain 0.00 Missile 0.00
+[Prof] draws: shadow 3  opaque 6  trans 82 (inst 254)  ui 6
+[Prof] ui: | Hud txt 10 ch 505 rect 22 batch 1 | Minimap txt 1 ch 11 rect 6 batch 1 | Guide txt 9 ch 305 rect 9 batch 1 | Altimeter txt 3 ch 60 rect 18 batch 1 | Timer txt 2 ch 85 rect 0 batch 1 | Radio txt 2 ch 155 rect 1 batch 1
+[Prof] FPS 62.2  frame 16.1ms | Present 11.99 Engine 3.32 EngUI 3.17 UiHud 0.74 UiGuide 0.57 UiMinimap 0.53 UiAltimeter 0.47 Update 0.45 UiTimer 0.44 UiRadio 0.42 Render 0.11 Aircraft 0.06 EngShadow 0.05 Hud 0.05 EngTrans 0.04 EngPost 0.03 Sound 0.03 OtherUI 0.02 Visual 0.02 Minimap 0.02 Clouds 0.02 EngOpaque 0.02 ImGui 0.01 Particles 0.01 Terrain 0.00 Missile 0.00
+[Prof] draws: shadow 3  opaque 6  trans 82 (inst 260)  ui 6
+[Prof] ui: | Hud txt 10 ch 505 rect 22 batch 1 | Minimap txt 1 ch 11 rect 6 batch 1 | Guide txt 9 ch 305 rect 9 batch 1 | Altimeter txt 3 ch 60 rect 18 batch 1 | Timer txt 2 ch 85 rect 0 batch 1 | Radio txt 2 ch 155 rect 1 batch 1
+[Prof] FPS 62.3  frame 16.0ms | Present 13.22 Engine 2.17 EngUI 2.03 UiHud 0.53 Update 0.38 UiMinimap 0.34 UiGuide 0.32 UiAltimeter 0.29 UiTimer 0.28 UiRadio 0.27 Render 0.10 EngShadow 0.05 Aircraft 0.05 Hud 0.04 EngTrans 0.04 EngPost 0.03 Sound 0.03 OtherUI 0.02 Minimap 0.02 Visual 0.02 EngOpaque 0.02 Clouds 0.01 ImGui 0.01 Particles 0.01 Terrain 0.00 Missile 0.00
+[Prof] draws: shadow 3  opaque 6  trans 82 (inst 234)  ui 6
+[Prof] ui: | Hud txt 10 ch 505 rect 22 batch 1 | Minimap txt 1 ch 11 rect 6 batch 1 | Guide txt 9 ch 305 rect 9 batch 1 | Altimeter txt 3 ch 60 rect 18 batch 1 | Timer txt 2 ch 85 rect 0 batch 1 | Radio txt 2 ch 155 rect 1 batch 1
+[Prof] FPS 60.7  frame 16.5ms | Present 11.15 Engine 4.47 EngUI 4.31 UiHud 0.99 UiMinimap 0.74 UiGuide 0.71 UiAltimeter 0.64 UiRadio 0.63 UiTimer 0.61 Update 0.48 Render 0.12 Aircraft 0.06 EngShadow 0.06 Hud 0.05 EngTrans 0.04 EngPost 0.04 Sound 0.03 OtherUI 0.03 Visual 0.02 Clouds 0.02 Minimap 0.02 EngOpaque 0.02 ImGui 0.01 Particles 0.01 Terrain 0.00 Missile 0.00
+[Prof] draws: shadow 3  opaque 6  trans 82 (inst 215)  ui 6
+[Prof] ui: | Hud txt 10 ch 505 rect 22 batch 1 | Minimap txt 1 ch 11 rect 6 batch 1 | Guide txt 9 ch 305 rect 9 batch 1 | Altimeter txt 3 ch 60 rect 18 batch 1 | Timer txt 2 ch 85 rect 0 batch 1 | Radio txt 2 ch 155 rect 1 batch 1
+[Prof] FPS 62.4  frame 16.0ms | Present 13.34 Engine 2.04 EngUI 1.91 UiHud 0.57 Update 0.37 UiMinimap 0.35 UiGuide 0.33 UiAltimeter 0.31 UiTimer 0.28 Render 0.09 UiRadio 0.08 Aircraft 0.05 EngShadow 0.05 Hud 0.04 EngTrans 0.04 EngPost 0.03 Sound 0.03 OtherUI 0.02 Visual 0.02 Minimap 0.02 Clouds 0.02 EngOpaque 0.01 ImGui 0.01 Particles 0.01 Terrain 0.00 Missile 0.00
+[Prof] draws: shadow 3  opaque 6  trans 82 (inst 226)  ui 6
+[Prof] ui: | Hud txt 10 ch 505 rect 22 batch 1 | Minimap txt 1 ch 11 rect 6 batch 1 | Guide txt 9 ch 305 rect 9 batch 1 | Altimeter txt 3 ch 60 rect 18 batch 1 | Timer txt 2 ch 85 rect 0 batch 1 | Radio txt 1 ch 47 rect 0 batch 0
+[Prof] FPS 62.3  frame 16.0ms | Present 12.64 Engine 2.71 EngUI 2.57 UiHud 0.83 UiMinimap 0.49 UiGuide 0.43 UiAltimeter 0.42 Update 0.40 UiTimer 0.40 Render 0.10 Aircraft 0.06 EngShadow 0.05 Hud 0.05 EngTrans 0.04 EngPost 0.03 Sound 0.03 OtherUI 0.02 Visual 0.02 Minimap 0.02 Clouds 0.02 EngOpaque 0.01 ImGui 0.01 Particles 0.00 Terrain 0.00 UiRadio 0.00 Missile 0.00
+[Prof] draws: shadow 3  opaque 6  trans 82 (inst 180)  ui 6
+[Prof] ui: | Hud txt 10 ch 505 rect 22 batch 1 | Minimap txt 1 ch 11 rect 6 batch 1 | Guide txt 9 ch 305 rect 9 batch 1 | Altimeter txt 3 ch 60 rect 18 batch 1 | Timer txt 2 ch 85 rect 0 batch 1 | Radio txt 0 ch 0 rect 0 batch 0
+[Prof] FPS 62.2  frame 16.1ms | Present 13.44 Engine 1.95 EngUI 1.82 UiHud 0.56 Update 0.37 UiMinimap 0.35 UiGuide 0.32 UiAltimeter 0.31 UiTimer 0.28 Render 0.09 Aircraft 0.05 EngShadow 0.05 Hud 0.04 EngTrans 0.04 EngPost 0.03 Sound 0.03 OtherUI 0.02 Visual 0.02 Minimap 0.02 Clouds 0.01 EngOpaque 0.01 ImGui 0.01 Particles 0.00 Terrain 0.00 UiRadio 0.00 Missile 0.00
+[Prof] draws: shadow 3  opaque 6  trans 82 (inst 213)  ui 6
+[Prof] ui: | Hud txt 10 ch 505 rect 22 batch 1 | Minimap txt 1 ch 11 rect 6 batch 1 | Guide txt 9 ch 305 rect 9 batch 1 | Altimeter txt 3 ch 60 rect 18 batch 1 | Timer txt 2 ch 85 rect 0 batch 1 | Radio txt 0 ch 0 rect 0 batch 0
+[Prof] FPS 62.0  frame 16.1ms | Present 12.72 Engine 2.60 EngUI 2.47 UiHud 0.81 UiMinimap 0.45 Update 0.45 UiGuide 0.45 UiAltimeter 0.40 UiTimer 0.36 Render 0.10 Aircraft 0.05 EngShadow 0.05 Hud 0.04 EngTrans 0.04 EngPost 0.03 Sound 0.03 OtherUI 0.02 Visual 0.02 Minimap 0.02 EngOpaque 0.01 Clouds 0.01 ImGui 0.01 Particles 0.01 Terrain 0.00 UiRadio 0.00 Missile 0.00
+[Prof] draws: shadow 3  opaque 6  trans 82 (inst 307)  ui 6
+[Prof] ui: | Hud txt 10 ch 505 rect 22 batch 1 | Minimap txt 1 ch 11 rect 6 batch 1 | Guide txt 9 ch 305 rect 9 batch 1 | Altimeter txt 2 ch 50 rect 18 batch 1 | Timer txt 2 ch 85 rect 0 batch 1 | Radio txt 0 ch 0 rect 0 batch 0
+[Prof] FPS 62.1  frame 16.1ms | Present 13.41 Engine 1.92 EngUI 1.79 UiHud 0.56 Update 0.42 UiMinimap 0.33 UiGuide 0.32 UiAltimeter 0.30 UiTimer 0.27 Render 0.09 Aircraft 0.05 EngShadow 0.05 Hud 0.04 EngTrans 0.04 EngPost 0.03 Sound 0.03 OtherUI 0.02 Visual 0.02 Minimap 0.02 EngOpaque 0.01 ImGui 0.01 Clouds 0.01 Particles 0.01 Terrain 0.00 UiRadio 0.00 Missile 0.00
+[Prof] draws: shadow 3  opaque 6  trans 82 (inst 262)  ui 6
+[Prof] ui: | Hud txt 10 ch 505 rect 22 batch 1 | Minimap txt 1 ch 11 rect 6 batch 1 | Guide txt 9 ch 305 rect 9 batch 1 | Altimeter txt 3 ch 56 rect 18 batch 1 | Timer txt 2 ch 85 rect 0 batch 1 | Radio txt 0 ch 0 rect 0 batch 0
+[Prof] FPS 62.2  frame 16.1ms | Present 12.47 Engine 2.88 EngUI 2.74 UiHud 0.79 UiMinimap 0.45 Update 0.41 UiGuide 0.41 UiAltimeter 0.39 UiTimer 0.35 UiRadio 0.34 Render 0.10 Aircraft 0.06 EngShadow 0.05 Hud 0.05 EngTrans 0.04 EngPost 0.03 Sound 0.03 OtherUI 0.02 Visual 0.02 Minimap 0.02 EngOpaque 0.01 Clouds 0.01 ImGui 0.01 Particles 0.01 Terrain 0.00 Missile 0.00
+[Prof] draws: shadow 3  opaque 6  trans 82 (inst 241)  ui 6
+[Prof] ui: | Hud txt 11 ch 540 rect 26 batch 1 | Minimap txt 1 ch 11 rect 6 batch 1 | Guide txt 9 ch 305 rect 9 batch 1 | Altimeter txt 3 ch 60 rect 18 batch 1 | Timer txt 2 ch 85 rect 0 batch 1 | Radio txt 2 ch 69 rect 1 batch 1
+[Prof] FPS 62.3  frame 16.1ms | Present 13.24 Engine 2.13 EngUI 2.00 UiHud 0.55 Update 0.38 UiMinimap 0.33 UiGuide 0.31 UiAltimeter 0.29 UiRadio 0.27 UiTimer 0.27 Render 0.10 Aircraft 0.05 EngShadow 0.05 Hud 0.04 EngTrans 0.04 Sound 0.03 EngPost 0.03 OtherUI 0.02 Particles 0.02 Visual 0.02 Minimap 0.02 EngOpaque 0.02 Clouds 0.01 ImGui 0.01 Missile 0.00 Terrain 0.00
+[Prof] draws: shadow 3  opaque 7  trans 82 (inst 415)  ui 6
+[Prof] ui: | Hud txt 12 ch 560 rect 26 batch 1 | Minimap txt 1 ch 11 rect 7 batch 1 | Guide txt 9 ch 305 rect 9 batch 1 | Altimeter txt 3 ch 60 rect 18 batch 1 | Timer txt 2 ch 85 rect 0 batch 1 | Radio txt 2 ch 70 rect 1 batch 1
+[Prof] FPS 61.7  frame 16.2ms | Present 12.15 Engine 3.16 EngUI 3.02 UiHud 0.78 UiMinimap 0.52 UiGuide 0.51 Update 0.51 UiAltimeter 0.45 UiTimer 0.40 UiRadio 0.37 Render 0.12 Aircraft 0.05 EngShadow 0.05 Hud 0.05 EngTrans 0.04 Sound 0.03 EngPost 0.03 Particles 0.03 OtherUI 0.02 Minimap 0.02 Visual 0.02 EngOpaque 0.02 Clouds 0.01 ImGui 0.01 Missile 0.01 Terrain 0.00
+[Prof] draws: shadow 3  opaque 8  trans 82 (inst 524)  ui 6
+[Prof] ui: | Hud txt 12 ch 568 rect 26 batch 1 | Minimap txt 1 ch 11 rect 8 batch 1 | Guide txt 9 ch 305 rect 9 batch 1 | Altimeter txt 3 ch 55 rect 18 batch 1 | Timer txt 2 ch 85 rect 0 batch 1 | Radio txt 2 ch 70 rect 1 batch 1
+[Prof] FPS 62.1  frame 16.1ms | Present 11.88 Engine 3.28 EngUI 3.13 UiHud 0.92 UiMinimap 0.58 UiGuide 0.56 Update 0.54 UiAltimeter 0.47 UiTimer 0.38 UiRadio 0.22 Render 0.13 Aircraft 0.08 EngShadow 0.05 Hud 0.05 EngTrans 0.04 Sound 0.03 Particles 0.03 EngPost 0.03 OtherUI 0.02 EngOpaque 0.02 Visual 0.02 Minimap 0.02 Clouds 0.01 ImGui 0.01 Missile 0.01 Terrain 0.00
+[Prof] draws: shadow 3  opaque 9  trans 82 (inst 663)  ui 6
+[Prof] ui: | Hud txt 13 ch 610 rect 26 batch 1 | Minimap txt 1 ch 11 rect 9 batch 1 | Guide txt 9 ch 305 rect 9 batch 1 | Altimeter txt 3 ch 54 rect 18 batch 1 | Timer txt 2 ch 85 rect 0 batch 1 | Radio txt 1 ch 21 rect 0 batch 0
+[Prof] FPS 62.1  frame 16.1ms | Present 13.29 Engine 1.97 EngUI 1.83 UiHud 0.57 Update 0.46 UiMinimap 0.34 UiGuide 0.33 UiAltimeter 0.30 UiTimer 0.29 Render 0.14 Aircraft 0.05 Particles 0.05 EngShadow 0.05 Hud 0.05 EngTrans 0.04 Sound 0.03 EngPost 0.03 OtherUI 0.02 Visual 0.02 EngOpaque 0.02 Minimap 0.02 Clouds 0.01 ImGui 0.01 Missile 0.01 Terrain 0.00 UiRadio 0.00
+[Prof] draws: shadow 3  opaque 10  trans 82 (inst 922)  ui 6
+[Prof] ui: | Hud txt 13 ch 604 rect 25 batch 1 | Minimap txt 1 ch 11 rect 10 batch 1 | Guide txt 9 ch 305 rect 9 batch 1 | Altimeter txt 3 ch 60 rect 18 batch 1 | Timer txt 2 ch 85 rect 0 batch 1 | Radio txt 0 ch 0 rect 0 batch 0
+[Prof] FPS 61.9  frame 16.2ms | Present 12.39 Engine 2.86 EngUI 2.72 UiHud 0.88 Update 0.51 UiGuide 0.51 UiMinimap 0.51 UiAltimeter 0.45 UiTimer 0.36 Render 0.17 Particles 0.07 Aircraft 0.05 EngShadow 0.05 Hud 0.05 EngTrans 0.04 Sound 0.03 EngPost 0.03 OtherUI 0.02 Visual 0.02 EngOpaque 0.02 Minimap 0.02 Clouds 0.02 ImGui 0.01 Missile 0.01 Terrain 0.00 UiRadio 0.00
+[Prof] draws: shadow 3  opaque 10  trans 82 (inst 1182)  ui 6
+[Prof] ui: | Hud txt 12 ch 576 rect 25 batch 1 | Minimap txt 1 ch 11 rect 10 batch 1 | Guide txt 9 ch 305 rect 9 batch 1 | Altimeter txt 3 ch 56 rect 18 batch 1 | Timer txt 2 ch 85 rect 0 batch 1 | Radio txt 0 ch 0 rect 0 batch 0
+[Prof] FPS 62.2  frame 16.1ms | Present 12.96 Engine 2.23 EngUI 2.09 UiHud 0.57 Update 0.49 UiMinimap 0.35 UiGuide 0.32 UiAltimeter 0.30 UiTimer 0.30 UiRadio 0.25 Render 0.18 Particles 0.08 EngShadow 0.05 Aircraft 0.05 Hud 0.05 EngTrans 0.04 Sound 0.03 EngPost 0.03 OtherUI 0.02 Minimap 0.02 EngOpaque 0.02 Visual 0.02 Clouds 0.01 ImGui 0.01 Missile 0.01 Terrain 0.00
+[Prof] draws: shadow 3  opaque 11  trans 82 (inst 1421)  ui 6
+[Prof] ui: | Hud txt 13 ch 642 rect 32 batch 1 | Minimap txt 1 ch 11 rect 11 batch 1 | Guide txt 9 ch 305 rect 9 batch 1 | Altimeter txt 2 ch 40 rect 17 batch 1 | Timer txt 2 ch 85 rect 0 batch 1 | Radio txt 2 ch 71 rect 1 batch 1
+[Prof] FPS 62.0  frame 16.1ms | Present 12.01 Engine 3.04 EngUI 2.89 UiHud 0.78 Update 0.59 UiMinimap 0.48 UiGuide 0.45 UiTimer 0.42 UiAltimeter 0.40 UiRadio 0.37 Render 0.21 Particles 0.11 Aircraft 0.07 EngShadow 0.06 Hud 0.05 EngTrans 0.04 Sound 0.03 EngPost 0.03 OtherUI 0.02 Visual 0.02 EngOpaque 0.02 Minimap 0.02 Clouds 0.02 ImGui 0.01 Missile 0.01 Terrain 0.00
+[Prof] draws: shadow 3  opaque 12  trans 82 (inst 1666)  ui 6
+[Prof] ui: | Hud txt 12 ch 596 rect 30 batch 1 | Minimap txt 1 ch 11 rect 12 batch 1 | Guide txt 9 ch 305 rect 9 batch 1 | Altimeter txt 2 ch 44 rect 17 batch 1 | Timer txt 2 ch 85 rect 0 batch 1 | Radio txt 2 ch 80 rect 1 batch 1
+[Prof] FPS 62.0  frame 16.1ms | Present 12.85 Engine 2.23 EngUI 2.09 Update 0.58 UiHud 0.55 UiMinimap 0.35 UiGuide 0.32 UiAltimeter 0.31 UiTimer 0.30 UiRadio 0.28 Render 0.21 Particles 0.12 Aircraft 0.06 EngShadow 0.05 Hud 0.04 EngTrans 0.04 EngPost 0.03 Sound 0.03 OtherUI 0.02 EngOpaque 0.02 Visual 0.02 Minimap 0.02 Clouds 0.01 ImGui 0.01 Missile 0.01 Terrain 0.00
+[Prof] draws: shadow 3  opaque 12  trans 82 (inst 1737)  ui 6
+[Prof] ui: | Hud txt 11 ch 565 rect 26 batch 1 | Minimap txt 1 ch 11 rect 12 batch 1 | Guide txt 9 ch 305 rect 9 batch 1 | Altimeter txt 3 ch 56 rect 18 batch 1 | Timer txt 2 ch 85 rect 0 batch 1 | Radio txt 2 ch 80 rect 1 batch 1
+[Prof] FPS 61.8  frame 16.2ms | Present 12.51 Engine 2.46 EngUI 2.33 UiHud 0.77 Update 0.66 UiMinimap 0.40 UiGuide 0.39 UiAltimeter 0.37 UiTimer 0.34 Render 0.21 Particles 0.13 UiRadio 0.06 Aircraft 0.05 EngShadow 0.05 Hud 0.05 EngTrans 0.04 Sound 0.03 EngPost 0.03 Visual 0.03 OtherUI 0.02 EngOpaque 0.02 Minimap 0.02 Clouds 0.01 ImGui 0.01 Missile 0.01 Terrain 0.00
+[Prof] draws: shadow 3  opaque 12  trans 82 (inst 1756)  ui 6
+[Prof] ui: | Hud txt 12 ch 570 rect 26 batch 1 | Minimap txt 1 ch 11 rect 12 batch 1 | Guide txt 9 ch 305 rect 9 batch 1 | Altimeter txt 3 ch 55 rect 18 batch 1 | Timer txt 2 ch 85 rect 0 batch 1 | Radio txt 0 ch 18 rect 0 batch 0
+[Prof] FPS 61.9  frame 16.2ms | Present 13.07 Engine 1.92 EngUI 1.78 Update 0.63 UiHud 0.57 UiGuide 0.34 UiMinimap 0.34 UiAltimeter 0.29 UiTimer 0.25 Render 0.22 Particles 0.14 EngShadow 0.05 Aircraft 0.05 Hud 0.05 EngTrans 0.04 EngPost 0.03 Sound 0.03 OtherUI 0.02 EngOpaque 0.02 Visual 0.02 Minimap 0.02 Clouds 0.01 ImGui 0.01 Missile 0.01 Terrain 0.00 UiRadio 0.00
+[Prof] draws: shadow 3  opaque 12  trans 82 (inst 1745)  ui 6
+[Prof] ui: | Hud txt 11 ch 534 rect 23 batch 1 | Minimap txt 1 ch 11 rect 12 batch 1 | Guide txt 9 ch 305 rect 9 batch 1 | Altimeter txt 3 ch 60 rect 18 batch 1 | Timer txt 2 ch 85 rect 0 batch 1 | Radio txt 0 ch 0 rect 0 batch 0
+[Prof] FPS 61.2  frame 16.3ms | Present 11.72 Engine 3.13 EngUI 2.99 Update 0.80 UiHud 0.80 UiMinimap 0.50 UiAltimeter 0.46 UiGuide 0.44 UiRadio 0.40 UiTimer 0.39 Render 0.24 Particles 0.15 EngShadow 0.05 Hud 0.05 EngTrans 0.04 Aircraft 0.04 Sound 0.03 EngPost 0.03 OtherUI 0.02 Visual 0.02 EngOpaque 0.02 Minimap 0.02 Clouds 0.01 ImGui 0.01 Missile 0.01 Terrain 0.00
+[Prof] draws: shadow 2  opaque 10  trans 82 (inst 1755)  ui 6
+[Prof] ui: | Hud txt 12 ch 624 rect 19 batch 1 | Minimap txt 1 ch 11 rect 10 batch 1 | Guide txt 9 ch 305 rect 9 batch 1 | Altimeter txt 3 ch 56 rect 17 batch 1 | Timer txt 2 ch 85 rect 0 batch 1 | Radio txt 2 ch 101 rect 1 batch 1
+[Prof] FPS 61.9  frame 16.2ms | Present 12.88 Engine 2.17 EngUI 2.04 Update 0.61 UiHud 0.53 UiMinimap 0.34 UiAltimeter 0.31 UiGuide 0.31 UiRadio 0.28 UiTimer 0.27 Render 0.20 Particles 0.11 EngShadow 0.05 Hud 0.04 EngTrans 0.04 Aircraft 0.03 EngPost 0.03 Sound 0.03 OtherUI 0.02 Minimap 0.02 Visual 0.02 EngOpaque 0.02 Clouds 0.01 ImGui 0.01 Missile 0.01 Terrain 0.00
+[Prof] draws: shadow 2  opaque 10  trans 82 (inst 1705)  ui 6
+[Prof] ui: | Hud txt 12 ch 635 rect 19 batch 1 | Minimap txt 1 ch 11 rect 10 batch 1 | Guide txt 9 ch 305 rect 9 batch 1 | Altimeter txt 3 ch 55 rect 17 batch 1 | Timer txt 2 ch 85 rect 0 batch 1 | Radio txt 2 ch 110 rect 1 batch 1
+[Prof] FPS 61.3  frame 16.3ms | Present 11.98 Engine 2.98 EngUI 2.84 UiHud 0.76 Update 0.68 UiMinimap 0.50 UiAltimeter 0.43 UiGuide 0.40 UiRadio 0.39 UiTimer 0.36 Render 0.20 Particles 0.11 EngShadow 0.05 Hud 0.05 EngTrans 0.04 Aircraft 0.04 Sound 0.03 EngPost 0.03 OtherUI 0.02 EngOpaque 0.02 Visual 0.02 Minimap 0.02 Clouds 0.01 ImGui 0.01 Missile 0.01 Terrain 0.00
+[Prof] draws: shadow 2  opaque 10  trans 82 (inst 1705)  ui 6
+[Prof] ui: | Hud txt 11 ch 552 rect 19 batch 1 | Minimap txt 1 ch 11 rect 10 batch 1 | Guide txt 9 ch 305 rect 9 batch 1 | Altimeter txt 3 ch 58 rect 17 batch 1 | Timer txt 2 ch 85 rect 0 batch 1 | Radio txt 2 ch 110 rect 1 batch 1
+[Prof] FPS 50.7  frame 19.7ms | Present 17.24 Update 1.35 Engine 0.67 EngUI 0.59 UiHud 0.09 UiRadio 0.05 UiMinimap 0.05 UiGuide 0.05 UiAltimeter 0.04 EngShadow 0.04 UiTimer 0.04 Render 0.03 EngPost 0.03 Particles 0.02 ImGui 0.01 EngTrans 0.01 EngOpaque 0.01 Hud 0.01 Aircraft 0.00 Sound 0.00 OtherUI 0.00 Visual 0.00 Minimap 0.00 Clouds 0.00 Missile 0.00 Terrain 0.00
+[Prof] draws: shadow 0  opaque 1  trans 11 (inst 265)  ui 2
+[Prof] ui: | Hud txt 1 ch 73 rect 3 batch 0 | Minimap txt 0 ch 2 rect 1 batch 0 | Guide txt 1 ch 42 rect 1 batch 0 | Altimeter txt 0 ch 8 rect 2 batch 0 | Timer txt 0 ch 12 rect 0 batch 0 | Radio txt 0 ch 17 rect 0 batch 0
+[Prof] FPS 62.4  frame 16.0ms | Present 13.93 Engine 1.65 EngUI 1.58 Update 0.27 EngShadow 0.04 EngPost 0.03 ImGui 0.01 EngOpaque 0.00 EngTrans 0.00 Render 0.00
+[Prof] draws: shadow 0  opaque 0  trans 0 (inst 0)  ui 1
+[Prof] ui:
+[Prof] FPS 62.3  frame 16.0ms | Present 11.79 Engine 3.83 EngUI 3.76 Update 0.26 EngShadow 0.03 EngPost 0.03 ImGui 0.01 EngOpaque 0.00 EngTrans 0.00 Render 0.00
+[Prof] draws: shadow 0  opaque 0  trans 0 (inst 0)  ui 1
+[Prof] ui:
+[Prof] FPS 62.4  frame 16.0ms | Present 10.96 Engine 4.57 EngUI 4.50 Update 0.29 EngShadow 0.04 EngPost 0.03 ImGui 0.01 EngOpaque 0.01 EngTrans 0.00 Render 0.00
+[Prof] draws: shadow 0  opaque 0  trans 0 (inst 0)  ui 1
+[Prof] ui:
+[Prof] FPS 62.4  frame 16.0ms | Present 11.51 Engine 4.08 EngUI 4.01 Update 0.27 EngShadow 0.04 EngPost 0.03 ImGui 0.01 EngOpaque 0.01 EngTrans 0.00 Render 0.00
+[Prof] draws: shadow 0  opaque 0  trans 0 (inst 0)  ui 1
+[Prof] ui:
+[Prof] FPS 61.8  frame 16.2ms | Present 8.81 Engine 6.68 EngUI 6.58 Update 0.41 EngShadow 0.05 EngPost 0.04 ImGui 0.02 EngOpaque 0.01 EngTrans 0.00 Render 0.00
+[Prof] draws: shadow 0  opaque 0  trans 0 (inst 0)  ui 1
+[Prof] ui:
+[Prof] FPS 22.7  frame 44.0ms | Update 27.52 Present 12.53 Engine 3.75 EngUI 3.67 EngShadow 0.04 EngPost 0.03 ImGui 0.01 EngOpaque 0.01 EngTrans 0.00 Visual 0.00 Clouds 0.00 Render 0.00
+[Prof] draws: shadow 0  opaque 0  trans 1 (inst 1)  ui 1
+[Prof] ui:
+[Prof] FPS 62.3  frame 16.1ms | Present 12.98 Engine 2.26 EngUI 2.10 Update 0.50 EngShadow 0.07 EngPost 0.04 EngTrans 0.04 Visual 0.03 ImGui 0.02 EngOpaque 0.01 Clouds 0.01 Render 0.00
+[Prof] draws: shadow 1  opaque 3  trans 63 (inst 63)  ui 1
+[Prof] ui:
+[Prof] FPS 62.1  frame 16.1ms | Present 11.28 Engine 3.86 EngUI 3.72 Update 0.64 EngShadow 0.06 EngTrans 0.04 EngPost 0.03 Visual 0.03 ImGui 0.02 EngOpaque 0.01 Clouds 0.01 Render 0.00
+[Prof] draws: shadow 1  opaque 3  trans 66 (inst 66)  ui 1
+[Prof] ui:
+[Prof] FPS 60.6  frame 16.5ms | Present 11.48 Engine 3.87 EngUI 3.72 Update 0.44 EngShadow 0.06 EngTrans 0.04 EngPost 0.04 Visual 0.03 ImGui 0.02 EngOpaque 0.01 Clouds 0.01 Render 0.00
+[Prof] draws: shadow 1  opaque 3  trans 68 (inst 68)  ui 1
+[Prof] ui:

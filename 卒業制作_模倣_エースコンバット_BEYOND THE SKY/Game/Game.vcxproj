@@ -1,0 +1,467 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|Win32">
+      <Configuration>Debug</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Preview|Win32">
+      <Configuration>Preview</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Preview|x64">
+      <Configuration>Preview</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|Win32">
+      <Configuration>Release</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <VCProjectVersion>16.0</VCProjectVersion>
+    <ProjectGuid>{282445E9-421F-46C0-9165-6C90D7C7EFC4}</ProjectGuid>
+    <RootNamespace>Game</RootNamespace>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Preview|Win32'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Preview|x64'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings">
+  </ImportGroup>
+  <ImportGroup Label="Shared">
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Condition="'$(Configuration)|$(Platform)'=='Preview|Win32'" Label="PropertySheets">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Condition="'$(Configuration)|$(Platform)'=='Preview|x64'" Label="PropertySheets">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <LinkIncremental>true</LinkIncremental>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <LinkIncremental>true</LinkIncremental>
+    <IncludePath>$(ProjectDir);$(ProjectDir)../k2EngineLow/;$(ProjectDir)../k2EngineLow/ExEngine/;$(ProjectDir)../k2EngineLow/ExEngine/bulletPhysics/src;$(ProjectDir)../k2EngineLow/ExEngine/effekseer/install_msvc2019/include/Effekseer;$(ProjectDir)../k2EngineLow/ExEngine/effekseer/install_msvc2019/include/EffekseerRendererDX12;$(ProjectDir)..\k2EngineLow\ExEngine\Photon;$(IncludePath)</IncludePath>
+    <LibraryPath>$(ProjectDir)../exlib/$(Platform)\$(Configuration)\;$(ProjectDir)..\k2EngineLow\ExEngine\DirectXTK\Bin\Desktop_2019_Win10\$(Platform)\$(Configuration)\;$(ProjectDir)..\k2EngineLow\ExEngine\effekseer/install_msvc2019/lib;$(LibraryPath)</LibraryPath>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <LinkIncremental>false</LinkIncremental>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Preview|Win32'">
+    <LinkIncremental>false</LinkIncremental>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <LinkIncremental>false</LinkIncremental>
+    <IncludePath>$(ProjectDir);$(ProjectDir)../k2EngineLow/;$(ProjectDir)../k2EngineLow/ExEngine/;$(ProjectDir)../k2EngineLow/ExEngine/bulletPhysics/src;$(ProjectDir)../k2EngineLow/ExEngine/effekseer/install_msvc2019/include/Effekseer;$(ProjectDir)../k2EngineLow/ExEngine/effekseer/install_msvc2019/include/EffekseerRendererDX12;$(ProjectDir)..\k2EngineLow\ExEngine\Photon;$(IncludePath)</IncludePath>
+    <LibraryPath>$(ProjectDir)../exlib/$(Platform)\$(Configuration)\;$(ProjectDir)..\k2EngineLow\ExEngine\DirectXTK\Bin\Desktop_2019_Win10\$(Platform)\$(Configuration)\;$(ProjectDir)..\k2EngineLow\ExEngine\effekseer/install_msvc2019/lib;$(LibraryPath)</LibraryPath>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Preview|x64'">
+    <LinkIncremental>false</LinkIncremental>
+    <IncludePath>$(ProjectDir);$(ProjectDir)../k2EngineLow/;$(ProjectDir)../k2EngineLow/ExEngine/;$(ProjectDir)../k2EngineLow/ExEngine/bulletPhysics/src;$(ProjectDir)../k2EngineLow/ExEngine/effekseer/install_msvc2019/include/Effekseer;$(ProjectDir)../k2EngineLow/ExEngine/effekseer/install_msvc2019/include/EffekseerRendererDX12;$(ProjectDir)..\k2EngineLow\ExEngine\Photon;$(IncludePath)</IncludePath>
+    <LibraryPath>$(ProjectDir)../exlib/$(Platform)\$(Configuration)\;$(ProjectDir)..\k2EngineLow\ExEngine\DirectXTK\Bin\Desktop_2019_Win10\$(Platform)\$(Configuration)\;$(ProjectDir)..\k2EngineLow\ExEngine\effekseer/install_msvc2019/lib;$(LibraryPath)</LibraryPath>
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>_DEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+      <AdditionalIncludeDirectories>$(SolutionDir)..\ThirdParty\imgui;$(SolutionDir)..\ThirdParty\imgui\backends</AdditionalIncludeDirectories>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+    </ClCompile>
+    <Link>
+      <SubSystem>Console</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>K2_DEBUG;_DEBUG;_WINDOWS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <PrecompiledHeaderOutputFile>$(Platform)\$(Configuration)\$(TargetName).pch</PrecompiledHeaderOutputFile>
+      <RuntimeLibrary>MultiThreadedDebug</RuntimeLibrary>
+      <AdditionalIncludeDirectories>$(SolutionDir)..\ThirdParty\imgui;$(SolutionDir)..\ThirdParty\imgui\backends</AdditionalIncludeDirectories>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <AdditionalDependencies>kernel32.lib;user32.lib;gdi32.lib;winspool.lib;comdlg32.lib;advapi32.lib;shell32.lib;ole32.lib;oleaut32.lib;uuid.lib;odbc32.lib;odbccp32.lib;k2EngineLow.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalOptions>/ignore:4006 %(AdditionalOptions)</AdditionalOptions>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>NDEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+      <AdditionalIncludeDirectories>$(SolutionDir)..\ThirdParty\imgui;$(SolutionDir)..\ThirdParty\imgui\backends</AdditionalIncludeDirectories>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+    </ClCompile>
+    <Link>
+      <SubSystem>Console</SubSystem>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <OptimizeReferences>true</OptimizeReferences>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Preview|Win32'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>NDEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+      <AdditionalIncludeDirectories>$(SolutionDir)..\ThirdParty\imgui;$(SolutionDir)..\ThirdParty\imgui\backends</AdditionalIncludeDirectories>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+    </ClCompile>
+    <Link>
+      <SubSystem>Console</SubSystem>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <OptimizeReferences>true</OptimizeReferences>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>NDEBUG;_WINDOWS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <PrecompiledHeaderOutputFile>$(Platform)\$(Configuration)\$(TargetName).pch</PrecompiledHeaderOutputFile>
+      <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
+      <AdditionalIncludeDirectories>$(SolutionDir)..\ThirdParty\imgui;$(SolutionDir)..\ThirdParty\imgui\backends</AdditionalIncludeDirectories>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <OptimizeReferences>true</OptimizeReferences>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <AdditionalDependencies>kernel32.lib;user32.lib;gdi32.lib;winspool.lib;comdlg32.lib;advapi32.lib;shell32.lib;ole32.lib;oleaut32.lib;uuid.lib;odbc32.lib;odbccp32.lib;k2EngineLow.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Preview|x64'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>K2_DEBUG;NDEBUG;_WINDOWS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <PrecompiledHeaderOutputFile>$(Platform)\$(Configuration)\$(TargetName).pch</PrecompiledHeaderOutputFile>
+      <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
+      <AdditionalIncludeDirectories>$(SolutionDir)..\ThirdParty\imgui;$(SolutionDir)..\ThirdParty\imgui\backends</AdditionalIncludeDirectories>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <OptimizeReferences>true</OptimizeReferences>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <AdditionalDependencies>kernel32.lib;user32.lib;gdi32.lib;winspool.lib;comdlg32.lib;advapi32.lib;shell32.lib;ole32.lib;oleaut32.lib;uuid.lib;odbc32.lib;odbccp32.lib;k2EngineLow.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClCompile Include="Source\Debug\FrameProfiler.cpp" />
+    <ClCompile Include="Source\UI\WeaponDiagram\WeaponDiagram.cpp" />
+    <ClCompile Include="Source\UI\Radio\RadioManager.cpp" />
+    <ClCompile Include="Source\UI\Tips\Tips.cpp" />
+    <ClCompile Include="Source\UI\TargetMarkers\TargetMarkers.cpp" />
+    <ClCompile Include="Source\UI\ThreatIndicator\ThreatIndicator.cpp" />
+    <ClCompile Include="..\ThirdParty\imgui\backends\imgui_impl_dx12.cpp">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">NotUsing</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">NotUsing</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Preview|Win32'">NotUsing</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Preview|x64'">NotUsing</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="..\ThirdParty\imgui\backends\imgui_impl_win32.cpp">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">NotUsing</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">NotUsing</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Preview|Win32'">NotUsing</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Preview|x64'">NotUsing</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="..\ThirdParty\imgui\imgui.cpp">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">NotUsing</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">NotUsing</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Preview|Win32'">NotUsing</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Preview|x64'">NotUsing</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="..\ThirdParty\imgui\imgui_demo.cpp">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">NotUsing</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">NotUsing</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Preview|Win32'">NotUsing</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Preview|x64'">NotUsing</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="..\ThirdParty\imgui\imgui_draw.cpp">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">NotUsing</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">NotUsing</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Preview|Win32'">NotUsing</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Preview|x64'">NotUsing</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="..\ThirdParty\imgui\imgui_tables.cpp">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">NotUsing</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">NotUsing</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Preview|Win32'">NotUsing</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Preview|x64'">NotUsing</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="..\ThirdParty\imgui\imgui_widgets.cpp">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">NotUsing</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">NotUsing</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Preview|Win32'">NotUsing</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Preview|x64'">NotUsing</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="main.cpp" />
+    <ClCompile Include="Source\Debug\GameDebugUi.cpp" />
+    <ClCompile Include="Source\Effect\ParticleSystem.cpp" />
+    <ClCompile Include="Source\Effect\AeroEffects.cpp" />
+    <ClCompile Include="Source\Mission\MissionTable.cpp" />
+    <ClCompile Include="Source\Mission\BattleRecord.cpp" />
+    <ClCompile Include="Source\Mission\ScoreTable.cpp" />
+    <ClCompile Include="Source\Mission\ClearRecords.cpp" />
+    <ClCompile Include="Source\Mission\Tutorial.cpp" />
+    <ClCompile Include="Source\UI\TimeText.cpp" />
+    <ClCompile Include="Source\UI\MissionTimer\MissionTimer.cpp" />
+    <ClCompile Include="Source\Object\Actor\Aircraft.cpp" />
+    <ClCompile Include="Source\Object\Actor\ShipFleet.cpp" />
+    <ClCompile Include="Source\Object\Actor\FlightModel.cpp" />
+    <ClCompile Include="Source\Object\Actor\EngineFlameout.cpp" />
+    <ClCompile Include="Source\Object\Actor\Pilot\EnemyPilot\AIPilot.cpp" />
+    <ClCompile Include="Source\Object\Actor\Pilot\EnemyPilot\Enemy.cpp" />
+    <ClCompile Include="Source\Object\Actor\Pilot\IPilot.cpp" />
+    <ClCompile Include="Source\Object\Actor\Pilot\MainPilot\PlayerPilot.cpp" />
+    <ClCompile Include="Source\Object\Actor\Pilot\SubPilot\SubPlayer.cpp" />
+    <ClCompile Include="Source\Object\Actor\WeaponSystem\Missile\Missile.cpp" />
+    <ClCompile Include="Source\Object\Actor\WeaponSystem\WeaponSystem.cpp" />
+    <ClCompile Include="Source\Object\Actor\WeaponSystem\WeaponSpec.cpp" />
+    <ClCompile Include="Source\Object\Actor\WeaponSystem\MachineGun\MachineGun.cpp" />
+    <ClCompile Include="Source\Object\Camera\PlayerCamera.cpp" />
+    <ClCompile Include="Source\Object\ModelProfile.cpp" />
+    <ClCompile Include="Source\Object\GameSettings.cpp" />
+    <ClCompile Include="Source\Scene\GameLoop\GameLoop.cpp" />
+    <ClCompile Include="Source\Scene\Main\Game.cpp" />
+    <ClCompile Include="Source\Object\Terrain\Terrain.cpp" />
+    <ClCompile Include="Source\Object\Terrain\TerrainHeight.cpp" />
+    <ClCompile Include="Source\Object\Terrain\GroundField.cpp" />
+    <ClCompile Include="Source\Object\Terrain\SeaSurface.cpp" />
+    <ClCompile Include="Source\Scene\Main\PauseMenu.cpp" />
+    <ClCompile Include="Source\Scene\MissionSelect\MissionSelect.cpp" />
+    <ClCompile Include="Source\Scene\MissionSelect\StagePreview.cpp" />
+    <ClCompile Include="Source\Scene\Result\Result.cpp" />
+    <ClCompile Include="Source\Scene\Result\CrashSite.cpp" />
+    <ClCompile Include="Source\Scene\Result\BaseOffice.cpp" />
+    <ClCompile Include="Source\Scene\Title\Title.cpp" />
+    <ClCompile Include="Source\Scene\Title\TitleBackground.cpp" />
+    <ClCompile Include="Source\Scene\VolumeTest\VolumeTest.cpp" />
+    <ClCompile Include="Source\SoundManager\SoundManager.cpp" />
+    <ClCompile Include="Source\SoundManager\FlightSound.cpp" />
+    <ClCompile Include="Source\Source.cpp" />
+    <ClCompile Include="Source\UI\Hud.cpp" />
+    <ClCompile Include="Source\UI\Minimap\Minimap.cpp" />
+    <ClCompile Include="Source\UI\DamageNumbers\DamageNumbers.cpp" />
+    <ClCompile Include="Source\UI\ControlGuide\ControlGuide.cpp" />
+    <ClCompile Include="Source\UI\Altimeter\Altimeter.cpp" />
+    <ClCompile Include="Source\UI\SceneUI\LoadingUI\LoadingUI.cpp" />
+    <ClCompile Include="Source\UI\SceneUI\HangarUI\HangarUI.cpp" />
+    <ClCompile Include="Source\UI\SceneUI\TransitUI\TransitUI.cpp" />
+    <ClCompile Include="Source\Scene\Hangar\Hangar.cpp" />
+    <ClCompile Include="Source\UI\SceneUI\MissionSelectUI\MissionSelectUI.cpp" />
+    <ClCompile Include="Source\UI\SceneUI\ResultUI\ResultUI.cpp" />
+    <ClCompile Include="Source\UI\SceneUI\SceneUI.cpp" />
+    <ClCompile Include="Source\UI\SceneUI\TitleUI\TitleUI.cpp" />
+    <ClCompile Include="Source\UI\SceneUI\VolumeUI\VolumeUI.cpp" />
+    <ClCompile Include="Source\UI\UIManager.cpp" />
+    <ClCompile Include="Source\UI\UIMotion.cpp" />
+    <ClCompile Include="Source\Visual\VisualManager.cpp" />
+    <ClCompile Include="Source\Weather\Cloud\CloudField.cpp" />
+    <ClCompile Include="Source\Weather\Cloud\CloudRenderer.cpp" />
+    <ClCompile Include="Source\Weather\Cloud\WeatherStatus.cpp" />
+    <ClCompile Include="Source\Weather\Lightning\LightningState.cpp" />
+    <ClCompile Include="Source\Weather\Rain\RainState.cpp" />
+    <ClCompile Include="Source\Weather\SkyCube.cpp" />
+    <ClCompile Include="Source\Weather\SkyModel.cpp" />
+    <ClCompile Include="Source\Weather\Storm\StormField.cpp" />
+    <ClCompile Include="Source\Weather\Storm\GlobalStorm.cpp" />
+    <ClCompile Include="Source\Weather\Wind\WindField.cpp" />
+    <ClCompile Include="stdafx.cpp">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Create</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Create</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Preview|x64'">Create</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="system\system.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="Source\Debug\FrameProfiler.h" />
+    <ClInclude Include="Source\UI\WeaponDiagram\WeaponDiagram.h" />
+    <ClInclude Include="Source\UI\MenuRepeat.h" />
+    <ClInclude Include="Source\UI\Lang.h" />
+    <ClInclude Include="Source\UI\Radio\RadioManager.h" />
+    <ClInclude Include="Source\UI\Tips\Tips.h" />
+    <ClInclude Include="Source\UI\TargetMarkers\TargetMarkers.h" />
+    <ClInclude Include="Source\UI\ThreatIndicator\ThreatIndicator.h" />
+    <ClInclude Include="Source\Core\StateMachine.h" />
+    <ClInclude Include="Source\Debug\GameDebugUi.h" />
+    <ClInclude Include="Source\Effect\ParticleSystem.h" />
+    <ClInclude Include="Source\Effect\AeroEffects.h" />
+    <ClInclude Include="Source\Mission\MissionTable.h" />
+    <ClInclude Include="Source\Mission\BattleRecord.h" />
+    <ClInclude Include="Source\Mission\ScoreTable.h" />
+    <ClInclude Include="Source\Mission\ClearRecords.h" />
+    <ClInclude Include="Source\Mission\MissionArea.h" />
+    <ClInclude Include="Source\Mission\Tutorial.h" />
+    <ClInclude Include="Source\UI\TimeText.h" />
+    <ClInclude Include="Source\UI\MissionTimer\MissionTimer.h" />
+    <ClInclude Include="Source\Object\Actor\Aircraft.h" />
+    <ClInclude Include="Source\Object\Actor\ShipFleet.h" />
+    <ClInclude Include="Source\Object\Actor\FlightModel.h" />
+    <ClInclude Include="Source\Object\Actor\EngineFlameout.h" />
+    <ClInclude Include="Source\Object\Actor\Pilot\EnemyPilot\AIPilot.h" />
+    <ClInclude Include="Source\Object\Actor\Pilot\EnemyPilot\Enemy.h" />
+    <ClInclude Include="Source\Object\Actor\Pilot\IPilot.h" />
+    <ClInclude Include="Source\Object\Actor\Pilot\MainPilot\PlayerPilot.h" />
+    <ClInclude Include="Source\Object\Actor\Pilot\StateMachine.h" />
+    <ClInclude Include="Source\Object\Actor\Pilot\SubPilot\SubPlayer.h" />
+    <ClInclude Include="Source\Object\Actor\WeaponSystem\Missile\Missile.h" />
+    <ClInclude Include="Source\Object\Actor\WeaponSystem\WeaponSystem.h" />
+    <ClInclude Include="Source\Object\Actor\WeaponSystem\WeaponSpec.h" />
+    <ClInclude Include="Source\Object\Actor\WeaponSystem\MachineGun\MachineGun.h" />
+    <ClInclude Include="Source\Object\Camera\PlayerCamera.h" />
+    <ClInclude Include="Source\Object\MathUtil.h" />
+    <ClInclude Include="Source\Object\ModelProfile.h" />
+    <ClInclude Include="Source\Object\GameSettings.h" />
+    <ClInclude Include="Source\Object\PauseFlag.h" />
+    <ClInclude Include="Source\Object\Terrain\Terrain.h" />
+    <ClInclude Include="Source\Object\Terrain\TerrainHeight.h" />
+    <ClInclude Include="Source\Object\Terrain\GroundField.h" />
+    <ClInclude Include="Source\Object\Terrain\SeaSurface.h" />
+    <ClInclude Include="Source\Scene\GameLoop\GameLoop.h" />
+    <ClInclude Include="Source\Scene\Main\Game.h" />
+    <ClInclude Include="Source\Scene\Main\PauseMenu.h" />
+    <ClInclude Include="Source\Scene\MissionSelect\MissionSelect.h" />
+    <ClInclude Include="Source\Scene\MissionSelect\StagePreview.h" />
+    <ClInclude Include="Source\Scene\Result\Result.h" />
+    <ClInclude Include="Source\Scene\Result\CrashSite.h" />
+    <ClInclude Include="Source\Scene\Result\BaseOffice.h" />
+    <ClInclude Include="Source\Scene\Title\Title.h" />
+    <ClInclude Include="Source\Scene\Title\TitleBackground.h" />
+    <ClInclude Include="Source\Scene\VolumeTest\VolumeTest.h" />
+    <ClInclude Include="Source\SoundManager\SoundManager.h" />
+    <ClInclude Include="Source\SoundManager\FlightSound.h" />
+    <ClInclude Include="Source\Source.h" />
+    <ClInclude Include="Source\UI\Hud.h" />
+    <ClInclude Include="Source\UI\Minimap\Minimap.h" />
+    <ClInclude Include="Source\UI\DamageNumbers\DamageNumbers.h" />
+    <ClInclude Include="Source\UI\ControlGuide\ControlGuide.h" />
+    <ClInclude Include="Source\UI\Altimeter\Altimeter.h" />
+    <ClInclude Include="Source\UI\SceneUI\LoadingUI\LoadingUI.h" />
+    <ClInclude Include="Source\UI\SceneUI\HangarUI\HangarUI.h" />
+    <ClInclude Include="Source\UI\SceneUI\TransitUI\TransitUI.h" />
+    <ClInclude Include="Source\Scene\Hangar\Hangar.h" />
+    <ClInclude Include="Source\UI\SceneUI\MissionSelectUI\MissionSelectUI.h" />
+    <ClInclude Include="Source\UI\SceneUI\ResultUI\ResultUI.h" />
+    <ClInclude Include="Source\UI\SceneUI\SceneUI.h" />
+    <ClInclude Include="Source\UI\SceneUI\TitleUI\TitleUI.h" />
+    <ClInclude Include="Source\UI\SceneUI\VolumeUI\VolumeUI.h" />
+    <ClInclude Include="Source\UI\UIManager.h" />
+    <ClInclude Include="Source\UI\UIMotion.h" />
+    <ClInclude Include="Source\Visual\VisualManager.h" />
+    <ClInclude Include="Source\Weather\Cloud\CloudField.h" />
+    <ClInclude Include="Source\Weather\Cloud\CloudRenderer.h" />
+    <ClInclude Include="Source\Weather\Cloud\WeatherStatus.h" />
+    <ClInclude Include="Source\Weather\Lightning\LightningState.h" />
+    <ClInclude Include="Source\Weather\Rain\RainState.h" />
+    <ClInclude Include="Source\Weather\SkyCube.h" />
+    <ClInclude Include="Source\Weather\SkyModel.h" />
+    <ClInclude Include="Source\Weather\Storm\StormField.h" />
+    <ClInclude Include="Source\Weather\Storm\GlobalStorm.h" />
+    <ClInclude Include="Source\Weather\Wind\WindField.h" />
+    <ClInclude Include="stdafx.h" />
+    <ClInclude Include="system\system.h" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets">
+  </ImportGroup>
+</Project>

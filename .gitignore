@@ -66,3 +66,16 @@ vcpkg_installed/
 # test output & cache
 Testing/
 .cache/
+
+# Visual Studio
+.vs/
+x64/
+
+# Original template (not used by Game.sln)
+GameTemplate/
+
+# Needed to build and run
+!**/Photon/*/lib/*.lib
+!dxcompiler.dll
+!dxil.dll
+!**/effekseer/install_msvc2019/lib/*.lib

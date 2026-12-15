@@ -1,0 +1,687 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="Source\UI\WeaponDiagram">
+      <UniqueIdentifier>{f4d835c1-23e0-4167-9829-de7f4e480cb2}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source\UI\Radio">
+      <UniqueIdentifier>{16dd7b66-d41f-4c95-96f7-22aec61d2cd0}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source\UI\Tips">
+      <UniqueIdentifier>{17c75ddd-1764-4ba5-941b-bcda32a20260}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source\UI\TargetMarkers">
+      <UniqueIdentifier>{2f41652e-bbe0-4b55-b261-6e8dae482605}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source\UI\ThreatIndicator">
+      <UniqueIdentifier>{92735804-d9ce-4dd5-85ef-420b13109607}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="system">
+      <UniqueIdentifier>{22dd8095-74f9-46df-81a1-36675a040b1f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="imgui">
+      <UniqueIdentifier>{cd26f4d8-4806-412e-97bf-efb950caf8f1}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source">
+      <UniqueIdentifier>{2f125b31-91c8-41cd-98d2-a327f59a3dcf}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source\Scene">
+      <UniqueIdentifier>{d720f3df-1974-45aa-8fac-5b65e360419f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source\UI">
+      <UniqueIdentifier>{671e432b-8387-4a47-9963-4769cfc4d999}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source\Weather">
+      <UniqueIdentifier>{2bd91b14-2fa2-454e-888d-bd462dee8849}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source\Object">
+      <UniqueIdentifier>{d0555070-ae89-40a7-9428-68808aaf83c6}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source\Effect">
+      <UniqueIdentifier>{4226f2bc-b6fe-4958-9a20-8c1a7f1283f1}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source\Direction">
+      <UniqueIdentifier>{98e597e0-17e9-4c7a-a227-ba4fbb729794}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source\Scene\Main">
+      <UniqueIdentifier>{d3caa388-db96-46ca-aa4f-056625eca49a}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source\Scene\Result">
+      <UniqueIdentifier>{8d8c98de-7b2c-4b22-8913-10db55f1327a}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source\Scene\Title">
+      <UniqueIdentifier>{64f83d43-a01f-472b-85b7-30ecdc08c713}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source\Scene\VolumeTest">
+      <UniqueIdentifier>{46580be1-8879-459d-9ef2-addc4145e942}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source\Weather\Cloud">
+      <UniqueIdentifier>{f38f0690-d9d5-44ff-89c9-7366fc84e825}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source\Weather\Rain">
+      <UniqueIdentifier>{59ec2028-c5d8-458f-bfdf-6714b4e9ec92}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source\Weather\Wind">
+      <UniqueIdentifier>{3c61c2de-54c8-4e9a-a8ff-1c3bca125443}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source\Object\Actor">
+      <UniqueIdentifier>{d505ee44-8121-45d5-aabe-77eec181aa17}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source\Object\Stage">
+      <UniqueIdentifier>{a0f11e62-5452-41f6-8a3c-830d74a458c8}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source\Object\WorldObject">
+      <UniqueIdentifier>{efa4d406-1e78-4127-bda0-a04d342dfc1f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source\Direction\Clear">
+      <UniqueIdentifier>{4aec8ef3-03a1-4a10-bb0f-7499da72dfd7}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source\Direction\Over">
+      <UniqueIdentifier>{daa8a3cb-a4b3-4dab-b128-94ce889ac0ac}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source\Object\Actor\Pilot">
+      <UniqueIdentifier>{578c4935-85e7-4f62-b6ff-004730866561}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source\Object\Actor\Pilot\SubPlayer">
+      <UniqueIdentifier>{bbb12c22-9fb8-469f-8e66-c94a04218a5d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source\Object\Actor\WeaponSystem">
+      <UniqueIdentifier>{967efb47-d64f-4ae6-8ea9-4bc092962222}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source\Object\Actor\Pilot\EnemyPilot">
+      <UniqueIdentifier>{456fe1e8-0356-4b76-9ab9-817ef3b34454}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source\Object\Actor\Pilot\MainPilot">
+      <UniqueIdentifier>{5a5ea28b-e9d6-4ae1-a665-e8ffc7a6a386}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source\Object\Actor\WeaponSystem\Missile">
+      <UniqueIdentifier>{a8ccea02-4662-4029-a97b-4cb220dec139}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source\SoundManager">
+      <UniqueIdentifier>{fa0b07f1-0f52-42c7-a9bb-76966c06cf55}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source\Weather\Storm">
+      <UniqueIdentifier>{e5b24a9f-b94a-4ccf-b011-b0cb8a86d9ed}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source\Weather\Lightning">
+      <UniqueIdentifier>{14c341a9-dce4-43bd-8667-40306a9df35c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source\Visual">
+      <UniqueIdentifier>{dcb476fe-fd02-4252-9d21-e22a4f13a7f7}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source\Scene\GameLoop">
+      <UniqueIdentifier>{61fd060e-158f-4432-b4a2-1e3fdeb1f596}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source\Object\Camera">
+      <UniqueIdentifier>{caba095d-5fcf-4894-a333-cbca132617e8}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source\Debug">
+      <UniqueIdentifier>{e07a3143-f224-4b44-adc7-33aa9d599f89}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source\Core">
+      <UniqueIdentifier>{7cb3744c-4574-49a8-9b73-121e4686372f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source\Object\Terrain">
+      <UniqueIdentifier>{0c386ff5-48ae-4f6a-90d1-10be46a05121}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source\UI\DamageNumbers">
+      <UniqueIdentifier>{ec64605d-3430-4cb5-9ff3-98bd53bb25dc}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source\UI\Minimap">
+      <UniqueIdentifier>{99e7a186-8ba7-4650-a6f5-aaed160b461b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source\UI\SceneUI">
+      <UniqueIdentifier>{31dc9cd6-5f04-4ffe-bc4b-5d6bc9c073e0}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source\UI\SceneUI\LoadingUI">
+      <UniqueIdentifier>{91eeeed8-91de-45f4-bc8a-20be8abe970f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source\UI\SceneUI\HangarUI">
+      <UniqueIdentifier>{7331d9ca-c6b3-4ce9-bfed-08f51a4aa93c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source\UI\SceneUI\TransitUI">
+      <UniqueIdentifier>{8648ec09-eaec-4c72-a5a3-9b1fc95d2d21}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source\Scene\Hangar">
+      <UniqueIdentifier>{08d44ec2-b828-440f-a18e-c44219f89a9c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source\UI\SceneUI\MissionSelectUI">
+      <UniqueIdentifier>{c3f5ade8-e1f0-463f-a8e6-fd75f1b55e8a}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source\UI\SceneUI\ResultUI">
+      <UniqueIdentifier>{1f5c80ec-ab0f-4c59-8c26-7733eb1a5afc}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source\UI\SceneUI\TitleUI">
+      <UniqueIdentifier>{b1d517b7-0b60-46e7-b4b9-c884ba5f3acc}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source\UI\SceneUI\VolumeUI">
+      <UniqueIdentifier>{fc7317fc-e7e4-4b27-bd2e-92a3853b3f6d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source\Mission">
+      <UniqueIdentifier>{750c0abd-ad27-4f38-add2-87a9a800b29e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source\Scene\MissionSelect">
+      <UniqueIdentifier>{9117bb94-8063-4189-aeb7-ff51c72c21d1}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source\Object\Actor\WeaponSystem\MachineGun">
+      <UniqueIdentifier>{6c42db74-eeb2-43e4-a5ec-3e9c97f8d77c}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="Source\Debug\FrameProfiler.cpp">
+      <Filter>Source\Debug</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\UI\WeaponDiagram\WeaponDiagram.cpp">
+      <Filter>Source\UI\WeaponDiagram</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\UI\Radio\RadioManager.cpp">
+      <Filter>Source\UI\Radio</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\UI\Tips\Tips.cpp">
+      <Filter>Source\UI\Tips</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\UI\TargetMarkers\TargetMarkers.cpp">
+      <Filter>Source\UI\TargetMarkers</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\UI\ThreatIndicator\ThreatIndicator.cpp">
+      <Filter>Source\UI\ThreatIndicator</Filter>
+    </ClCompile>
+    <ClCompile Include="stdafx.cpp" />
+    <ClCompile Include="main.cpp" />
+    <ClCompile Include="system\system.cpp">
+      <Filter>system</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ThirdParty\imgui\imgui.cpp">
+      <Filter>imgui</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ThirdParty\imgui\imgui_demo.cpp">
+      <Filter>imgui</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ThirdParty\imgui\imgui_draw.cpp">
+      <Filter>imgui</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ThirdParty\imgui\imgui_tables.cpp">
+      <Filter>imgui</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ThirdParty\imgui\imgui_widgets.cpp">
+      <Filter>imgui</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ThirdParty\imgui\backends\imgui_impl_win32.cpp">
+      <Filter>imgui</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ThirdParty\imgui\backends\imgui_impl_dx12.cpp">
+      <Filter>imgui</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Scene\Main\Game.cpp">
+      <Filter>Source\Scene\Main</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Object\Actor\Pilot\IPilot.cpp">
+      <Filter>Source\Object\Actor\Pilot</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Object\Actor\Aircraft.cpp">
+      <Filter>Source\Object\Actor</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Object\Actor\ShipFleet.cpp">
+      <Filter>Source\Object\Actor</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Object\Actor\FlightModel.cpp">
+      <Filter>Source\Object\Actor</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Object\Actor\EngineFlameout.cpp">
+      <Filter>Source\Object\Actor</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Source.cpp">
+      <Filter>Source</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Object\Actor\Pilot\MainPilot\PlayerPilot.cpp">
+      <Filter>Source\Object\Actor\Pilot\MainPilot</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Object\Camera\PlayerCamera.cpp">
+      <Filter>Source\Object\Camera</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Object\Actor\Pilot\EnemyPilot\Enemy.cpp">
+      <Filter>Source\Object\Actor\Pilot\EnemyPilot</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Object\Actor\WeaponSystem\WeaponSystem.cpp">
+      <Filter>Source\Object\Actor\WeaponSystem</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Object\Actor\WeaponSystem\WeaponSpec.cpp">
+      <Filter>Source\Object\Actor\WeaponSystem</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Object\Actor\WeaponSystem\Missile\Missile.cpp">
+      <Filter>Source\Object\Actor\WeaponSystem\Missile</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Object\Actor\Pilot\EnemyPilot\AIPilot.cpp">
+      <Filter>Source\Object\Actor\Pilot\EnemyPilot</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Scene\Title\Title.cpp">
+      <Filter>Source\Scene\Title</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Scene\Title\TitleBackground.cpp">
+      <Filter>Source\Scene\Title</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Scene\Result\CrashSite.cpp">
+      <Filter>Source\Scene\Result</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Scene\Result\BaseOffice.cpp">
+      <Filter>Source\Scene\Result</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Scene\Result\Result.cpp">
+      <Filter>Source\Scene\Result</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Scene\VolumeTest\VolumeTest.cpp">
+      <Filter>Source\Scene\VolumeTest</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Weather\SkyCube.cpp">
+      <Filter>Source\Weather</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Weather\SkyModel.cpp">
+      <Filter>Source\Weather</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Weather\Wind\WindField.cpp">
+      <Filter>Source\Weather\Wind</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Weather\Storm\StormField.cpp">
+      <Filter>Source\Weather\Storm</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Weather\Storm\GlobalStorm.cpp">
+      <Filter>Source\Weather\Storm</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Weather\Rain\RainState.cpp">
+      <Filter>Source\Weather\Rain</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Weather\Cloud\CloudField.cpp">
+      <Filter>Source\Weather\Cloud</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Weather\Cloud\CloudRenderer.cpp">
+      <Filter>Source\Weather\Cloud</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Weather\Cloud\WeatherStatus.cpp">
+      <Filter>Source\Weather\Cloud</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Weather\Lightning\LightningState.cpp">
+      <Filter>Source\Weather\Lightning</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\UI\Hud.cpp">
+      <Filter>Source\UI</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\UI\UIManager.cpp">
+      <Filter>Source\UI</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Visual\VisualManager.cpp">
+      <Filter>Source\Visual</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\SoundManager\FlightSound.cpp">
+      <Filter>Source\SoundManager</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\SoundManager\SoundManager.cpp">
+      <Filter>Source\SoundManager</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Scene\GameLoop\GameLoop.cpp">
+      <Filter>Source\Scene\GameLoop</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Object\ModelProfile.cpp">
+      <Filter>Source\Object</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Object\GameSettings.cpp">
+      <Filter>Source\Object</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Object\Actor\Pilot\SubPilot\SubPlayer.cpp">
+      <Filter>Source\Object\Actor\Pilot\SubPlayer</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Effect\ParticleSystem.cpp">
+      <Filter>Source\Effect</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Effect\AeroEffects.cpp">
+      <Filter>Source\Effect</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Debug\GameDebugUi.cpp">
+      <Filter>Source\Debug</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Scene\Main\PauseMenu.cpp">
+      <Filter>Source\Scene\Main</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Object\Terrain\Terrain.cpp">
+      <Filter>Source\Object\Terrain</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Object\Terrain\TerrainHeight.cpp">
+      <Filter>Source\Object\Terrain</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Object\Terrain\GroundField.cpp">
+      <Filter>Source\Object\Terrain</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Object\Terrain\SeaSurface.cpp">
+      <Filter>Source\Object\Terrain</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\UI\DamageNumbers\DamageNumbers.cpp">
+      <Filter>Source\UI\DamageNumbers</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\UI\Minimap\Minimap.cpp">
+      <Filter>Source\UI\Minimap</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\UI\ControlGuide\ControlGuide.cpp">
+      <Filter>Source\UI\Minimap</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\UI\Altimeter\Altimeter.cpp">
+      <Filter>Source\UI\Minimap</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\UI\SceneUI\LoadingUI\LoadingUI.cpp">
+      <Filter>Source\UI\SceneUI\LoadingUI</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\UI\SceneUI\HangarUI\HangarUI.cpp">
+      <Filter>Source\UI\SceneUI\HangarUI</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\UI\SceneUI\TransitUI\TransitUI.cpp">
+      <Filter>Source\UI\SceneUI\TransitUI</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Scene\Hangar\Hangar.cpp">
+      <Filter>Source\Scene\Hangar</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\UI\SceneUI\MissionSelectUI\MissionSelectUI.cpp">
+      <Filter>Source\UI\SceneUI\MissionSelectUI</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\UI\SceneUI\ResultUI\ResultUI.cpp">
+      <Filter>Source\UI\SceneUI\ResultUI</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\UI\SceneUI\TitleUI\TitleUI.cpp">
+      <Filter>Source\UI\SceneUI\TitleUI</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\UI\SceneUI\VolumeUI\VolumeUI.cpp">
+      <Filter>Source\UI\SceneUI\VolumeUI</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\UI\SceneUI\SceneUI.cpp">
+      <Filter>Source\UI\SceneUI</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\UI\UIMotion.cpp">
+      <Filter>Source\UI</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Mission\MissionTable.cpp">
+      <Filter>Source\Mission</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Mission\BattleRecord.cpp">
+      <Filter>Source\Mission</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Mission\ScoreTable.cpp">
+      <Filter>Source\Mission</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Mission\Tutorial.cpp">
+      <Filter>Source\Mission</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Mission\ClearRecords.cpp">
+      <Filter>Source\Mission</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\UI\TimeText.cpp">
+      <Filter>Source\UI</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\UI\MissionTimer\MissionTimer.cpp">
+      <Filter>Source\UI</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Scene\MissionSelect\StagePreview.cpp">
+      <Filter>Source\Scene\MissionSelect</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Scene\MissionSelect\MissionSelect.cpp">
+      <Filter>Source\Scene\MissionSelect</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Object\Actor\WeaponSystem\MachineGun\MachineGun.cpp">
+      <Filter>Source\Object\Actor\WeaponSystem\MachineGun</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="Source\Debug\FrameProfiler.h">
+      <Filter>Source\Debug</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\UI\WeaponDiagram\WeaponDiagram.h">
+      <Filter>Source\UI\WeaponDiagram</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\UI\MenuRepeat.h">
+      <Filter>Source\UI</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\UI\Lang.h">
+      <Filter>Source\UI</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\UI\Radio\RadioManager.h">
+      <Filter>Source\UI\Radio</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\UI\Tips\Tips.h">
+      <Filter>Source\UI\Tips</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\UI\TargetMarkers\TargetMarkers.h">
+      <Filter>Source\UI\TargetMarkers</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\UI\ThreatIndicator\ThreatIndicator.h">
+      <Filter>Source\UI\ThreatIndicator</Filter>
+    </ClInclude>
+    <ClInclude Include="stdafx.h" />
+    <ClInclude Include="system\system.h">
+      <Filter>system</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Scene\Main\Game.h">
+      <Filter>Source\Scene\Main</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Object\Actor\Pilot\IPilot.h">
+      <Filter>Source\Object\Actor\Pilot</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Object\Actor\Aircraft.h">
+      <Filter>Source\Object\Actor</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Object\Actor\ShipFleet.h">
+      <Filter>Source\Object\Actor</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Object\Actor\FlightModel.h">
+      <Filter>Source\Object\Actor</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Object\Actor\EngineFlameout.h">
+      <Filter>Source\Object\Actor</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Source.h">
+      <Filter>Source</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Object\Actor\Pilot\MainPilot\PlayerPilot.h">
+      <Filter>Source\Object\Actor\Pilot\MainPilot</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Object\Camera\PlayerCamera.h">
+      <Filter>Source\Object\Camera</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Object\MathUtil.h">
+      <Filter>Source\Object</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Object\Actor\Pilot\EnemyPilot\Enemy.h">
+      <Filter>Source\Object\Actor\Pilot\EnemyPilot</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Object\Actor\WeaponSystem\WeaponSystem.h">
+      <Filter>Source\Object\Actor\WeaponSystem</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Object\Actor\WeaponSystem\WeaponSpec.h">
+      <Filter>Source\Object\Actor\WeaponSystem</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Object\Actor\WeaponSystem\Missile\Missile.h">
+      <Filter>Source\Object\Actor\WeaponSystem\Missile</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Object\Actor\Pilot\EnemyPilot\AIPilot.h">
+      <Filter>Source\Object\Actor\Pilot\EnemyPilot</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Scene\Title\Title.h">
+      <Filter>Source\Scene\Title</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Scene\Title\TitleBackground.h">
+      <Filter>Source\Scene\Title</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Scene\Result\CrashSite.h">
+      <Filter>Source\Scene\Result</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Scene\Result\BaseOffice.h">
+      <Filter>Source\Scene\Result</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Scene\Result\Result.h">
+      <Filter>Source\Scene\Result</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Scene\VolumeTest\VolumeTest.h">
+      <Filter>Source\Scene\VolumeTest</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Weather\SkyCube.h">
+      <Filter>Source\Weather</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Weather\SkyModel.h">
+      <Filter>Source\Weather</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Weather\Wind\WindField.h">
+      <Filter>Source\Weather\Wind</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Weather\Storm\StormField.h">
+      <Filter>Source\Weather\Storm</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Weather\Storm\GlobalStorm.h">
+      <Filter>Source\Weather\Storm</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Weather\Rain\RainState.h">
+      <Filter>Source\Weather\Rain</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Weather\Cloud\CloudField.h">
+      <Filter>Source\Weather\Cloud</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Weather\Cloud\CloudRenderer.h">
+      <Filter>Source\Weather\Cloud</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Weather\Cloud\WeatherStatus.h">
+      <Filter>Source\Weather\Cloud</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Weather\Lightning\LightningState.h">
+      <Filter>Source\Weather\Lightning</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\UI\Hud.h">
+      <Filter>Source\UI</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\UI\UIManager.h">
+      <Filter>Source\UI</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Visual\VisualManager.h">
+      <Filter>Source\Visual</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\SoundManager\FlightSound.h">
+      <Filter>Source\SoundManager</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\SoundManager\SoundManager.h">
+      <Filter>Source\SoundManager</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Scene\GameLoop\GameLoop.h">
+      <Filter>Source\Scene\GameLoop</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Object\ModelProfile.h">
+      <Filter>Source\Object</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Object\GameSettings.h">
+      <Filter>Source\Object</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Object\PauseFlag.h">
+      <Filter>Source\Object</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Object\Actor\Pilot\SubPilot\SubPlayer.h">
+      <Filter>Source\Object\Actor\Pilot\SubPlayer</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Object\Actor\Pilot\StateMachine.h">
+      <Filter>Source\Object\Actor\Pilot</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Effect\ParticleSystem.h">
+      <Filter>Source\Effect</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Effect\AeroEffects.h">
+      <Filter>Source\Effect</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Debug\GameDebugUi.h">
+      <Filter>Source\Debug</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Core\StateMachine.h">
+      <Filter>Source\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Scene\Main\PauseMenu.h">
+      <Filter>Source\Scene\Main</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Object\Terrain\Terrain.h">
+      <Filter>Source\Object\Terrain</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Object\Terrain\TerrainHeight.h">
+      <Filter>Source\Object\Terrain</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Object\Terrain\GroundField.h">
+      <Filter>Source\Object\Terrain</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Object\Terrain\SeaSurface.h">
+      <Filter>Source\Object\Terrain</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\UI\DamageNumbers\DamageNumbers.h">
+      <Filter>Source\UI\DamageNumbers</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\UI\Minimap\Minimap.h">
+      <Filter>Source\UI\Minimap</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\UI\ControlGuide\ControlGuide.h">
+      <Filter>Source\UI\Minimap</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\UI\Altimeter\Altimeter.h">
+      <Filter>Source\UI\Minimap</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\UI\SceneUI\LoadingUI\LoadingUI.h">
+      <Filter>Source\UI\SceneUI\LoadingUI</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\UI\SceneUI\HangarUI\HangarUI.h">
+      <Filter>Source\UI\SceneUI\HangarUI</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\UI\SceneUI\TransitUI\TransitUI.h">
+      <Filter>Source\UI\SceneUI\TransitUI</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Scene\Hangar\Hangar.h">
+      <Filter>Source\Scene\Hangar</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\UI\SceneUI\MissionSelectUI\MissionSelectUI.h">
+      <Filter>Source\UI\SceneUI\MissionSelectUI</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\UI\SceneUI\ResultUI\ResultUI.h">
+      <Filter>Source\UI\SceneUI\ResultUI</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\UI\SceneUI\TitleUI\TitleUI.h">
+      <Filter>Source\UI\SceneUI\TitleUI</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\UI\SceneUI\VolumeUI\VolumeUI.h">
+      <Filter>Source\UI\SceneUI\VolumeUI</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\UI\SceneUI\SceneUI.h">
+      <Filter>Source\UI\SceneUI</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\UI\UIMotion.h">
+      <Filter>Source\UI</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Mission\MissionTable.h">
+      <Filter>Source\Mission</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Mission\BattleRecord.h">
+      <Filter>Source\Mission</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Mission\ScoreTable.h">
+      <Filter>Source\Mission</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Mission\Tutorial.h">
+      <Filter>Source\Mission</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Mission\ClearRecords.h">
+      <Filter>Source\Mission</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Mission\MissionArea.h">
+      <Filter>Source\Mission</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\UI\TimeText.h">
+      <Filter>Source\UI</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\UI\MissionTimer\MissionTimer.h">
+      <Filter>Source\UI</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Scene\MissionSelect\StagePreview.h">
+      <Filter>Source\Scene\MissionSelect</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Scene\MissionSelect\MissionSelect.h">
+      <Filter>Source\Scene\MissionSelect</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Object\Actor\WeaponSystem\MachineGun\MachineGun.h">
+      <Filter>Source\Object\Actor\WeaponSystem\MachineGun</Filter>
+    </ClInclude>
+  </ItemGroup>
+</Project>
