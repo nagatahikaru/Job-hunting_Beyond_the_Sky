@@ -49,6 +49,13 @@ namespace {
 		{ false, L"作戦空域を離脱している。直ちに戻れ。", snd::Id::VoiceAreaOut, 4.6f, nullptr, snd::Id::VoiceAreaOut, 0.0f, 0.0f, L"You are leaving the mission area. Return immediately.", nullptr },
 		// AreaFail（戻らなかった：失敗）
 		{ false, L"作戦空域を離脱した。作戦は失敗だ。", snd::Id::VoiceAreaFail, 4.8f, nullptr, snd::Id::VoiceAreaFail, 0.0f, 0.0f, L"You have left the mission area. The mission has failed.", nullptr },
+		// TowerTaxi / TowerClear / TowerRotate / TowerGo（離陸。管制塔の声）
+		{ false, L"管制塔より一番機。滑走路への進入を許可する。", snd::Id::VoiceTowerTaxi, 4.8f, nullptr, snd::Id::VoiceTowerTaxi, 0.0f, 0.0f, L"Tower to lead. You are cleared onto the runway.", nullptr },
+		{ false, L"離陸を許可する。ここから操縦を渡す。エンジン全開で加速せよ。", snd::Id::VoiceTowerClear, 6.3f, nullptr, snd::Id::VoiceTowerClear, 0.0f, 0.0f, L"Cleared for takeoff. You have control. Full throttle.", nullptr },
+		{ false, L"速度よし。機首を上げろ。", snd::Id::VoiceTowerRotate, 3.1f, nullptr, snd::Id::VoiceTowerRotate, 0.0f, 0.0f, L"Speed is good. Rotate.", nullptr },
+		{ false, L"離陸を確認。作戦空域へ向かえ。健闘を祈る。", snd::Id::VoiceTowerGo, 5.4f, nullptr, snd::Id::VoiceTowerGo, 0.0f, 0.0f, L"You're airborne. Proceed to the mission area. Good luck.", nullptr },
+		// LastDown（最後の敵機。自機は自動操縦になる）
+		{ false, L"最後の敵機の撃墜を確認。自動操縦に切り替える。", snd::Id::VoiceLastDown, 5.4f, nullptr, snd::Id::VoiceLastDown, 0.0f, 0.0f, L"Last enemy down. Switching you to autopilot.", nullptr },
 	};
 	static_assert(sizeof(LINES) / sizeof(LINES[0]) == static_cast<int>(RadioManager::Line::COUNT), "LINES の行数を RadioManager::Line に合わせる");
 
@@ -118,7 +125,8 @@ void RadioManager::Start(Line line)
 	const LineDef& d = LINES[static_cast<int>(line)];
 	const bool asCmd = d.wingman && !m_hasWingmen;   // 味方がいないので、司令部が代わりに話す
 	const bool wing = d.wingman && !asCmd;
-	m_speaker->SetText(wing ? lang::T(L"WINGMAN", L"僚機") : lang::T(L"HQ", L"司令部"));
+	const bool tower = line >= Line::TowerTaxi && line <= Line::TowerGo;
+	m_speaker->SetText(wing ? lang::T(L"WINGMAN", L"僚機") : (tower ? lang::T(L"TOWER", L"管制塔") : lang::T(L"HQ", L"司令部")));
 	m_speaker->color = wing ? Vector4(0.55f, 0.85f, 1.0f, 1.0f) : Vector4(1.0f, 0.85f, 0.35f, 1.0f);
 	if (lang::IsJa()) m_text->SetText(asCmd ? d.cmdText : d.text);
 	else              m_text->SetText(asCmd ? (d.cmdTextEn ? d.cmdTextEn : d.cmdText) : d.textEn);
@@ -130,6 +138,7 @@ void RadioManager::Start(Line line)
 void RadioManager::Announce(Line line, bool now)
 {
 	if (!m_inited || !Has(line)) return;
+	if (line == Line::LastDown) m_said[static_cast<int>(Line::Complete)] = true;   // 同じ意味のセリフを続けない
 	if (now) { m_queued = Line::COUNT; Start(line); return; }   // 急ぎ：待たせていたセリフも捨てて、いますぐ
 	Say(line);
 }

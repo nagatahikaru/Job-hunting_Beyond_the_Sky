@@ -1,10 +1,11 @@
-showControlGuide=0
+showControlGuide=1
 showDamageNumbers=1
 difficulty=1
 showButtonIcons=1
+takeoffScene=1
 specialWeapon=2
 language=0
-credits=-13000
-upgrade0=3
-upgrade1=3
-upgrade2=3
+credits=11851
+upgrade0=0
+upgrade1=0
+upgrade2=0

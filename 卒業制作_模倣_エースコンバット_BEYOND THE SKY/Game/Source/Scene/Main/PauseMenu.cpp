@@ -98,12 +98,12 @@ namespace {
 const wchar_t* PauseMenu::MainLabel(int row)
 {
 	switch (row) {
-	case ROW_RESUME:   return lang::T(L"BACK TO STAGE", L"ステージへ戻る");
+	case ROW_RESUME:   return lang::T(L"BACK TO STAGE", L"戦闘に戻る");
 	case ROW_STATUS:   return lang::T(L"MISSION STATUS", L"作戦の状況");
 	case ROW_VOLUME:   return lang::T(L"VOLUME", L"音量");
-	case ROW_CONTROLS: return lang::T(L"CONTROLS", L"操作一覧");
-	case ROW_RETRY:    return lang::T(L"RETRY MISSION", L"ミッションをやり直す");
-	default:           return lang::T(L"BACK TO MISSION SELECT", L"ミッション選択へ戻る");
+	case ROW_CONTROLS: return lang::T(L"CONTROLS", L"操作方法");
+	case ROW_RETRY:    return lang::T(L"RETRY MISSION", L"最初からやり直す");
+	default:           return lang::T(L"BACK TO MISSION SELECT", L"作戦選択へ戻る");
 	}
 }
 
@@ -114,6 +114,8 @@ const wchar_t* PauseMenu::SubLabel(int row)
 	case SUB_VIEW:   return lang::T(L"VIEW CONTROLS", L"操作の一覧を見る");
 	case SUB_DAMAGE:
 		return GameSettings::Get().showDamageNumbers ? lang::T(L"DAMAGE: ON", L"ダメージ表示：ON") : lang::T(L"DAMAGE: OFF", L"ダメージ表示：OFF");
+	case SUB_TAKEOFF:   // 今の戦闘には効かない（もう始まっている）。次の出撃・やり直しから
+		return GameSettings::Get().takeoffScene ? lang::T(L"TAKEOFF SCENE: ON (NEXT SORTIE)", L"出撃の演出：ON（次の出撃から）") : lang::T(L"TAKEOFF SCENE: OFF (NEXT SORTIE)", L"出撃の演出：OFF（次の出撃から）");
 	default:         return lang::T(L"LANGUAGE / 言語: ENGLISH", L"言語 / LANGUAGE：日本語");   // 両方の言葉を出す（読めない言語になっても、戻し方が分かるように）
 	}
 }
@@ -139,10 +141,11 @@ const wchar_t* PauseMenu::VolLabel(int row)
 void PauseMenu::ApplyLanguage()
 {
 	m_appliedLanguage = GameSettings::Get().language;
+	m_title->SetText(lang::T(L"PAUSE", L"一時停止"));
 	for (int i = 0; i < MAIN_ROWS; i++) m_mainText[i]->SetText(RowLabel(i));
-	m_mainHead->SetText(m_inSub ? lang::T(L"CONTROLS", L"操作一覧") : L"");
+	m_mainHead->SetText(m_inSub ? lang::T(L"CONTROLS", L"操作方法") : L"");
 	for (int i = 0; i < VOL_ROWS; i++) m_volName[i]->SetText(VolLabel(i));
-	m_mainFooter->SetText(lang::T(L"UP/DOWN: SELECT   A: OK   B: BACK TO STAGE", L"上下：選ぶ　　A：決定　　B：ステージへ戻る"));
+	m_mainFooter->SetText(lang::T(L"UP/DOWN: SELECT   A: OK   B: BACK TO STAGE", L"上下：選ぶ　　A：決定　　B：戦闘に戻る"));
 	m_volFooter->SetText(lang::T(L"UP/DOWN: SELECT   LEFT/RIGHT: CHANGE   A/B: BACK", L"上下：選ぶ　　左右：変える　　A / B：戻る"));
 	m_mainTip->SetText(tips::Random());   // コツも、いまの言語のものに引き直す
 	const bool ja = lang::IsJa();
@@ -164,7 +167,7 @@ bool PauseMenu::Start()
 	m_winFrame = m_bg.AddRect(0.0f, 0.0f, 0.0f, 0.0f, FRAME_COLOR);                     // 枠（本体より少し大きい四角）
 	m_winBody = m_bg.AddRect(0.0f, 0.0f, 0.0f, 0.0f, BODY_COLOR);                       // 本体
 	m_winHeader = m_bg.AddRect(0.0f, 0.0f, 0.0f, 0.0f, HEADER_COLOR);                   // 見出しの帯
-	m_title = m_bg.AddText(L"PAUSE", 0.0f, 0.0f, TITLE_SCALE,{ 1.0f, 1.0f, 1.0f, 1.0f });
+	m_title = m_bg.AddText(lang::T(L"PAUSE", L"一時停止"), 0.0f, 0.0f, TITLE_SCALE,{ 1.0f, 1.0f, 1.0f, 1.0f });
 	m_title->SetShadow(true, 2.0f, { 0.0f, 0.0f, 0.0f, 0.8f });
 	// 開いたときは、少し小さい所から広がる
 	m_winW = WIN_MAIN_W * WIN_OPEN_RATIO;
@@ -186,7 +189,7 @@ bool PauseMenu::Start()
 		m_mainMark[k]->rotationDeg = 45.0f;
 	}
 	m_mainFooter = m_main.AddText(L"", 0.0f, FOOTER_Y, 0.8f, { 0.9f, 0.95f, 1.0f, 1.0f });
-	m_mainHead = m_main.AddText(L"", 0.0f, MAIN_TOP_Y + MAIN_HEAD_UP, 0.7f, { 1.0f, 0.85f, 0.35f, 1.0f });   // 子の一覧の見出し（操作一覧）
+	m_mainHead = m_main.AddText(L"", 0.0f, MAIN_TOP_Y + MAIN_HEAD_UP, 0.7f, { 1.0f, 0.85f, 0.35f, 1.0f });   // 子の一覧の見出し（操作方法）
 	m_mainTip = m_main.AddText(L"", 0.0f, MAIN_TIPS_Y, 0.75f, { 1.0f, 0.85f, 0.35f, 1.0f });   // 攻略のコツを 1 つ（作業表 No.13。開くたびに変わる）
 	m_mainTip->maxWidth = WIN_MAIN_W - TIPS_MARGIN * 2.0f;   // 長いコツでも、ウィンドウの端に付かないよう縮める（前は左右 40 ずつで、端いっぱいだった）
 
@@ -285,10 +288,10 @@ void PauseMenu::Update()
 		for (int k = 0; k < 2; k++) m_main.MoveTo(m_mainMark[k], k == 0 ? -MARK_X : MARK_X, m_mainY[m_mainSel], 0.12f, ui::Ease::OutCubic);
 		m_mainCursor->color.w = 0.35f + 0.1f * std::sin(m_time * 5.0f);
 		for (int i = 0; i < MAIN_ROWS; i++) m_mainText[i]->SetText(RowLabel(i));   // ON・OFF と、やり直しの確かめの文字を、いまの状態に
-		m_mainHead->SetText(m_inSub ? lang::T(L"CONTROLS", L"操作一覧") : L"");
+		m_mainHead->SetText(m_inSub ? lang::T(L"CONTROLS", L"操作方法") : L"");
 		m_mainFooter->SetText(m_inSub
 			? lang::T(L"UP/DOWN: SELECT   A: OK   B: BACK", L"上下：選ぶ　　A：決定　　B：戻る")
-			: lang::T(L"UP/DOWN: SELECT   A: OK   B: BACK TO STAGE", L"上下：選ぶ　　A：決定　　B：ステージへ戻る"));
+			: lang::T(L"UP/DOWN: SELECT   A: OK   B: BACK TO STAGE", L"上下：選ぶ　　A：決定　　B：戦闘に戻る"));
 		for (int i = 0; i < MAIN_ROWS; i++) {
 			const float c = (i == m_mainSel) ? 1.0f : 0.6f;     // 選んでいない項目は、少し暗く
 			m_mainText[i]->color.x = m_mainText[i]->color.y = m_mainText[i]->color.z = c;
@@ -390,6 +393,10 @@ void PauseMenu::UpdateMain(SoundManager& sm)
 		if (m_mainSel == SUB_VIEW) { m_mode = Mode::Controls; m_inputLock = 0.15f; }   // 全部の操作の一覧へ（B で子の一覧に戻る）
 		else if (m_mainSel == SUB_DAMAGE) {           // ダメージの数字を、出す・出さないに切り替えて、保存する
 			gs.showDamageNumbers = !gs.showDamageNumbers;
+			gs.Save();
+		}
+		else if (m_mainSel == SUB_TAKEOFF) {          // 出撃の演出を ON・OFF にして、保存する
+			gs.takeoffScene = !gs.takeoffScene;
 			gs.Save();
 		}
 		else {                                        // 日本語 ⇔ 英語。保存して、次の起動でも使う

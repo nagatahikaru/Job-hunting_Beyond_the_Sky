@@ -21,6 +21,10 @@ namespace {
 	const float LIST_TEXT_MAX = 790.0f;     // 左の一覧（枠 -840〜40、文字は -780 から）
 	const float DETAIL_TEXT_MAX = 720.0f;   // 右の詳細の、中央にそろえる文字（枠 70〜830）
 	const float INFO_TEXT_MAX = 700.0f;     // 右の詳細の、左にそろえる文字（110 から）
+	// 難易度と出撃の演出は、詳細の枠のいちばん下の行に、左右にならべる（枠の中に、もう 1 行入る場所が無いため）
+	const float SETTING_Y = -265.0f;
+	const float TAKEOFF_X = 470.0f;
+	const float SETTING_TEXT_MAX = 340.0f;
 
 	void SetBrightness(ui::UIText* text, float c)
 	{
@@ -33,7 +37,7 @@ void MissionSelectUI::OnBuild()
 	m_ui.AddScreen({ 0.02f, 0.04f, 0.10f, 0.15f });   // 後ろのステージの空撮が見えるように、ごく薄く
 	m_backFade = m_ui.AddScreen({ 0.0f, 0.0f, 0.0f, 0.0f });   // ステージを入れ替えるときの黒い幕（ふだんは透明）
 	m_ui.AddRect(-400.0f, -20.0f, 880.0f, 800.0f, { 0.0f, 0.0f, 0.0f, 0.5f });   // 左の一覧の後ろ（文字を読みやすく）
-	auto* title = AddLabel(m_ui, L"MISSION SELECT", 0.0f, 454.0f, 1.8f, { 1.0f, 1.0f, 1.0f, 1.0f }, true);
+	auto* title = AddLabel(m_ui, lang::T(L"MISSION SELECT", L"作戦選択"), 0.0f, 454.0f, 1.8f, { 1.0f, 1.0f, 1.0f, 1.0f }, true);
 	title->SetShadow(true, 2.0f, { 0.0f, 0.0f, 0.0f, 0.8f });
 
 	// 種類の見出し（左右で切り替え）
@@ -67,9 +71,11 @@ void MissionSelectUI::OnBuild()
 
 	// 難易度（右の詳細の下。X で切り替え）
 	m_difficulty = AddLabel(m_ui, L"", 110.0f, -265.0f, INFO_SCALE, { 1.0f, 1.0f, 1.0f, 1.0f }, false);
-	m_difficulty->maxWidth = INFO_TEXT_MAX;
+	m_difficulty->maxWidth = SETTING_TEXT_MAX;
+	m_takeoff = AddLabel(m_ui, L"", TAKEOFF_X, SETTING_Y, INFO_SCALE, { 1.0f, 1.0f, 1.0f, 1.0f }, false);
+	m_takeoff->maxWidth = SETTING_TEXT_MAX;
 
-	AddLabel(m_ui, lang::T(L"LEFT/RIGHT: TYPE   UP/DOWN: MISSION   X: DIFFICULTY   A: SORTIE   B: TITLE", L"左右：種類　　上下：ミッション　　X：難易度　　A：出撃　　B：タイトル"), 0.0f, -454.0f, 0.8f, { 0.9f, 0.95f, 1.0f, 1.0f }, true)->maxWidth = 1800.0f;
+	AddLabel(m_ui, lang::T(L"LEFT/RIGHT: TYPE   UP/DOWN: MISSION   X: DIFFICULTY   Y: TAKEOFF SCENE   A: SORTIE   B: TITLE", L"左右：種類　　上下：作戦　　X：難易度　　Y：出撃の演出　　A：出撃　　B：タイトル"), 0.0f, -454.0f, 0.8f, { 0.9f, 0.95f, 1.0f, 1.0f }, true)->maxWidth = 1800.0f;
 }
 
 void MissionSelectUI::OnUpdate(float dt)
@@ -81,8 +87,16 @@ void MissionSelectUI::OnUpdate(float dt)
 void MissionSelectUI::ShowDifficulty(bool easy)
 {
 	if (m_difficulty == nullptr) return;
-	SetLabel(m_difficulty, easy ? lang::T(L"DIFFICULTY : EASY  (SLOWER ENEMIES, FEWER ATTACKS)", L"難易度：EASY（敵が遅く、攻撃が少ない）") : lang::T(L"DIFFICULTY : HARD", L"難易度：HARD"), 110.0f, -265.0f, INFO_SCALE, false);
+	// 今の難易度だけを出す。どちらも同じ文字数・同じ位置・同じ大きさなので、字と色だけがパッと切り替わる
+	SetLabel(m_difficulty, easy ? lang::T(L"DIFFICULTY : EASY", L"難易度：易しい") : lang::T(L"DIFFICULTY : HARD", L"難易度：難しい"), 110.0f, -265.0f, INFO_SCALE, false);
 	m_difficulty->color = easy ? Vector4(0.55f, 1.0f, 0.65f, 1.0f) : Vector4(1.0f, 0.65f, 0.25f, 1.0f);
+}
+
+void MissionSelectUI::ShowTakeoff(bool on)
+{
+	if (m_takeoff == nullptr) return;
+	SetLabel(m_takeoff, on ? lang::T(L"TAKEOFF SCENE : ON", L"出撃の演出：ON") : lang::T(L"TAKEOFF SCENE : OFF", L"出撃の演出：OFF"), TAKEOFF_X, SETTING_Y, INFO_SCALE, false);
+	m_takeoff->color = on ? Vector4(0.55f, 0.85f, 1.0f, 1.0f) : Vector4(0.7f, 0.7f, 0.7f, 1.0f);
 }
 
 void MissionSelectUI::ShowBrief(const wchar_t* en, const wchar_t* ja)
@@ -106,7 +120,7 @@ void MissionSelectUI::Refresh(MissionCategory category, int top, int selected)
 		const int n = top + i;
 		if (n >= count) { SetLabel(m_row[i], L"", ROW_X, RowY(i), ROW_SCALE, false); continue; }
 		const Mission m = missions::Get(category, n);
-		const wchar_t* name = missions::IsContentRandom(category) ? L"???" : missions::Content(m).name;   // ランダムは、出撃まで内容が分からない
+		const wchar_t* name = missions::IsContentRandom(category) ? L"???" : missions::Name(missions::Content(m));   // ランダムは、出撃まで内容が分からない
 		wchar_t buf[96];
 		swprintf_s(buf, L"%02d  %ls  /  %ls", n + 1, name, missions::TerrainName(m.terrain));
 		SetLabel(m_row[i], buf, ROW_X, RowY(i), n == selected ? ROW_SCALE * 1.12f : ROW_SCALE * 0.92f, false);   // 選んでいる行を大きく、ほかを小さく（作業表 No.40）
@@ -124,21 +138,21 @@ void MissionSelectUI::Refresh(MissionCategory category, int top, int selected)
 	swprintf_s(buf, lang::T(L"TERRAIN : %ls", L"地形：%ls"), missions::TerrainName(mission.terrain));
 	SetLabel(m_info[0], buf, 110.0f, 110.0f, INFO_SCALE, false);
 	if (missions::IsTutorial(category)) {
-		SetLabel(m_name, L"TUTORIAL", 450.0f, 270.0f, 1.5f, true);
+		SetLabel(m_name, missions::Name(missions::Content(mission)), 450.0f, 270.0f, 1.5f, true);
 		ShowBrief(L"TRY EVERY CONTROL ONCE, THEN FIGHT", missions::Content(mission).briefJp);
 		SetLabel(m_info[1], lang::T(L"ENEMY : 1  (TRAINEE / NO ATTACK)", L"敵：1 機（練習相手・攻撃しない）"), 110.0f, 30.0f, INFO_SCALE, false);
 		SetLabel(m_info[2], lang::T(L"ALLY : 0", L"味方：0 機"), 110.0f, -50.0f, INFO_SCALE, false);
 	}
 	else if (missions::IsContentRandom(category)) {
 		// 内容は出撃のときに決まるので、敵・味方は「?」
-		SetLabel(m_name, L"RANDOM MISSION", 450.0f, 270.0f, 1.5f, true);
+		SetLabel(m_name, lang::T(L"RANDOM MISSION", L"遭遇戦"), 450.0f, 270.0f, 1.5f, true);
 		ShowBrief(L"ENEMIES CHANGE EVERY SORTIE", L"出撃するたびに、敵の数・強さと味方が変わる");
 		SetLabel(m_info[1], lang::T(L"ENEMY : ?", L"敵：?"), 110.0f, 30.0f, INFO_SCALE, false);
 		SetLabel(m_info[2], lang::T(L"ALLY : ?", L"味方：?"), 110.0f, -50.0f, INFO_SCALE, false);
 	}
 	else {
 		const MissionContent& c = missions::Content(mission);
-		SetLabel(m_name, c.name, 450.0f, 270.0f, 1.5f, true);
+		SetLabel(m_name, missions::Name(c), 450.0f, 270.0f, 1.5f, true);
 		ShowBrief(c.brief, c.briefJp ? c.briefJp : c.brief);
 		if (c.shipCount > 0) swprintf_s(buf, lang::T(L"ENEMY : %d + %d SHIPS  (%ls)", L"敵：%d 機 + 船 %d 隻（%ls）"), c.enemyCount, c.shipCount, missions::LevelName(c.enemyLevel));
 		else                 swprintf_s(buf, lang::T(L"ENEMY : %d  (%ls)", L"敵：%d 機（%ls）"), c.enemyCount, missions::LevelName(c.enemyLevel));

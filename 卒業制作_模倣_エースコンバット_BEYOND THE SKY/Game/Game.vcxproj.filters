@@ -1,6 +1,15 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup>
+    <Filter Include="Source\Object\Wreck">
+      <UniqueIdentifier>{7c1e5a21-4b3d-4f6a-9c21-5d8e0a7b3c11}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source\Object\Base">
+      <UniqueIdentifier>{7c1e5a22-4b3d-4f6a-9c21-5d8e0a7b3c12}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source\UI\TakeoffUI">
+      <UniqueIdentifier>{7c1e5a23-4b3d-4f6a-9c21-5d8e0a7b3c13}</UniqueIdentifier>
+    </Filter>
     <Filter Include="Source\UI\WeaponDiagram">
       <UniqueIdentifier>{f4d835c1-23e0-4167-9829-de7f4e480cb2}</UniqueIdentifier>
     </Filter>
@@ -260,8 +269,32 @@
     <ClCompile Include="Source\Scene\Title\TitleBackground.cpp">
       <Filter>Source\Scene\Title</Filter>
     </ClCompile>
-    <ClCompile Include="Source\Scene\Result\CrashSite.cpp">
+    <ClCompile Include="Source\Scene\Result\ReturnToBase.cpp">
       <Filter>Source\Scene\Result</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Scene\Result\WreckSite.cpp">
+      <Filter>Source\Scene\Result</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Scene\Main\TakeoffDirector.cpp">
+      <Filter>Source\Scene\Main</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Object\Wreck\Wreck.cpp">
+      <Filter>Source\Object\Wreck</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Object\Base\AirBase.cpp">
+      <Filter>Source\Object\Base</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Object\Camera\EventCamera.cpp">
+      <Filter>Source\Object\Camera</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Object\Actor\Pilot\AutoPilot.cpp">
+      <Filter>Source\Object\Actor\Pilot</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Object\Terrain\SeaWave.cpp">
+      <Filter>Source\Object\Terrain</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\UI\TakeoffUI\TakeoffUI.cpp">
+      <Filter>Source\UI\TakeoffUI</Filter>
     </ClCompile>
     <ClCompile Include="Source\Scene\Result\BaseOffice.cpp">
       <Filter>Source\Scene\Result</Filter>
@@ -467,6 +500,9 @@
     <ClInclude Include="Source\Object\Actor\ShipFleet.h">
       <Filter>Source\Object\Actor</Filter>
     </ClInclude>
+    <ClInclude Include="Source\Object\Actor\ShipHull.h">
+      <Filter>Source\Object\Actor</Filter>
+    </ClInclude>
     <ClInclude Include="Source\Object\Actor\FlightModel.h">
       <Filter>Source\Object\Actor</Filter>
     </ClInclude>
@@ -506,8 +542,44 @@
     <ClInclude Include="Source\Scene\Title\TitleBackground.h">
       <Filter>Source\Scene\Title</Filter>
     </ClInclude>
-    <ClInclude Include="Source\Scene\Result\CrashSite.h">
+    <ClInclude Include="Source\Scene\Result\ReturnToBase.h">
       <Filter>Source\Scene\Result</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Scene\Result\WreckSite.h">
+      <Filter>Source\Scene\Result</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Scene\Main\TakeoffDirector.h">
+      <Filter>Source\Scene\Main</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Object\Wreck\Wreck.h">
+      <Filter>Source\Object\Wreck</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Object\Base\AirBase.h">
+      <Filter>Source\Object\Base</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Object\Base\BaseKind.h">
+      <Filter>Source\Object\Base</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Object\Camera\EventCamera.h">
+      <Filter>Source\Object\Camera</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Object\Actor\Pilot\AutoPilot.h">
+      <Filter>Source\Object\Actor\Pilot</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Object\Terrain\SeaWave.h">
+      <Filter>Source\Object\Terrain</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\UI\TakeoffUI\TakeoffUI.h">
+      <Filter>Source\UI\TakeoffUI</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Scene\Result\ResultView.h">
+      <Filter>Source\Scene\Result</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Object\Wreck\WreckFate.h">
+      <Filter>Source\Object\Wreck</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Object\CombatHold.h">
+      <Filter>Source\Object</Filter>
     </ClInclude>
     <ClInclude Include="Source\Scene\Result\BaseOffice.h">
       <Filter>Source\Scene\Result</Filter>

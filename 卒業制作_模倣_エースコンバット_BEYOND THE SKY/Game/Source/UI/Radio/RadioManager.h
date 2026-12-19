@@ -22,7 +22,10 @@ class RadioManager
 {
 public:
 	/// <summary>セリフの種類。</summary>
-	enum class Line { Start, Contact, Missile, Hit, LowHp, Kill, AllyKill, LastOne, TimeLow, Complete, AreaWarn, AreaOut, AreaFail, COUNT };
+	enum class Line { Start, Contact, Missile, Hit, LowHp, Kill, AllyKill, LastOne, TimeLow, Complete, AreaWarn, AreaOut, AreaFail,
+		TowerTaxi, TowerClear, TowerRotate, TowerGo,   // 管制塔（離陸の演出。TakeoffDirector が頼む）
+		LastDown,                                      // 最後の敵機を落とした（Game が頼む。このあと Complete は言わない）
+		COUNT };
 
 	/// <summary>字幕の部品を作る。ロードのときに 1 回。</summary>
 	/// <param name="hasWingmen">味方（僚機）がいるミッションか。</param>
@@ -55,7 +58,7 @@ private:
 
 	ui::UIManager m_ui;
 	ui::UIRect* m_back = nullptr;        // 字幕の後ろの帯
-	ui::UIText* m_speaker = nullptr;     // 「司令部」「僚機」
+	ui::UIText* m_speaker = nullptr;     // 「司令部」「僚機」「管制塔」
 	ui::UIText* m_text = nullptr;        // セリフ
 
 	bool  m_inited = false;

@@ -1,5 +1,6 @@
 ﻿#include "stdafx.h"
 #include "DamageNumbers.h"
+#include "../Lang.h"
 #include <cstdio>
 #include "../../Object/Actor/Aircraft.h"
 
@@ -118,7 +119,7 @@ void DamageNumbers::Place(Number& n)
 	wchar_t buf[32];
 	const int value = static_cast<int>(n.total + 0.5f);
 	if (n.onPlayer)    swprintf_s(buf, L"-%d", value);
-	else if (n.killed) swprintf_s(buf, L"%d DESTROYED", value);
+	else if (n.killed) swprintf_s(buf, lang::T(L"%d DESTROYED", L"%d 撃墜"), value);
 	else               swprintf_s(buf, L"%d", value);
 	n.text->SetText(buf);
 

@@ -4,6 +4,7 @@
 #include "StagePreview.h"
 #include "../../UI/MenuRepeat.h"
 #include "../../Object/GameSettings.h"
+#include <cstdlib>
 
 namespace {
 	const float LEAVE_TIME = 0.6f;       // 出撃を決めてから、次の画面まで
@@ -22,6 +23,7 @@ namespace {
 			if (m_repeat.Fired(MenuRepeat::Down))  select.MoveSelection(1);
 			if (m_repeat.Fired(MenuRepeat::Up))    select.MoveSelection(-1);
 			if (g_pad[0]->IsTrigger(enButtonX))     select.ToggleDifficulty();   // 難易度 EASY / HARD（作業表 No.31）
+			if (g_pad[0]->IsTrigger(enButtonY))     select.ToggleTakeoff();      // 出撃の演出 ON / OFF
 			if (g_pad[0]->IsTrigger(enButtonA))     select.Depart();
 			else if (g_pad[0]->IsTrigger(enButtonB)) select.BackToTitle();
 		}
@@ -107,6 +109,15 @@ void MissionSelect::ToggleDifficulty()
 	RefreshView();
 }
 
+void MissionSelect::ToggleTakeoff()
+{
+	GameSettings& gs = GameSettings::Get();
+	gs.takeoffScene = !gs.takeoffScene;
+	gs.Save();
+	SoundManager::Get().PlaySE(snd::Id::SeCursor);
+	RefreshView();
+}
+
 void MissionSelect::Depart()
 {
 	const int idx = m_index[static_cast<int>(m_category)];
@@ -116,6 +127,7 @@ void MissionSelect::Depart()
 	const Mission mission = missions::Get(m_category, idx);
 	sortie.terrain = mission.terrain;
 	sortie.contentIndex = missions::ResolveContent(mission);   // ランダムの種類は、ここで内容（敵・味方）が決まる
+	sortie.base = static_cast<BaseKind>(std::rand() % static_cast<int>(BaseKind::Count));   // 離陸する基地を抽選（海・山・街）。やり直しは同じ基地
 	if (GameLoop* loop = GameLoop::Find()) loop->SetSortie(sortie);
 	BeginLeave(SceneId::Loading);   // 戦闘に必要なものは、ロード画面で用意する
 }
@@ -153,6 +165,7 @@ void MissionSelect::RefreshView()
 	if (m_ui) {
 		m_ui->Refresh(m_category, m_top, idx);
 		m_ui->ShowDifficulty(GameSettings::Get().difficulty == GameSettings::DIFFICULTY_EASY);
+		m_ui->ShowTakeoff(GameSettings::Get().takeoffScene);
 	}
 	if (m_preview) m_preview->Show(missions::Get(m_category, idx).terrain);   // 後ろの空撮を、選んでいる地形に
 }

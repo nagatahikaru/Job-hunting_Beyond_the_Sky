@@ -1,14 +1,17 @@
 ﻿#include "stdafx.h"
 #include "TitleUI.h"
-#include <cwchar>
+#include <cstdio>
+#include <cstring>
 #include "../../Lang.h"
 
 using ui::Ease;
 
 namespace {
-	const wchar_t* TITLE_MAIN = L"BEYOND THE SKY";
-	const wchar_t* TITLE_SUB = L"- GRADUATION PROJECT -";
-	const wchar_t* PRESS_TEXT = L"PRESS A BUTTON";
+	// 題字と副題は、表示する大きさぴったりで描いた画像を使う（フォントの字を引き伸ばすと、ふちがガタつくため）。
+	// 画像は、書体と同じ決まりで make_title.ps1 が作る。ふちどりも画像に入っている
+	const char* TITLE_MAIN = "BEYOND THE SKY";                        // 1 文字 = 1 枚（B.dds、E.dds、…）
+	const char* TITLE_LETTER_PATH = "Assets/sprite/title/%c.dds";
+	const char* TITLE_SUB_PATH = "Assets/sprite/title/sub.dds";       // - GRADUATION PROJECT -
 
 	// ---- 配置（後ろの機体に重ならないように、文字は上と下へ寄せる）----
 	const float SUB_Y = 270.0f;           // 副題（題字の上）
@@ -18,8 +21,7 @@ namespace {
 
 	// ---- 題字 ----
 	const float TITLE_Y = 130.0f;
-	const float TITLE_SCALE = 2.6f;
-	const float LETTER_PITCH = 72.0f;     // 文字の間隔（フォントは等幅）
+	const float LETTER_PITCH = 72.0f;     // 文字の間隔
 	const float SPREAD = 1.6f;            // 最初に、間隔を何倍に広げておくか
 	const float LETTER_START = 0.5f;      // 1 文字目が動きはじめる秒
 	const float LETTER_DELAY = 0.04f;     // 1 文字ごとのずれ
@@ -62,19 +64,18 @@ void TitleUI::OnBuild()
 	m_shine->rotationDeg = -20.0f;
 
 	// サブタイトル：線のあとで、題字の上に、下から出てくる
-	auto* sub = m_ui.AddText(TITLE_SUB, 0.0f, SUB_Y - SUB_RISE, 0.9f, { 0.85f, 0.92f, 1.0f, 0.0f });
-	sub->SetShadow(true, 2.0f, { 0.0f, 0.0f, 0.0f, 0.8f });
+	auto* sub = m_ui.AddImage(TITLE_SUB_PATH, 0.0f, SUB_Y - SUB_RISE, 0.0f, 0.0f, { 0.85f, 0.92f, 1.0f, 0.0f });
 	m_ui.MoveTo(sub, 0.0f, SUB_Y, 0.8f, Ease::OutCubic, 1.6f);
 	m_ui.FadeTo(sub, 1.0f, 0.8f, Ease::OutCubic, 1.6f);
 
 	// 「PRESS A BUTTON」：最後に現れて、ゆっくり点滅
-	auto* press = m_ui.AddText(PRESS_TEXT, 0.0f, PRESS_Y, 1.0f, { 1.0f, 1.0f, 1.0f, 0.0f });
+	auto* press = m_ui.AddText(lang::T(L"PRESS A BUTTON", L"ボタンを押してください"), 0.0f, PRESS_Y, 1.0f, { 1.0f, 1.0f, 1.0f, 0.0f });
 	press->SetShadow(true, 2.0f, { 0.0f, 0.0f, 0.0f, 0.8f });
 	m_ui.FadeTo(press, 1.0f, 0.6f, Ease::Linear, 2.6f);
 	m_ui.Blink(press, 1.4f, 0.35f, 1.0f);
 
 	// 音量調整への入口（右下に小さく）
-	auto* vol = m_ui.AddText(lang::T(L"X : VOLUME", L"X：音量・言語"), 740.0f, -500.0f, 0.7f, { 0.85f, 0.92f, 1.0f, 0.0f });
+	auto* vol = m_ui.AddText(lang::T(L"X : SETTINGS", L"X：音量・言語・演出"), 740.0f, -500.0f, 0.7f, { 0.85f, 0.92f, 1.0f, 0.0f });
 	m_ui.FadeTo(vol, 0.8f, 0.6f, Ease::Linear, 2.6f);
 
 	// 一瞬の光（はじめは透明。StartFlash で光る）
@@ -83,14 +84,14 @@ void TitleUI::OnBuild()
 
 void TitleUI::BuildTitle()
 {
-	const int count = static_cast<int>(std::wcslen(TITLE_MAIN));
+	const int count = static_cast<int>(std::strlen(TITLE_MAIN));
 	for (int i = 0; i < count; i++) {
-		if (TITLE_MAIN[i] == L' ') continue;               // 空白は、間だけ空ける
-		const wchar_t letter[2] = { TITLE_MAIN[i], L'\0' };
+		if (TITLE_MAIN[i] == ' ') continue;                // 空白は、間だけ空ける
+		char path[64];
+		sprintf_s(path, TITLE_LETTER_PATH, TITLE_MAIN[i]);
 		const float x = (i - (count - 1) * 0.5f) * LETTER_PITCH;
 		const float delay = LETTER_START + i * LETTER_DELAY;
-		auto* t = m_ui.AddText(letter, x * SPREAD, TITLE_Y, TITLE_SCALE, { 1.0f, 1.0f, 1.0f, 0.0f });
-		t->SetShadow(true, 2.0f, { 0.0f, 0.0f, 0.0f, 0.8f });
+		auto* t = m_ui.AddImage(path, x * SPREAD, TITLE_Y, 0.0f, 0.0f, { 1.0f, 1.0f, 1.0f, 0.0f });   // 大きさは画像のまま（引き伸ばさない）
 		m_ui.MoveTo(t, x, TITLE_Y, LETTER_TIME, Ease::OutCubic, delay);
 		m_ui.FadeTo(t, 1.0f, LETTER_TIME, Ease::OutCubic, delay);
 	}

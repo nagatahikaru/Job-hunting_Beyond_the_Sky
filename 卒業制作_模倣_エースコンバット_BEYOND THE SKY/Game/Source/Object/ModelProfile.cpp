@@ -1,5 +1,6 @@
 ﻿#include "stdafx.h"
 #include "ModelProfile.h"
+#include "Actor/ShipHull.h"
 
 Quaternion ModelProfile::Compose(const Quaternion& flight) const
 {
@@ -39,7 +40,7 @@ ModelProfiles::ModelProfiles()
     // 本物の大きさにする倍率（ゲームの 1 単位 = 1 m）。モデルの寸法は tkm の頂点の範囲から測った値
     m_table["assets/modeldata/fighteraircraft.tkm"].scale = 19.0f / 1106.0f;   // 全長 1106 → 19 m（F-15・F-22 くらい。翼の幅は 12.4 m になる）
     m_table["assets/modeldata/missile.tkm"].scale = 3.7f / 298.0f;             // 全長 298 → 3.7 m（中距離ミサイルくらい）
-    m_table["assets/modeldata/ship.tkm"].scale = 526.0f / 148.0f;              // 全長 148 → 526 m（本物の戦艦 263 m の 2 倍。戦闘機と比べて小さく見えたため。幅は 56 m、マストの上まで 118 m）
+    m_table["assets/modeldata/ship.tkm"].scale = shiphull::SCALE;              // 全長は ShipHull.h の LENGTH で決める（当たり判定・間隔・演出も一緒に変わる）
 
     // 新しい戦闘機は、はじめから m 単位・機首が +Z で作ってあるので、向きも大きさも直さない（全長 19.7 m、翼の幅 13 m）
     m_table["assets/modeldata/fighter_ally.tkm"].correctionDeg = Vector3(0.0f, 0.0f, 0.0f);

@@ -22,8 +22,18 @@ void GroundField::ClearSource(const TerrainHeight* source)
 
 float GroundField::HeightAt(float x, float z) const
 {
+	if (InBaseZone(x, z)) return BoxHeightAt(x, z);   // 基地の区域：島と建物だけ（まわりは海）
 	float h = m_floor;   // 海面（内陸では、地図の外も陸）
 	for (const Source& s : m_sources) h = (std::max)(h, s.height->HeightAt(x - s.dx, z - s.dz));
+	return (std::max)(h, BoxHeightAt(x, z));
+}
+
+float GroundField::BoxHeightAt(float x, float z) const
+{
+	float h = 0.0f;
+	for (const Box& b : m_boxes) {
+		if (x >= b.minX && x <= b.maxX && z >= b.minZ && z <= b.maxZ) h = (std::max)(h, b.top);
+	}
 	return h;
 }
 
@@ -39,7 +49,7 @@ float GroundField::MinClearanceAhead(const Vector3& pos, const Vector3& forward,
 
 float GroundField::MaxHeightAround(float x, float z, float radius, float step) const
 {
-	if (m_sources.empty()) return m_floor;   // 海だけ
+	if (m_sources.empty() && m_boxes.empty()) return m_floor;   // 海だけ
 	if (step < 1.0f) step = 1.0f;
 	float best = HeightAt(x, z);
 	for (float dz = -radius; dz <= radius; dz += step) {
@@ -53,7 +63,7 @@ float GroundField::MaxHeightAround(float x, float z, float radius, float step) c
 
 float GroundField::MaxHeightAlong(const Vector3& pos, const Vector3& dir, float distance, float step) const
 {
-	if (m_sources.empty()) return m_floor;
+	if (m_sources.empty() && m_boxes.empty()) return m_floor;
 	if (step < 1.0f) step = 1.0f;
 	Vector3 flat(dir.x, 0.0f, dir.z);            // 水平の向き
 	if (flat.Length() < 0.01f) return HeightAt(pos.x, pos.z);   // 真上・真下を向いている：足元だけ

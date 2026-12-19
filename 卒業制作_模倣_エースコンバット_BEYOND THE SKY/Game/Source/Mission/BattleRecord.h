@@ -1,6 +1,7 @@
 ﻿#pragma once
 #include <vector>
 #include "MissionTable.h"
+#include "../Object/Wreck/WreckFate.h"
 
 class Aircraft;
 struct DownedRecord;
@@ -32,6 +33,8 @@ struct BattleResult
 	bool  newRecord = false;  // 今回でベストタイムを更新したか
 	bool  leftArea = false;   // 作戦空域から出て、時間内に戻らずに失敗したか
 	LoseCause cause = LoseCause::None;   // 負けた理由（勝ったときは None）
+	WreckFate fate = WreckFate::None;    // 自機が落ちたときの最期（空中で爆散・陸・海）。リザルトの背景が変わる
+	Vector3 fallPos = Vector3::Zero;     // 落ちた場所（ワールド）
 };
 
 /// <summary>

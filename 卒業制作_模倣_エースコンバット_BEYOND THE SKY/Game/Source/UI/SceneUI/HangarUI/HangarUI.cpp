@@ -14,7 +14,7 @@ namespace {
 		const wchar_t* ja;
 	};
 	const Group GROUPS[] = {
-		{ L"AIRFRAME", L"本体性能" },
+		{ L"AIRFRAME", L"機体" },
 		{ L"MISSILE", L"ミサイル選択" },
 		{ L"SORTIE", L"出撃" },
 	};
@@ -29,9 +29,9 @@ namespace {
 		int upgrade;
 	};
 	const Stat STATS[] = {
-		{ L"TURN", L"旋回性能", L"Turns the nose faster.", L"機首を向ける速さが上がる。", 0 },
-		{ L"ARMOR", L"耐久性能", L"Takes less damage from hits.", L"受けるダメージが減る。", 2 },
-		{ L"SPEED", L"スピード", L"Accelerates faster.", L"加速が上がる。", 1 },
+		{ L"TURN", L"旋回", L"Turns the nose faster.", L"機首を向ける速さが上がる。", 0 },
+		{ L"ARMOR", L"装甲", L"Takes less damage from hits.", L"受けるダメージが減る。", 2 },
+		{ L"SPEED", L"加速", L"Accelerates faster.", L"速度が早く上がる。", 1 },
 	};
 	const int STAT_COUNT = static_cast<int>(sizeof(STATS) / sizeof(STATS[0]));
 	const int MISSILE_COUNT = 3;          // 特別な武器（HMM・MLM・LRM）
@@ -109,9 +109,9 @@ int HangarUI::SubCount(int group) const
 
 void HangarUI::OnBuild()
 {
-	// 題字（タイトル文字なので英語のまま）とミッション名
-	ui::AddLabel(m_ui, L"HANGAR", 0.0f, TITLE_Y - Drop(1.3f), 1.3f, WHITE, true)->SetShadow(true, 2.0f, { 0.0f, 0.0f, 0.0f, 0.8f });
-	ui::AddLabel(m_ui, missions::Content(m_sortie).name, 0.0f, MISSION_Y - Drop(0.7f), 0.7f, PALE, true);
+	// 題字とミッション名
+	ui::AddLabel(m_ui, lang::T(L"HANGAR", L"格納庫"), 0.0f, TITLE_Y - Drop(1.3f), 1.3f, WHITE, true)->SetShadow(true, 2.0f, { 0.0f, 0.0f, 0.0f, 0.8f });
+	ui::AddLabel(m_ui, missions::Name(missions::Content(m_sortie)), 0.0f, MISSION_Y - Drop(0.7f), 0.7f, PALE, true);
 
 	// 左右の枠：半透明の板と、細い線の四角（線の部品が無いので、四角 4 本で描く）
 	for (int side = 0; side < 2; side++) {
@@ -258,7 +258,7 @@ void HangarUI::Refresh()
 	wchar_t buf[96];
 
 	// 左の枠：親の一覧か、開いた親の子の一覧。カーソルの行に「>」と水色。使わない行は空にする
-	const wchar_t* top = lang::T(L"MAINTENANCE", L"整備メニュー");
+	const wchar_t* top = lang::T(L"MAINTENANCE", L"整備");
 	if (m_depth == 0) swprintf_s(buf, L"%ls", top);
 	else              swprintf_s(buf, L"%ls  ＞  %ls", top, GroupName(m_group));
 	ui::SetLabel(m_menuHead, buf, m_menuX, HEAD_Y - Drop(MENU_HEAD_SCALE), MENU_HEAD_SCALE, false);
@@ -294,8 +294,8 @@ void HangarUI::Refresh()
 	const wchar_t* footer = nullptr;
 	if (m_depth == 0) {
 		footer = (m_group == GROUP_SORTIE)
-			? lang::T(L"UP / DOWN : SELECT     A : SORTIE     B : MISSION SELECT", L"上下：選ぶ　　Ａ：出撃　　Ｂ：ミッション選択へ戻る")
-			: lang::T(L"UP / DOWN : SELECT     A : OPEN     B : MISSION SELECT", L"上下：選ぶ　　Ａ：開く　　Ｂ：ミッション選択へ戻る");
+			? lang::T(L"UP / DOWN : SELECT     A : SORTIE     B : MISSION SELECT", L"上下：選ぶ　　Ａ：出撃　　Ｂ：作戦選択へ戻る")
+			: lang::T(L"UP / DOWN : SELECT     A : OPEN     B : MISSION SELECT", L"上下：選ぶ　　Ａ：開く　　Ｂ：作戦選択へ戻る");
 	}
 	else if (m_group == GROUP_MISSILE) {
 		footer = lang::T(L"UP / DOWN : SELECT     A / LEFT / RIGHT : EQUIP     B : BACK", L"上下：選ぶ　　Ａ・左右：積む　　Ｂ：もどる");

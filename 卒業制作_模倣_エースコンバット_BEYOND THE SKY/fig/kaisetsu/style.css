@@ -1,0 +1,85 @@
+/* 技術解説のページ。色と見出しは、ポートフォリオ（Beyond-The-Sky-Portfolio/style.css）にそろえた */
+:root { --bg:#0E1A2B; --card:#15263D; --line:#2A4263; --text:#E6EEF7; --sub:#A9BBD1; --sky:#7CC8F2; --gold:#F2B54A; --code:#0A1422; }
+* { box-sizing: border-box; }
+html { background: var(--bg); scroll-padding-top: 24px; color-scheme: dark; }
+body { margin: 0; font-family: "Noto Sans JP","Yu Gothic","Meiryo",sans-serif; font-size: 16px; line-height: 1.85; color: var(--text); }
+main { margin-left: 290px; padding: 32px 40px 96px; }
+main > * { max-width: 900px; margin-left: auto; margin-right: auto; }
+a { color: var(--sky); } a:hover { color: var(--gold); }
+a:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+strong { color: var(--gold); }
+img { display: block; max-width: 100%; height: auto; }
+
+/* 横の目次 */
+.side { position: fixed; inset: 0 auto 0 0; width: 290px; overflow-y: auto; padding: 24px 16px 40px; background: var(--code); border-right: 1px solid var(--line); font-size: 13px; line-height: 1.5; }
+.side .brand { display: block; margin-bottom: 8px; color: #fff; font-size: 17px; font-weight: 700; letter-spacing: .1em; text-decoration: none; }
+.side h2 { margin: 18px 0 4px; padding: 0; border: 0; font-size: 13px; color: var(--gold); }
+.side ul { margin: 0; padding: 0; list-style: none; }
+.side li a { display: block; padding: 4px 8px; border-radius: 4px; color: var(--sub); text-decoration: none; }
+.side li a:hover { color: #fff; background: var(--card); }
+.side li a[aria-current] { color: #fff; background: var(--line); }
+
+/* 先頭 */
+.hero > img { width: 100%; border-radius: 8px; border: 1px solid var(--line); }
+.hero h1 { margin: 24px 0 8px; font-size: 44px; letter-spacing: .12em; line-height: 1.3; color: #fff; }
+.lead { margin: 0; font-size: 18px; color: var(--sub); }
+.spec { display: flex; flex-wrap: wrap; gap: 8px 32px; margin: 20px 0 0; padding: 0; list-style: none; font-size: 14px; }
+.spec b { display: block; color: var(--sky); }
+
+/* 主な技術 */
+.picks { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; margin-top: 40px; }
+.picks a { display: block; overflow: hidden; padding-bottom: 14px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); text-decoration: none; }
+.picks a:hover { border-color: var(--gold); }
+.picks img { width: 100%; aspect-ratio: 16 / 9; object-fit: contain; background: #FBFCFE; }
+.picks b, .picks span { display: block; padding: 0 14px; }
+.picks b { margin-top: 12px; color: #fff; }
+.picks span { font-size: 13px; color: var(--sub); }
+
+/* 目次カード */
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 16px 32px; }
+.cards h3 { margin: 12px 0 6px; font-size: 17px; }
+.cards ul { margin: 0; padding: 0; list-style: none; font-size: 14px; }
+.cards li { padding: 5px 0; border-bottom: 1px solid var(--line); }
+.cards a { text-decoration: none; }
+
+/* 見出し */
+h2 { margin-top: 48px; margin-bottom: 20px; padding-bottom: 8px; font-size: 28px; line-height: 1.45; color: var(--sky); border-bottom: 2px solid var(--sky); border-image: linear-gradient(90deg, var(--sky), var(--gold)) 1; }
+h3 { margin-top: 40px; margin-bottom: 12px; padding-left: 12px; font-size: 21px; line-height: 1.5; color: #fff; border-left: 4px solid var(--gold); }
+hr { margin-top: 48px; margin-bottom: 48px; border: 0; border-top: 1px solid var(--line); }
+.point { padding: 16px 20px; border-radius: 8px; background: var(--card); font-size: 18px; font-weight: 700; color: #fff; }
+.back { margin-top: 32px; text-align: right; font-size: 14px; }
+
+/* 図・画像 */
+figure { margin-top: 24px; margin-bottom: 24px; }
+figure img { margin: 0 auto; border-radius: 8px; border: 1px solid var(--line); }
+figure.shot img { width: 100%; }
+figcaption { margin-top: 8px; font-size: 13px; text-align: center; color: var(--sub); }
+
+/* 表（長いときは横に動かせる） */
+.tbl { overflow-x: auto; margin-top: 16px; margin-bottom: 16px; }
+table { width: 100%; border-collapse: collapse; font-size: 15px; line-height: 1.7; }
+th, td { padding: 10px 14px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; min-width: 5em; }
+th { color: var(--sky); background: var(--card); white-space: nowrap; }
+td { background: rgba(21,38,61,.45); }
+
+/* コード */
+code { padding: 1px 6px; border-radius: 4px; font-family: Consolas,"BIZ UDGothic",monospace; font-size: .9em; color: var(--gold); background: var(--card); overflow-wrap: anywhere; }
+pre { position: relative; overflow-x: auto; margin-top: 16px; margin-bottom: 16px; padding: 16px 18px; border-radius: 8px; border: 1px solid var(--line); background: var(--code); line-height: 1.6; }
+pre[data-lang] { padding-top: 34px; }
+pre[data-lang]::before { content: attr(data-lang); position: absolute; top: 8px; left: 18px; font-size: 12px; color: var(--sub); }
+pre code { padding: 0; font-size: 14px; color: var(--text); background: none; overflow-wrap: normal; }
+.tc { color: #8FB39A; } .ts { color: #F0A987; } .tk { color: #7CC8F2; } .tn { color: #D7C3F5; } .tp { color: #F2B54A; }
+
+blockquote { margin-top: 16px; margin-bottom: 16px; padding: 4px 18px; border-radius: 8px; border: 1px solid var(--line); background: var(--card); color: var(--sub); }
+blockquote.now { border-color: #7A6234; }
+details { margin-top: 12px; margin-bottom: 12px; padding: 10px 16px; border: 1px solid var(--line); border-radius: 8px; }
+summary { cursor: pointer; color: var(--sky); font-weight: 700; }
+.totoc { display: none; }
+
+@media (max-width: 1000px) {
+  .side { display: none; }
+  main { margin-left: 0; padding: 20px 16px 88px; }
+  .hero h1 { font-size: 32px; } h2 { font-size: 23px; } h3 { font-size: 18px; } .lead, .point { font-size: 16px; }
+  .totoc { display: block; position: fixed; right: 16px; bottom: 16px; padding: 10px 18px; border-radius: 8px; border: 1px solid var(--gold); background: var(--code); text-decoration: none; }
+}
+@media print { .side, .totoc, .back { display: none; } main { margin: 0; } }

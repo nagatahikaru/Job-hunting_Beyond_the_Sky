@@ -51,6 +51,7 @@ namespace {
 	const float INFO_STEP = 50.0f;
 	const float INFO_SCALE = 0.7f;
 	const float REPORT_SHIFT_X = -170.0f; // 報告書のとき、戦果の枠と行を左へ寄せる量（右に判の場所をあける）
+	const float SCENE_SHIFT_X = -420.0f;  // 帰還・残骸の場面のとき、戦果の枠を左へ寄せる量（右に 3D を見せる。ResultView.h と組）
 	// 判（紙の右の余白）。傾けたときの横の幅（400·cos12° + 180·sin12° ≒ 428）が、戦果の枠の右（310）と紙の右の端（750）のあいだに入る場所
 	const float STAMP_X = 528.0f, STAMP_Y = 120.0f;
 	const float STAMP_W = 400.0f, STAMP_H = 180.0f;
@@ -79,10 +80,13 @@ void ResultUI::OnBuild()
 	const bool won = m_result.won;
 
 	// 背景：勝ちは明るい青み、負けは暗い赤み（後ろの 3D の場面に、薄く色をかける）。撃墜・時間切れは、報告書の紙
-	const bool report = !won && (m_result.cause == LoseCause::ShotDown || m_result.cause == LoseCause::TimeUp);
-	m_shiftX = report ? REPORT_SHIFT_X : 0.0f;
+	// 自機が陸や海に落ちたときは、後ろに残骸の場面（WreckSite）があるので、紙は出さない
+	const bool fell = m_result.fate == WreckFate::FellLand || m_result.fate == WreckFate::FellSea;
+	const bool report = !won && !fell && (m_result.cause == LoseCause::ShotDown || m_result.cause == LoseCause::TimeUp);
+	m_shiftX = report ? REPORT_SHIFT_X : ((won || fell) ? SCENE_SHIFT_X : 0.0f);
 	if (report)   BuildReport();
-	else if (won) m_ui.AddScreen({ 0.05f, 0.15f, 0.25f, 0.45f });
+	else if (won) m_ui.AddScreen({ 0.05f, 0.15f, 0.25f, 0.15f });   // 帰還の様子が見えるように、うすく
+	else if (fell) m_ui.AddScreen({ 0.20f, 0.02f, 0.02f, 0.20f });
 	else          m_ui.AddScreen({ 0.20f, 0.02f, 0.02f, 0.55f });
 
 	// 帯：上に、左右から広がる
@@ -91,7 +95,7 @@ void ResultUI::OnBuild()
 
 	// 結果の文字：ポンと大きく出て、ちょうどいい大きさに落ち着く（OutBack）
 	const Vector4 col = won ? Vector4(0.7f, 1.0f, 0.8f, 0.0f) : Vector4(1.0f, 0.45f, 0.4f, 0.0f);
-	auto* text = m_ui.AddText(won ? L"MISSION COMPLETE" : L"MISSION FAILED", -Right(2.0f), TITLE_Y, 0.5f, col);
+	auto* text = m_ui.AddText(won ? lang::T(L"MISSION COMPLETE", L"作戦成功") : lang::T(L"MISSION FAILED", L"作戦失敗"), -Right(2.0f), TITLE_Y, 0.5f, col);
 	text->SetShadow(true, 2.0f, SHADOW);
 	m_ui.ScaleTo(text, 2.0f, 0.9f, Ease::OutBack, 0.4f);
 	m_ui.FadeTo(text, 1.0f, 0.5f, Ease::OutCubic, 0.4f);
@@ -102,7 +106,7 @@ void ResultUI::OnBuild()
 		case LoseCause::ShotDown: why = lang::T(L"SHOT DOWN", L"撃墜された"); break;
 		case LoseCause::Crashed:  why = lang::T(L"CRASHED", L"墜落した"); break;
 		case LoseCause::LeftArea: why = lang::T(L"LEFT THE MISSION AREA", L"作戦空域を離脱した"); break;
-		case LoseCause::TimeUp:   why = lang::T(L"TIME UP", L"制限時間切れ"); break;
+		case LoseCause::TimeUp:   why = lang::T(L"TIME UP", L"時間切れ"); break;
 		default: if (m_result.leftArea) why = lang::T(L"LEFT THE MISSION AREA", L"作戦空域を離脱した"); break;
 		}
 	}
@@ -158,7 +162,7 @@ void ResultUI::OnBuild()
 
 	if (report) BuildStamp();   // 判は、戦果の枠より手前に（あとから押した判に見えるように）
 
-	auto* press = m_ui.AddText(lang::T(L"PRESS A TO RETURN TO MISSION SELECT", L"A：ミッション選択へ戻る"), -Right(0.9f), PRESS_Y - Drop(0.9f), 0.9f, WHITE);
+	auto* press = m_ui.AddText(lang::T(L"PRESS A TO RETURN TO MISSION SELECT", L"A：作戦選択へ戻る"), -Right(0.9f), PRESS_Y - Drop(0.9f), 0.9f, WHITE);
 	m_ui.FadeTo(press, 1.0f, 0.6f, Ease::Linear, m_scoreStart + COUNT_TIME);
 	m_ui.Blink(press, 1.4f, 0.35f, 1.0f);
 }
@@ -201,12 +205,12 @@ void ResultUI::BuildReport()
 	wchar_t time[32];
 	ui::FormatTime(m_result.time, time, 32);
 	wchar_t line[192];
-	swprintf_s(line, L"%ls%ls    %ls%ls", lang::T(L"OPERATION: ", L"作戦名："), missions::Content(sortie).name, lang::T(L"ELAPSED: ", L"経過時間："), time);
+	swprintf_s(line, L"%ls%ls    %ls%ls", lang::T(L"OPERATION: ", L"作戦名："), missions::Name(missions::Content(sortie)), lang::T(L"ELAPSED: ", L"経過時間："), time);
 	auto* info = m_ui.AddText(line, PAPER_LEFT, INFO_Y - Drop(INFO_SCALE), INFO_SCALE, INK);
 	info->SetPivot(0.0f, 0.5f);
 	const wchar_t* verdict = shotDown
 		? lang::T(L"RESULT: MISSING - SHOT DOWN BY ENEMY FIRE", L"結果：未帰還（敵の攻撃により撃墜）")
-		: lang::T(L"RESULT: FAILED - TIME LIMIT EXCEEDED", L"結果：作戦失敗（制限時間切れ）");
+		: lang::T(L"RESULT: FAILED - TIME LIMIT EXCEEDED", L"結果：作戦失敗（時間切れ）");
 	auto* result = m_ui.AddText(verdict, PAPER_LEFT, INFO_Y - INFO_STEP - Drop(INFO_SCALE), INFO_SCALE, INK);
 	result->SetPivot(0.0f, 0.5f);
 

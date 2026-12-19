@@ -244,6 +244,12 @@ const SoundManager::Entry* SoundManager::TableData()
 		{ "Assets/sound/voice_area_warn.wav",  Category::Voice, 1.6f },   // VoiceAreaWarn
 		{ "Assets/sound/voice_area_out.wav",   Category::Voice, 1.6f },   // VoiceAreaOut
 		{ "Assets/sound/voice_area_fail.wav",  Category::Voice, 1.6f },   // VoiceAreaFail
+		{ "Assets/sound/voice_tower_taxi.wav",  Category::Voice, 1.6f },   // VoiceTowerTaxi
+		{ "Assets/sound/voice_tower_clear.wav", Category::Voice, 1.6f },   // VoiceTowerClear
+		{ "Assets/sound/voice_tower_rotate.wav",Category::Voice, 1.6f },   // VoiceTowerRotate
+		{ "Assets/sound/voice_tower_go.wav",    Category::Voice, 1.6f },   // VoiceTowerGo
+		{ "Assets/sound/voice_tower_home.wav",  Category::Voice, 1.6f },   // VoiceTowerHome
+		{ "Assets/sound/voice_last_down.wav",   Category::Voice, 1.6f },   // VoiceLastDown
 	};
 	return t;
 }

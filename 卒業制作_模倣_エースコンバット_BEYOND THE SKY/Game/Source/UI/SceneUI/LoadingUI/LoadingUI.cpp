@@ -18,7 +18,7 @@ void LoadingUI::OnBuild()
 
 	// 出撃するミッションの名前・説明・地形と味方の数
 	const MissionContent& c = missions::Content(m_sortie);   // 出撃で確定した内容（ランダムの種類でも、ここでは決まっている）
-	ui::AddLabel(m_ui, c.name, 0.0f, 380.0f, 1.5f, white, true)->SetShadow(true, 2.0f, { 0.0f, 0.0f, 0.0f, 0.8f });
+	ui::AddLabel(m_ui, missions::Name(c), 0.0f, 380.0f, 1.5f, white, true)->SetShadow(true, 2.0f, { 0.0f, 0.0f, 0.0f, 0.8f });
 	// 説明は、いまの言語の 1 行だけ（作業表 No.23。前は英語の下に日本語を並べていた）
 	ui::AddLabel(m_ui, lang::T(c.brief, c.briefJp ? c.briefJp : c.brief), 0.0f, 310.0f, 0.8f, pale, true);
 	wchar_t buf[128];

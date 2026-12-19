@@ -11,6 +11,7 @@
 #include "../../Object/Actor/Pilot/EnemyPilot/IdlePilot.h"
 #include "../../Object/Actor/WeaponSystem/Missile/Missile.h"
 #include "../../Object/Actor/ShipFleet.h"
+#include "../../Object/Actor/ShipHull.h"
 #include "../Result/Result.h"
 #include "../../Weather/SkyModel.h"
 #include "../../Weather/Cloud/CloudField.h"
@@ -32,6 +33,10 @@
 #include "../../SoundManager/FlightSound.h"
 #include "../../Debug/FrameProfiler.h"
 #include "../../Mission/MissionArea.h"
+#include "../../Object/CombatHold.h"
+#include "../../Object/Camera/EventCamera.h"
+#include "../../Object/Actor/Pilot/AutoPilot.h"
+#include "../../Object/Wreck/Wreck.h"
 
 namespace {
 	// 作戦空域（ミッションの有効範囲）。地形の広さ（真ん中から端まで）を 100% として、その 80% を半径にする
@@ -55,7 +60,20 @@ namespace {
 
 namespace {
 	const float BRIEFING_TIME = 0.5f;   // 機体が登録されるのを待つ時間（秒）
-	const float END_WAIT_TIME = 3.0f;   // 勝負がついてからリザルトへの待ち時間（秒）
+	const float END_WAIT_TIME = 3.0f;   // 負けてからリザルトへの待ち時間（秒。空域から出た・時間切れ）
+	const float WIN_WAIT_TIME = 0.8f;   // 最後の撃破を見せ終わってから、リザルトへ
+
+	// 最後の撃破と、自機が落ちるところの見せ方（秒）
+	const float FINAL_BLAST_TIME = 4.6f;     // 落ちきらなければ、ここで空中で大爆発させる
+	const float FINAL_MIN_TIME = 4.0f;       // すぐに終わっても、これだけは見せる
+	const float FINAL_AFTER_TIME = 2.4f;     // 爆発・墜落のあと、見せておく時間
+	const float FINAL_MAX_TIME = 13.0f;
+	const float FALL_CUT_TIME = 4.0f;        // 自機の残骸を追ってから、地面の近くへカットを変えるまで
+	const float FALL_AFTER_TIME = 2.6f;
+	const float FALL_MAX_TIME = 10.0f;
+	const float WRECK_SKIP_LOCK = 2.0f;      // A でとばせるようになるまで（機関砲の A と混ざらないように）
+
+	bool SkipPressed(float flowTime) { return flowTime > WRECK_SKIP_LOCK && g_pad[0]->IsTrigger(enButtonA); }
 
 	// 開始直後：機体は Start() で自分を登録するので、少し待ってから判定を始める
 	class BriefingFlow : public GameFlowState
@@ -68,7 +86,30 @@ namespace {
 		}
 	};
 
-	// 戦闘中：自機が落ちたら負け、敵が全部落ちたら勝ち
+	// 離陸：誘導路は自動、滑走路からはプレイヤー。少し上ったら暗転して、作戦の空へ移ってから戦闘へ
+	class TakeoffFlow : public GameFlowState
+	{
+	public:
+		void Update(Game& game, float dt) override
+		{
+			if (g_pad[0]->IsTrigger(enButtonStart)) { game.RequestPause(); return; }
+			if (game.UpdateTakeoff(dt)) game.RequestFlow(GameFlowId::Playing);
+		}
+	};
+
+	// 最後の敵が落ちた：カメラで見せてから、勝ちへ
+	class FinalKillFlow : public GameFlowState
+	{
+	public:
+		void Enter(Game& game) override { game.BeginFinalKill(); }
+		void Update(Game& game, float dt) override
+		{
+			(void)dt;
+			if (game.UpdateFinalKill()) game.RequestFlow(GameFlowId::Win);
+		}
+	};
+
+	// 戦闘中：自機が落ちたら負け、敵が全部落ちたら、最後の撃破を見せて勝ち
 	class PlayingFlow : public GameFlowState
 	{
 	public:
@@ -76,9 +117,9 @@ namespace {
 		{
 			game.TickMissionTime(dt);
 			game.UpdateMissionArea(dt);   // 作戦空域：境目の警告と、外に出たときの数え下げ   // 時間は、この状態の間だけ進む（ポーズ・勝敗の後は止まる）
-			if (g_pad[0]->IsTrigger(enButtonStart)) { game.RequestFlow(GameFlowId::Paused); return; }
+			if (g_pad[0]->IsTrigger(enButtonStart)) { game.RequestPause(); return; }
 			if (!game.IsPlayerAlive())          game.RequestFlow(GameFlowId::Lose);
-			else if (!game.IsAnyEnemyAlive() && !game.TutorialBlocksWin())   game.RequestFlow(GameFlowId::Win);   // チュートリアルは、練習相手を出してから
+			else if (!game.IsAnyEnemyAlive() && !game.TutorialBlocksWin())   game.RequestFlow(GameFlowId::FinalKill);   // チュートリアルは、練習相手を出してから
 			else if (game.LeftArea())           game.RequestFlow(GameFlowId::Lose);  // 作戦空域から出て、5 秒のうちに戻らなかった
 			else if (game.TimeUp())             game.RequestFlow(GameFlowId::Lose);  // 時間切れ（作業表 No.17）
 		}
@@ -98,7 +139,7 @@ namespace {
 		void Update(Game& game, float dt) override
 		{
 			(void)dt;
-			if (g_pad[0]->IsTrigger(enButtonStart) || game.PauseResumeRequested()) game.RequestFlow(GameFlowId::Playing);
+			if (g_pad[0]->IsTrigger(enButtonStart) || game.PauseResumeRequested()) game.RequestResume();
 			else if (game.PauseHomeRequested()) game.GoHome();
 			else if (game.PauseRetryRequested()) game.Retry();
 		}
@@ -111,14 +152,26 @@ namespace {
 		}
 	};
 
-	// 勝ち・負け：少し待ってからリザルトへ（どちらも同じ動き。リザルトには EndScene が結果を渡す）
-	class FinishedFlow : public GameFlowState
+	// 勝ち：最後の撃破はもう見せたので、すぐリザルトへ（リザルトには EndScene が結果を渡す）
+	class WinFlow : public GameFlowState
 	{
 	public:
 		void Update(Game& game, float dt) override
 		{
 			(void)dt;
-			if (game.FlowTime() >= END_WAIT_TIME) game.EndScene();
+			if (game.FlowTime() >= WIN_WAIT_TIME) game.EndScene();
+		}
+	};
+
+	// 負け：自機が落ちたなら、落ちていくところを見せてからリザルトへ。空域から出た・時間切れなら、少し待ってから
+	class LoseFlow : public GameFlowState
+	{
+	public:
+		void Update(Game& game, float dt) override
+		{
+			(void)dt;
+			const bool done = game.IsPlayerAlive() ? game.FlowTime() >= END_WAIT_TIME : game.UpdatePlayerFall();
+			if (done) game.EndScene();
 		}
 	};
 
@@ -129,8 +182,10 @@ namespace {
 		case GameFlowId::Briefing: return std::unique_ptr<GameFlowState>(new BriefingFlow());
 		case GameFlowId::Playing:  return std::unique_ptr<GameFlowState>(new PlayingFlow());
 		case GameFlowId::Paused:   return std::unique_ptr<GameFlowState>(new PausedFlow());
-		case GameFlowId::Win:
-		case GameFlowId::Lose:     return std::unique_ptr<GameFlowState>(new FinishedFlow());
+		case GameFlowId::Takeoff:   return std::unique_ptr<GameFlowState>(new TakeoffFlow());
+		case GameFlowId::FinalKill: return std::unique_ptr<GameFlowState>(new FinalKillFlow());
+		case GameFlowId::Win:      return std::unique_ptr<GameFlowState>(new WinFlow());
+		case GameFlowId::Lose:     return std::unique_ptr<GameFlowState>(new LoseFlow());
 		}
 		return std::unique_ptr<GameFlowState>(new BriefingFlow());
 	}
@@ -214,8 +269,8 @@ namespace {
 	int SpawnShips(const MissionContent& c, std::vector<IGameObject*>& made)
 	{
 		if (c.shipCount <= 0) return 0;
-		const float SHIP_SPACING = 1200.0f;     // 船の間隔（前後。ShipFleet.cpp の SPACING と同じ）
-		const float WATER_CHECK = 2500.0f;      // この半径の中が、全部海（高さ 0）の場所に出す
+		const float SHIP_SPACING = shiphull::SPACING;   // 船の間隔（前後。ShipFleet.cpp の SPACING と同じ）
+		const float WATER_CHECK = 1700.0f;      // 列の端の船から、これだけ先まで、全部海（高さ 0）の場所に出す（船の間隔を広げた分、減らした。3 隻のときの合計は、前と同じ 約 3700 m）
 		const float DISTANCES[] = { 12000.0f, 9000.0f, 7000.0f, 18000.0f, 25000.0f, 35000.0f };   // 12 km を先に試す。作戦空域に入らなければ、近いほうも試す   // 自機からの距離（近い順に探す）
 		const float ANGLES[] = { 0.0f, 30.0f, -30.0f, 60.0f, -60.0f, 90.0f, -90.0f, 135.0f, -135.0f, 180.0f };   // 前から順に探す（度）
 		const float span = SHIP_SPACING * static_cast<float>(c.shipCount - 1) * 0.5f + WATER_CHECK;
@@ -290,13 +345,14 @@ float Game::LoadProgress() const
 void Game::RunLoadStep(int step)
 {
 	static const char* const NAMES[LOAD_STEPS] = {
-		"world", "visual+hud", "particles", "missiles", "terrain", "player", "enemies", "allies", "camera" };   // 地形は機体より先（出撃の高さを、地面に合わせて決めるため）
+		"world", "visual+hud", "particles", "missiles", "terrain", "player", "enemies", "allies", "camera", "wrecks" };   // 地形は機体より先（出撃の高さを、地面に合わせて決めるため）
 	PhaseTimer timer(NAMES[step]);
 
 	Sortie sortie;
 	if (GameLoop* loop = GameLoop::Find()) sortie = loop->GetSortie();
 	const MissionContent& content = missions::Content(sortie);   // 出撃で確定した内容
 	m_isTutorial = missions::IsTutorial(sortie.category);
+	m_useTakeoff = !m_isTutorial && GameSettings::Get().takeoffScene;   // OFF なら、今までどおり作戦の空中から始める
 	s_altitude = (sortie.terrain == TerrainType::City) ? CITY_ALTITUDE : NORMAL_ALTITUDE;   // 市街地戦は低く飛ぶ
 	m_timeLimit = content.timeLimit;
 
@@ -336,6 +392,7 @@ void Game::RunLoadStep(int step)
 		m_controlGuide.Init();
 		m_altimeter.Init();
 		m_missionTimer.Init();
+		if (m_useTakeoff) m_takeoff.Init();
 		if (!m_isTutorial) m_radio.Init(content.allyCount > 0);   // 無線（味方がいれば、僚機の声も）
 		break;
 	case 2:
@@ -349,6 +406,7 @@ void Game::RunLoadStep(int step)
 			Aircraft* player = NewGO<Aircraft>(0, "player");
 			player->Setup(ALLY_PLANE_MODEL, Team::Ally,
 				Vector3(0.0f, SafeSpawnAltitude(0.0f, 0.0f), 0.0f), std::make_unique<PlayerPilot>());
+			if (m_useTakeoff) player->UseGear();   // 基地から離陸する（場所は、戦闘が始まるときに TakeoffDirector が決める）
 			m_player = player;
 			m_loadObjects.push_back(player);
 		}
@@ -362,11 +420,22 @@ void Game::RunLoadStep(int step)
 	case 4:   // 地形（モデルが大きいので、1 段まるごと使う）
 		m_terrain.Init(sortie.terrain);
 		SetupMissionArea();   // 地形の広さから、作戦空域を決める（敵・船を出すより前に）
+		if (m_useTakeoff) m_base.InitForBattle(sortie.base);   // 基地（作戦から 150 km 離れた、別の場所。抽選で海・山・街）
 		break;
 	case 8:   // カメラ
 		m_camera = NewGO<PlayerCamera>(1, "playerCamera");   // 機体より後に更新する番号
 		m_camera->SetTarget(m_player);
 		m_loadObjects.push_back(m_camera);
+		m_eventCamera = NewGO<EventCamera>(1, "eventCamera");   // これも、機体・残骸より後に更新する
+		m_loadObjects.push_back(m_eventCamera);
+		break;
+	case 9:   // 落ちた機体の残骸を、全部の機体のぶん作っておく（落ちた瞬間に重くならないように）
+		{
+			const int planes = m_isTutorial ? 2 : content.enemyCount + content.shipCount;   // 海が無いと、船の代わりに戦闘機が出る。訓練は、的と練習相手
+			Wreck::Prewarm(Wreck::Look::Enemy, planes);
+			Wreck::Prewarm(Wreck::Look::Ally, content.allyCount + 1);
+			Wreck::Prewarm(Wreck::Look::Ship, content.shipCount);
+		}
 		break;
 	}
 }
@@ -382,12 +451,17 @@ bool Game::AllLoadedObjectsStarted() const
 // 戦闘が始まる：流れを始め、音を鳴らし、ポーズ旗を戻す（ここから機体・カメラ・天候が動く）
 void Game::OnBattleStart()
 {
-	m_flow.Start(*this, GameFlowId::Briefing, &MakeFlowState);
+	m_flow.Start(*this, m_useTakeoff ? GameFlowId::Takeoff : GameFlowId::Briefing, &MakeFlowState);
 	m_record.Reset();             // 時間と撃墜を 0 から数える
 	Aircraft::ClearDowned();      // 前の戦闘の撃墜の記録が残っていたら捨てる
 	SoundManager::Get().ResetState();
 	FlightSound::Begin();   // BGM: calm while patrolling, battle when enemies are near (FlightSound)
 	pauseflag::Set(false);
+	if (m_useTakeoff) {           // 基地から出撃する。離陸して作戦の空へ移るまで、だれも戦わない
+		combathold::Set(true);
+		const Vector3 airStart(0.0f, SafeSpawnAltitude(0.0f, 0.0f), 0.0f);   // 演出なしのときと同じ、作戦の出撃の場所
+		m_takeoff.Begin(m_player, &m_base, m_camera, m_eventCamera, &m_radio, airStart, m_quickStart);
+	}
 
 	// 敵の数を数えておく（ポーズの「作戦の状況」で、倒した数を出すため）
 	m_enemyPlaneTotal = m_enemyShipTotal = 0;
@@ -402,6 +476,8 @@ void Game::Update()
 	UpdateFlow();
 	if (m_isTutorial && m_flow.CurrentId() == GameFlowId::Playing) m_tutorial.Update(m_player, g_gameTime->GetFrameDeltaTime());   // 操作の練習を進める（戦闘中だけ）
 	for (const DownedRecord& d : Aircraft::TakeDowned()) {
+		if (d.self == m_player)            m_playerWreck = d.wreck;   // カメラで追う残骸
+		else if (d.team == Team::Enemy)    m_enemyWreck = d.wreck;
 		if (TutorialBlocksWin()) continue;   // チュートリアルの的は数えない
 		m_record.OnDowned(d, m_player);
 		if (d.team == Team::Enemy) {
@@ -423,6 +499,7 @@ void Game::Update()
 	
 	ProfScope psTerrain(prof::Id::Terrain);   // ここから関数の終わりまで（地形の更新と墜落の判定）の時間を測る
 	m_terrain.Update();
+	if (InBase()) m_base.Update();
 	m_terrain.CrashAircraft();   // 地面・海に触れた機体は、爆発して墜落（自機ならミッション失敗）
 	if (m_player && Aircraft::Exists(m_player) && m_player->IsCrashed()) m_playerCrashed = true;   // リザルトの背景（墜落現場）に使う
 }
@@ -449,28 +526,36 @@ void Game::Render(RenderContext& rc)
 {
 	//カメラを渡さなければ g_camera3Dが使われる
 	if (m_visual) m_visual->DrawSky(rc);
+	m_terrain.SetLandVisible(!InBase());   // 基地にいる間は、作戦の陸を隠す（海は同じものを使う）
 	m_terrain.Draw(rc);
+	if (InBase()) m_base.Draw(rc);
 	if (m_visual) m_visual->DrawClouds(rc);
 	m_particles.Draw();   // 雲のあとに（どちらも半透明。粒は遠い順に自分で並べる）
 
+	// 演出の間（離陸・最後の撃破・自機が落ちるところ）は、計器を全部隠す。nullptr を渡すと隠れる
+	const GameFlowId flow = (m_flow.CurrentId() == GameFlowId::Paused) ? m_resumeFlow : m_flow.CurrentId();   // ポーズ中は、止めたときの流れで決める
+	const bool scene = flow == GameFlowId::Takeoff || flow == GameFlowId::FinalKill || flow == GameFlowId::Win;
+	Aircraft* const shown = scene ? nullptr : m_player;
+
 	// HUD：全オブジェクトの更新（カメラ含む）が終わったあとなので、敵の画面上の位置がずれない
 	{ ProfScope ps(prof::Id::Hud);
-	m_hud.Update(m_player, g_gameTime->GetFrameDeltaTime());
+	m_hud.Update(shown, g_gameTime->GetFrameDeltaTime());
 	m_hud.Draw(); }
 	{ ProfScope ps(prof::Id::Minimap);
-	m_minimap.Update(m_player, g_gameTime->GetFrameDeltaTime());   // ミニマップ（レーダー）
+	m_minimap.Update(shown, g_gameTime->GetFrameDeltaTime());   // ミニマップ（レーダー）
 	m_minimap.Draw(); }
 	ProfScope psOther(prof::Id::OtherUI);   // ここから関数の終わりまで（操作説明・高度計・時計・無線・チュートリアル）の時間を測る
-	m_controlGuide.Update(m_player, g_gameTime->GetFrameDeltaTime());   // 操作ボタンの案内
+	m_controlGuide.Update(shown, g_gameTime->GetFrameDeltaTime());   // 操作ボタンの案内
 	m_controlGuide.Draw();
-	m_altimeter.Update(m_player, g_gameTime->GetFrameDeltaTime());   // 高度計
+	m_altimeter.Update(shown, g_gameTime->GetFrameDeltaTime());   // 高度計
 	m_altimeter.Draw();
-	m_missionTimer.Update(m_record.Time(), m_timeLimit, IsPlayerAlive() && !pauseflag::IsPaused(), g_gameTime->GetFrameDeltaTime());   // 経過時間
+	m_missionTimer.Update(m_record.Time(), m_timeLimit, !scene && IsPlayerAlive() && !pauseflag::IsPaused(), g_gameTime->GetFrameDeltaTime());   // 経過時間
 	m_missionTimer.Draw();
-	const bool radioOn = (m_flow.CurrentId() == GameFlowId::Playing || m_flow.CurrentId() == GameFlowId::Win || (m_flow.CurrentId() == GameFlowId::Lose && m_leftArea)) && !pauseflag::IsPaused();   // 空域から出て失敗したときは「作戦は失敗だ」を言い終えるまで   // 勝ったあとも「全機撃墜を確認」を言い終えるまで
-	m_radio.Update(m_player, m_timeLimit, m_record.Time(), radioOn, g_gameTime->GetFrameDeltaTime());   // 無線
+	const bool radioOn = (m_flow.CurrentId() == GameFlowId::Playing || (scene && !pauseflag::IsPaused()) || (m_flow.CurrentId() == GameFlowId::Lose && m_leftArea)) && !pauseflag::IsPaused();   // 空域から出て失敗したときは「作戦は失敗だ」を言い終えるまで   // 勝ったあとも「全機撃墜を確認」を言い終えるまで
+	m_radio.Update(shown, m_timeLimit, m_record.Time(), radioOn, g_gameTime->GetFrameDeltaTime());   // 無線（演出の間は、頼まれたセリフだけ）
 	m_radio.Draw();
-	if (m_isTutorial) m_tutorial.Draw(IsPlayerAlive() && !pauseflag::IsPaused(), g_gameTime->GetFrameDeltaTime());   // チュートリアルの案内
+	if (m_useTakeoff) m_takeoff.Draw(flow == GameFlowId::Takeoff, g_gameTime->GetFrameDeltaTime());   // 離陸の案内
+	if (m_isTutorial) m_tutorial.Draw(!scene && IsPlayerAlive() && !pauseflag::IsPaused(), g_gameTime->GetFrameDeltaTime());   // チュートリアルの案内
 }
 
 // ---- 対戦の流れ：いまの状態に任せる ----
@@ -479,6 +564,69 @@ void Game::UpdateFlow()
 	m_flow.Tick(g_gameTime->GetFrameDeltaTime());
 	m_flow.Current()->Update(*this, g_gameTime->GetFrameDeltaTime());
 	m_flow.Apply(*this, &MakeFlowState);   // 切り替えを頼まれていたら、次のフレームから新しい状態
+}
+
+// ---- 出撃の演出 ----
+bool Game::UpdateTakeoff(float dt)
+{
+	m_takeoff.Update(dt);
+	if (!m_takeoff.InBase()) m_base.Release();   // 作戦の空へ移った：基地のぶつかる形と区域は、もう要らない
+	if (!m_takeoff.IsDone()) return false;
+	combathold::Set(false);   // ここから、敵も味方も動き出す
+	return true;
+}
+
+// ---- 最後の撃破 ----
+void Game::BeginFinalKill()
+{
+	// 自機は自動操縦へ。演出の間に、傷・墜落・残ったミサイルで落ちないようにする
+	m_player->SetPilot(std::make_unique<AutoPilot>());
+	m_player->SetProtected(true);
+	QueryGOs<Missile>("missile", [&](Missile* m) {
+		if (m->GetTarget() == m_player) m->Decoy();
+		return true;
+	});
+	combathold::Set(true);
+	m_radio.Announce(RadioManager::Line::LastDown, true);
+
+	// 最後の敵の残骸は、次のフレームに出てくる（機体が自分の Update で残骸に替わるため）。前に落ちた残骸と間違えないように、忘れておく
+	for (const Aircraft* a : Aircraft::GetAll()) {
+		if (a->GetTeam() == Team::Enemy) m_enemyWreck = nullptr;
+	}
+}
+
+bool Game::UpdateFinalKill()
+{
+	if (m_flow.Time() > FINAL_MAX_TIME) return true;
+	if (m_enemyWreck == nullptr) return false;
+	if (!m_wreckCamera) {
+		m_wreckCamera = true;
+		m_enemyWreck->SetTimeLimit(FINAL_BLAST_TIME);
+		m_camera->SetPaused(true);
+		m_eventCamera->Chase(m_enemyWreck);
+	}
+	if (SkipPressed(m_flow.Time())) return true;
+	return m_flow.Time() >= FINAL_MIN_TIME && m_enemyWreck->TimeSinceFate() >= FINAL_AFTER_TIME;
+}
+
+// ---- 自機が落ちたところ ----
+bool Game::UpdatePlayerFall()
+{
+	if (m_flow.Time() > FALL_MAX_TIME) return true;
+	if (m_playerWreck == nullptr) return false;
+	if (!m_wreckCamera) {
+		m_wreckCamera = true;
+		m_camera->SetPaused(true);
+		m_eventCamera->Chase(m_playerWreck);
+	}
+	// 高い空から落ちると 20 秒以上かかるので、地面の近くへカットを変えて、落ちる瞬間を見せる
+	if (!m_wreckJumped && m_playerWreck->GetFate() == WreckFate::None && m_playerWreck->Age() > FALL_CUT_TIME) {
+		m_wreckJumped = true;
+		m_playerWreck->JumpNearGround();
+		m_eventCamera->WatchGround(m_playerWreck);
+	}
+	if (SkipPressed(m_flow.Time())) return true;
+	return m_playerWreck->TimeSinceFate() >= FALL_AFTER_TIME;
 }
 
 bool Game::IsPlayerAlive() const
@@ -539,6 +687,11 @@ void Game::Cleanup()
 {
 	m_cleaned = true;
 	missionarea::Clear();   // 作戦空域を無くす（次の場面に残さない）
+	combathold::Set(false);
+	m_base.Release();
+	Wreck::DeleteAll();
+	m_enemyWreck = m_playerWreck = nullptr;
+	if (m_eventCamera) { m_eventCamera->Stop(); DeleteGO(m_eventCamera); m_eventCamera = nullptr; }
 	// 機体（一覧のコピーを回す。DeleteGO は印を付けるだけなので二重に呼んでも安全）
 	const std::vector<Aircraft*> all = Aircraft::GetAll();
 	for (Aircraft* a : all) DeleteGO(a);
@@ -600,6 +753,11 @@ BattleResult Game::MakeResult(bool won)
 		if (m_leftArea)            r.cause = LoseCause::LeftArea;
 		else if (!IsPlayerAlive()) r.cause = m_playerCrashed ? LoseCause::Crashed : LoseCause::ShotDown;
 		else                       r.cause = LoseCause::TimeUp;
+		// 自機の最期（とちゅうでとばしたときは、どこへ落ちるはずだったか）
+		if (m_playerWreck && !IsPlayerAlive()) {
+			r.fate = m_playerWreck->PredictFate();
+			r.fallPos = m_playerWreck->GetFocus();
+		}
 	}
 	if (m_isTutorial) {
 		r.enemyTotal = 1;   // 練習相手 1 機（ミサイルの的は数えない）
@@ -678,6 +836,7 @@ void Game::UpdateMissionArea(float dt)
 	if (!missionarea::Active() || !IsPlayerAlive()) { m_hud.SetAreaState(0, 0.0f); return; }
 	const Vector3 p = m_player->GetPosition();
 	const float margin = missionarea::Margin(p.x, p.z);
+
 	if (margin < 0.0f) {
 		// 外：出た瞬間に司令部が「戻れ」。数え下げが 0 になったら失敗
 		if (!m_areaOutside) {

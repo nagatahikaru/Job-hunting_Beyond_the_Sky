@@ -4,6 +4,7 @@
 #include "../../WeaponSystem/Missile/Missile.h"
 #include "../../../MathUtil.h"
 #include "../../../Altitude.h"
+#include "../../../CombatHold.h"
 #include "../../../Terrain/GroundField.h"
 #include "../../FlightModel.h"
 #include "../../../../Weather/Cloud/CloudField.h"
@@ -115,7 +116,7 @@ namespace {
 
             // 味方なら、自機の横についていく（敵や、自機がいなければ、巡航高度を保つ）
             Aircraft* leader = nullptr;
-            if (pilot.Params().followLeader && self.GetTeam() == Team::Ally) {
+            if (pilot.Params().followLeader && self.GetTeam() == Team::Ally && !combathold::IsHeld()) {   // 自機が地上にいる間は、ついていかない
                 leader = FindGO<Aircraft>("player");
                 if (leader == &self || !Aircraft::Exists(leader) || leader->IsDead()) leader = nullptr;
             }
@@ -429,6 +430,7 @@ bool AIPilot::TargetIsValid() const
 
 Aircraft* AIPilot::FindNearestEnemy(const Aircraft& self, float range) const
 {
+    if (combathold::IsHeld()) return nullptr;   // 自機が離陸するまでは、だれも狙わない
     Aircraft* best = nullptr;
     float bestDist = range;
     for (Aircraft* a : Aircraft::GetAll()) {

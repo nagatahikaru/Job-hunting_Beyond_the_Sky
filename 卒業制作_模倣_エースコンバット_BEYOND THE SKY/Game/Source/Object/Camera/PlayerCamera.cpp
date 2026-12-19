@@ -92,6 +92,18 @@ void PlayerCamera::SetTarget(Aircraft* target)
     m_target = target;
 }
 
+void PlayerCamera::SetPaused(bool paused)
+{
+    if (m_paused == paused) return;
+    m_paused = paused;
+    m_initialized = false;
+    m_cockpitPlaced = false;                       // 操縦席のモデルは描かない
+    m_fov = m_baseFov;
+    g_camera3D->SetViewAngle(m_baseFov);
+    g_camera3D->SetNear((!paused && m_view == View::Cockpit) ? COCKPIT_NEAR : VIEW_NEAR);
+    if (paused && m_target && Aircraft::Exists(m_target)) m_target->SetModelVisible(true);   // 外から映すので、自機を見せる
+}
+
 void PlayerCamera::Render(RenderContext& rc)
 {
     if (m_view == View::Cockpit && m_cockpitPlaced) m_cockpit.Draw(rc);   // 後ろからの視点では描かない
@@ -172,7 +184,7 @@ void PlayerCamera::UpdateLook(float dt)
 
 void PlayerCamera::Update()
 {
-    if (pauseflag::IsPaused()) return;     // ポーズ中はカメラも止める
+    if (m_paused || pauseflag::IsPaused()) return;     // 演出の間と、ポーズ中は止める
     if (!m_target || !Aircraft::Exists(m_target)) { m_target = nullptr; m_cockpitPlaced = false; return; }
 
     const float dt = g_gameTime->GetFrameDeltaTime();

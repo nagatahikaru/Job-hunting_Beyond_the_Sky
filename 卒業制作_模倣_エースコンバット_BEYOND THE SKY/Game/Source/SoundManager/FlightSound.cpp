@@ -145,7 +145,7 @@ void FlightSound::Update(const Aircraft* player, float wind01, float rain01, flo
 	sm.SetEngine(!engine.IsFlamedOut(), speed01, boost);
 
 	// 5) 失速の警告音：STALL の間、低い音をくり返す
-	if (flightmodel::IsStalling(speed, pos.y)) {
+	if (!p.IsTakingOff() && flightmodel::IsStalling(speed, pos.y)) {   // 滑走路と、浮いた直後は鳴らさない
 		s.stallBeep -= dt;
 		if (s.stallBeep <= 0.0f) {
 			sm.PlaySE(snd::Id::SeWarning, 0.8f, STALL_PITCH);

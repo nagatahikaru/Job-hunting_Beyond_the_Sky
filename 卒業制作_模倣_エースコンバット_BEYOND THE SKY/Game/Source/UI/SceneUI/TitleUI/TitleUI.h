@@ -19,7 +19,7 @@ private:
 	static const Cue CUES[];       // 時刻の早い順に並べる
 	static const int CUE_COUNT;
 
-	void BuildTitle();             // 題字（1 文字 = 1 つの UIText）
+	void BuildTitle();             // 題字（1 文字 = 1 枚の画像）
 	void StartShine();             // 光の線を走らせる
 	void EndShine();
 	void StartFlash();             // 画面を一瞬光らせる

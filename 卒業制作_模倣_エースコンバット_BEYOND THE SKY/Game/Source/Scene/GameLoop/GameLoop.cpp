@@ -14,7 +14,8 @@
 #include "../VolumeTest/VolumeTest.h"
 #include "../Main/Game.h"
 #include "../Result/Result.h"
-#include "../Result/CrashSite.h"
+#include "../Result/ReturnToBase.h"
+#include "../Result/WreckSite.h"
 #include "../Result/BaseOffice.h"
 #include "../../SoundManager/SoundManager.h"
 #include "../../Object/GameSettings.h"
@@ -224,6 +225,7 @@ namespace
 				}
 			}
 			if (m_finishing && m_ui->IsFinished()) {
+				m_game->SetQuickStart(m_quick);
 				if (m_quick) {                       // やり直し：前と同じ装備を積み、使用料を払って、そのまま戦闘へ
 					m_game->ApplyLoadout();
 					GameSettings::Get().PaySortieFee();
@@ -364,7 +366,8 @@ namespace
 	/// <summary>
 	/// リザルト。直前の戦闘の結果を渡す（画面には勝敗だけ、UI には時間・撃墜・スコアまで）。
 	/// 後ろには、結果に合わせた場面を 1 つ作り、出るときに片付ける：
-	///   勝ち = 空を飛ぶ機体（タイトルの空）、墜落 = 墜落現場、空域から出た = 基地で反省文、撃墜・時間切れ = 報告書（ResultUI が 2D で描く）。
+	///   勝ち = 基地への帰還、陸か海に落ちた = その場所の残骸、空域から出た = 基地で反省文、
+	///   空中で爆散した・時間切れ = 報告書（ResultUI が 2D で描く）。
 	/// </summary>
 	class ResultScene : public UIObjectScene<Result, ResultUI>
 	{
@@ -373,16 +376,25 @@ namespace
 		void Enter(GameLoop& loop) override
 		{
 			const BattleResult& r = loop.GetBattleResult();
-			if (r.won)                                  m_sky = NewGO<TitleBackground>(0, "resultSky");
-			else if (r.cause == LoseCause::Crashed)     m_crash = NewGO<CrashSite>(0, "resultCrashSite");
-			else if (r.cause == LoseCause::LeftArea)    m_office = NewGO<BaseOffice>(0, "resultOffice");
+			const TerrainType terrain = loop.GetSortie().terrain;
+			if (r.won) {
+				m_home = NewGO<ReturnToBase>(0, "resultHome");
+				m_home->Setup(loop.GetSortie().base);   // 出撃した基地へ帰る
+			}
+			else if (r.cause == LoseCause::LeftArea) {
+				m_office = NewGO<BaseOffice>(0, "resultOffice");
+			}
+			else if (r.fate == WreckFate::FellLand || r.fate == WreckFate::FellSea) {
+				m_wreck = NewGO<WreckSite>(0, "resultWreck");
+				m_wreck->Setup(terrain, r.fallPos, r.fate == WreckFate::FellSea);
+			}
 			UIObjectScene<Result, ResultUI>::Enter(loop);
 		}
 		void Exit(GameLoop& loop) override
 		{
 			UIObjectScene<Result, ResultUI>::Exit(loop);
-			if (m_sky)    { m_sky->Cleanup();    DeleteGO(m_sky);    m_sky = nullptr; }
-			if (m_crash)  { m_crash->Cleanup();  DeleteGO(m_crash);  m_crash = nullptr; }
+			if (m_home)   { m_home->Cleanup();   DeleteGO(m_home);   m_home = nullptr; }
+			if (m_wreck)  { m_wreck->Cleanup();  DeleteGO(m_wreck);  m_wreck = nullptr; }
 			if (m_office) { m_office->Cleanup(); DeleteGO(m_office); m_office = nullptr; }
 		}
 	protected:
@@ -392,8 +404,8 @@ namespace
 			ui.Setup(loop.GetBattleResult());
 		}
 	private:
-		TitleBackground* m_sky = nullptr;   // 勝ち：空を飛ぶ機体
-		CrashSite* m_crash = nullptr;       // 墜落：墜落現場
+		ReturnToBase* m_home = nullptr;     // 勝ち：基地への帰還
+		WreckSite* m_wreck = nullptr;       // 陸・海に落ちた：その場所の残骸
 		BaseOffice* m_office = nullptr;     // 空域から出た：基地で反省文
 	};
 }

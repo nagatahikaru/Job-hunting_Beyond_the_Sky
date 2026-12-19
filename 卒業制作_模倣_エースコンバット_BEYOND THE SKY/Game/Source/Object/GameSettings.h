@@ -15,6 +15,8 @@ public:
 	bool showDamageNumbers = true;
 	/// <summary>操作説明のボタンを、絵（ボタン・スティックの画像）で出すか。false なら文字だけ（作業表 No.39）。ポーズ画面の CONTROLS の X で切り替える。</summary>
 	bool showButtonIcons = true;
+	/// <summary>出撃の演出（基地から離陸する）を入れるか。false なら、作戦の空中から始まる。タイトルの X・作戦選択の Y・ポーズの「操作方法」の中で切り替える。</summary>
+	bool takeoffScene = true;
 	/// <summary>難易度（作業表 No.31）。0 = EASY（敵の動き・攻撃を制限し、敵の速さを 45% 落とす）、1 = HARD（これまでの強さ）。ミッション選択の X で切り替える。</summary>
 	int difficulty = DIFFICULTY_HARD;
 	/// <summary>出撃のときに積む特別なミサイル（WeaponType の番号：1 = HMM、2 = MLM、3 = LRM。作業表 No.47）。ブリーフィングで左右で選ぶ。</summary>
@@ -45,7 +47,13 @@ public:
 	static constexpr int DIFFICULTY_EASY = 0;
 	static constexpr int DIFFICULTY_HARD = 1;
 	/// <summary>いまの難易度の名前（EASY / HARD）。</summary>
-	const wchar_t* DifficultyName() const { return difficulty == DIFFICULTY_EASY ? L"EASY" : L"HARD"; }
+	const wchar_t* DifficultyName() const
+	{
+		// Lang.h がこのファイルを読み込むので、ここでは lang::T を使わず、言語を直接見る
+		const bool ja = language == LANGUAGE_JA;
+		if (difficulty == DIFFICULTY_EASY) return ja ? L"易しい" : L"EASY";
+		return ja ? L"難しい" : L"HARD";
+	}
 
 	/// <summary>game_settings.txt から読む。ファイルが無い、読めないときは、いまの値のまま。</summary>
 	void Load();

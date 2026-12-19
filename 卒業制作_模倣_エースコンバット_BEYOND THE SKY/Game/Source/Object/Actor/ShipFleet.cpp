@@ -3,12 +3,13 @@
 #include <deque>
 #include <cmath>
 #include "Aircraft.h"
+#include "ShipHull.h"
 #include "../Terrain/GroundField.h"
 #include "../../Mission/MissionArea.h"
 
 namespace {
 	// ---- 陣形と針路（演習の単縦陣・ジグザグ航行） ----
-	const float SPACING = 1200.0f;            // 船の前後の間隔（m）。SpawnShips の並べ方と同じ
+	const float SPACING = shiphull::SPACING;  // 船の前後の間隔（m）。SpawnShips の並べ方と同じ
 	const float TRAIL_STEP = 20.0f;          // 先頭の通った跡を、何 m ごとに記録するか
 	const float AIM_AHEAD = 300.0f;          // 後続は、持ち場より少し先の跡へ舵を向ける（跡からずれにくくする）
 	const float ZIG_ANGLE_DEG = 25.0f;       // ジグザグで、基準の針路から左右へ振る角度

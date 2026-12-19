@@ -17,16 +17,22 @@
 #include "../../Mission/BattleRecord.h"
 #include "../../Mission/Tutorial.h"
 #include "../../UI/Radio/RadioManager.h"
+#include "../../Object/Base/AirBase.h"
+#include "TakeoffDirector.h"
 
 class Aircraft;
 class PlayerCamera;
 class VisualManager;
 class PauseMenu;
+class EventCamera;
+class Wreck;
 
 /// 対戦の流れの名前（ステートパターンの「状態」の名前）
 enum class GameFlowId
 {
 	Briefing,   // 開始直後。機体が登録されるのを待つ（判定しない）
+	Takeoff,    // 出撃の演出。誘導路は自動、滑走路からはプレイヤーが操縦して離陸する
+	FinalKill,  // 最後の敵が落ちていくのを、カメラで見せる。自機は自動操縦
 	Playing,    // 戦闘中。勝敗を見張る。スタートボタンでポーズへ
 	Paused,     // ポーズ中。機体・ミサイル・カメラ・天候が止まる。スタートボタンで戻る
 	Win,        // 勝ち。少し待ってからリザルトへ
@@ -66,6 +72,13 @@ public:
 
 	// ---- 流れの状態（GameFlowState）が使う窓口 ----
 	void RequestFlow(GameFlowId id) { m_flow.Request(id); }
+	void RequestPause() { m_resumeFlow = m_flow.CurrentId(); m_flow.Request(GameFlowId::Paused); }   // 戻る先を覚えて、ポーズへ
+	void RequestResume() { m_flow.Request(m_resumeFlow); }                                            // ポーズの前の流れへ戻る
+	void SetQuickStart(bool quick) { m_quickStart = quick; }   // やり直し：地上の走りを省いて、滑走路の端から始める
+	bool UpdateTakeoff(float dt);      // 離陸の演出を進める。終わったら true
+	void BeginFinalKill();             // 自機を自動操縦にして守る
+	bool UpdateFinalKill();            // 最後の敵の残骸をカメラで追う。見せ終わったら true
+	bool UpdatePlayerFall();           // 自機の残骸をカメラで追う。見せ終わったら true
 	float FlowTime() const { return m_flow.Time(); }
 	bool IsPlayerAlive() const;
 	void ApplyLoadout();             // ブリーフィングで選んだ特別なミサイルを、自機に積む（出撃の A を押したとき。作業表 No.47）      // 自機が生きているか
@@ -84,7 +97,7 @@ public:
 	void Render(RenderContext& rc);
 
 private:
-	static const int LOAD_STEPS = 9;   // ロードの段の数（Game.cpp の RunLoadStep）
+	static const int LOAD_STEPS = 10;   // ロードの段の数（Game.cpp の RunLoadStep）
 	void RunLoadStep(int step);        // ロードの 1 段
 	bool AllLoadedObjectsStarted() const;   // 作ったものが、全部 Start を終えたか
 	void OnBattleStart();              // 戦闘が始まるとき（音・流れ・ポーズ旗を元に戻す）
@@ -105,10 +118,13 @@ private:
 	void SetupMissionArea();      // 地形の広さから、作戦空域を決める（ロードの地形の段で 1 回）
 	bool  m_leftArea = false;     // 作戦空域から出て、時間内に戻らなかった（失敗の理由）
 	bool  m_playerCrashed = false;   // 自機が地面・海にぶつかって落ちた（撃たれて落ちたのと分ける。自機は落ちると消えるので、ぶつかった時に覚える）
+
 	bool  m_areaOutside = false;  // いま作戦空域の外にいるか
 	float m_areaOutTimer = 0.0f;  // 外にいられる残りの秒
 	float m_areaWarnCooldown = 0.0f; // 境目の警告の無線を、また言えるまでの秒
 	bool m_isTutorial = false;
+	bool m_useTakeoff = false;   // 基地から離陸する演出を入れるか（訓練では入れない。設定の takeoffScene）
+	bool InBase() const { return m_useTakeoff && m_takeoff.InBase(); }   // 自機が、まだ基地の世界にいるか
 	int  m_enemyPlaneTotal = 0;    // 戦闘を始めたときの敵機の数（ポーズの「作戦の状況」に出す）
 	int  m_enemyShipTotal = 0;     // 戦闘を始めたときの敵の船の数
 	float m_timeLimit = 0.0f;     // 制限時間（秒。0 なら制限なし）    // いまの出撃がチュートリアルか           // ミニマップ（敵の位置・ロックオンの枠）
@@ -118,6 +134,15 @@ private:
 	Aircraft* m_player = nullptr;
 	StateMachine<Game, GameFlowId, GameFlowState> m_flow;   // 対戦の流れ（Briefing → Playing → Win / Lose）
 	PlayerCamera* m_camera = nullptr;
+	EventCamera* m_eventCamera = nullptr;   // 演出のカメラ（離陸・最後の撃破・自機の墜落）
+	AirBase m_base;                         // 味方の基地（訓練では使わない）
+	TakeoffDirector m_takeoff;              // 離陸の演出の進行役
+	GameFlowId m_resumeFlow = GameFlowId::Playing;   // ポーズから戻る流れ
+	bool m_quickStart = false;
+	Wreck* m_enemyWreck = nullptr;          // いちばん新しく落ちた敵の残骸
+	Wreck* m_playerWreck = nullptr;         // 自機の残骸
+	bool m_wreckCamera = false;             // 残骸を追うカメラに切り替えたか
+	bool m_wreckJumped = false;             // 自機の残骸を、地面の近くへ移したか
 	PauseMenu* m_pauseMenu = nullptr;   // ポーズ中だけある、メニュー
 	int m_loadStep = 0;                 // 次に行うロードの段
 	bool m_loaded = false;              // ロードが終わったか

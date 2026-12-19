@@ -10,8 +10,9 @@ class VolumeUI : public SceneUI
 public:
 	static const int ROWS = 4;       // 全体 / BGM / 効果音 / 音声（無線）
 	static const int LANG_ROW = ROWS;   // 音量の下の、言語の行の番号（作業表 No.23）
-	static const int RESET_ROW = ROWS + 1;   // いちばん下の「初期の音量に戻す」の行
-	static const int ALL_ROWS = ROWS + 2;
+	static const int TAKEOFF_ROW = ROWS + 1;   // 出撃の演出の ON・OFF の行
+	static const int RESET_ROW = ROWS + 2;   // いちばん下の「初期の音量に戻す」の行
+	static const int ALL_ROWS = ROWS + 3;
 
 	/// <summary>選んでいる項目と、各項目の音量（0〜1）に、見た目を合わせる。</summary>
 	/// <param name="selected">選んでいる項目の番号（LANG_ROW なら言語の行）。</param>
@@ -35,6 +36,10 @@ private:
 	Row  m_rows[ROWS];
 	ui::UIText* m_langName = nullptr;    // 言語の行の名前
 	ui::UIText* m_langValue = nullptr;   // いまの言語（< 日本語 >）
+	ui::UIText* m_takeoffName = nullptr;    // 出撃の演出の行の名前
+	ui::UIText* m_takeoffValue = nullptr;   // < ON > / < OFF >
+	float m_takeoffY = 0.0f;
+	ui::UIText* m_title = nullptr;       // 題字。言語を切り替えたら書き直す
 	ui::UIText* m_help = nullptr;        // 下の操作の案内
 	ui::UIText* m_reset = nullptr;       // 初期の音量に戻す
 	float m_resetY = 0.0f;

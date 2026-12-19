@@ -3,6 +3,7 @@
 #include "GroundField.h"
 #include "../Actor/Aircraft.h"
 #include "../PauseFlag.h"
+#include <algorithm>
 
 namespace {
 	// 山・町のモデルの倍率。1.0 = 書き出したまま（山は ±787km、頂上 128km。町は ±236km、ビルは 16km）。
@@ -97,12 +98,38 @@ Terrain::~Terrain()
 
 float Terrain::HeightAt(float x, float z) const
 {
+	if (GroundField::Get().InBaseZone(x, z)) return GroundField::Get().BoxHeightAt(x, z);   // 基地の区域：島と建物だけ
 	float h = 0.0f;   // 海面
 	for (int i = 0; i < m_tileCount; i++) {
 		const Tile& t = m_tiles[i];
 		h = (std::max)(h, m_heights[t.model].HeightAt(x - t.dx, z - t.dz));
 	}
-	return h;
+	return (std::max)(h, GroundField::Get().BoxHeightAt(x, z));   // 基地の島と建物も、ぶつかる
+}
+
+void Terrain::CollectTriangles(float x, float z, float radius, std::vector<Vector3>& out) const
+{
+	const float hs = WidthScaleFor(m_type), vs = HeightScaleFor(m_type);
+	for (int i = 0; i < m_tileCount; i++) {
+		const Tile& tile = m_tiles[i];
+		TkmFile* tkm = g_engine->GetTkmFileFromBank(MODEL_PATHS[tile.model]);   // 描くために読み込んだモデルを、そのまま使う
+		if (tkm == nullptr) continue;
+		const float turn = m_turnAround ? -1.0f : 1.0f;   // 180 度回したときは、横と奥行の向きが逆
+		auto world = [&](const Vector3& p) { return Vector3(p.x * hs * turn + tile.dx, p.z * vs, -p.y * hs * turn + tile.dz); };   // モデルは X 軸まわりに -90 度回して置いてある
+		auto add = [&](const Vector3& ma, const Vector3& mb, const Vector3& mc) {
+			const Vector3 a = world(ma), b = world(mb), c = world(mc);
+			if ((std::max)({ a.x, b.x, c.x }) < x - radius || (std::min)({ a.x, b.x, c.x }) > x + radius) return;
+			if ((std::max)({ a.z, b.z, c.z }) < z - radius || (std::min)({ a.z, b.z, c.z }) > z + radius) return;
+			out.push_back(a); out.push_back(b); out.push_back(c);
+		};
+		for (const auto& mesh : tkm->GetMeshParts()) {
+			const auto& v = mesh.vertexBuffer;
+			for (const auto& ib : mesh.indexBuffer32Array)
+				for (size_t k = 0; k + 2 < ib.indices.size(); k += 3) add(v[ib.indices[k]].pos, v[ib.indices[k + 1]].pos, v[ib.indices[k + 2]].pos);
+			for (const auto& ib : mesh.indexBuffer16Array)
+				for (size_t k = 0; k + 2 < ib.indices.size(); k += 3) add(v[ib.indices[k]].pos, v[ib.indices[k + 1]].pos, v[ib.indices[k + 2]].pos);
+		}
+	}
 }
 
 void Terrain::Init(TerrainType type)
@@ -115,14 +142,26 @@ void Terrain::InitPreview(TerrainType type)
 	InitCommon(type, false);
 }
 
-void Terrain::InitCommon(TerrainType type, bool withHeight)
+void Terrain::InitPreviewAt(TerrainType type, const Vector3& center, bool turnAround)
+{
+	InitCommon(type, false, center - SpawnCenter(type), false);   // LayoutFor が足す「出撃位置を原点にするずれ」を、先に引いておく
+	m_turnAround = turnAround;
+	if (!turnAround) return;
+	Quaternion half;
+	half.SetRotationDegY(180.0f);
+	for (int i = 0; i < m_tileCount; i++) m_lands[i].SetRotation(half);
+}
+
+void Terrain::InitCommon(TerrainType type, bool withHeight, const Vector3& shift, bool withSea)
 {
 	m_type = type;
+	m_landVisible = true;
+	m_turnAround = false;
 
 	// 海：原点を中心に敷く（モデルは Z-up。影は落とさず、受けるだけ）
 	// モデルは Z-up で、X 軸まわりに回して置くので、ワールドの (横, 高さ, 奥行) = モデルの (x, z, y)
 	const Vector3 scale(WidthScaleFor(type), HeightScaleFor(type), WidthScaleFor(type));
-	m_sea.Init(SEA_SCALE);   // 波打つ海（SeaSurface）。位置は原点、大きさは SEA_SCALE 倍
+	if (withSea) m_sea.Init(SEA_SCALE);   // 波打つ海（SeaSurface）。位置は原点、大きさは SEA_SCALE 倍
 
 	for (TerrainHeight& h : m_heights) { GroundField::Get().ClearSource(&h); h.Clear(); }
 	if (withHeight) GroundField::Get().SetSource(nullptr);   // 高さの表は、下で陸を並べるたびに窓口に登録する（AI・HUD が使う）
@@ -132,7 +171,7 @@ void Terrain::InitCommon(TerrainType type, bool withHeight)
 	}
 
 	// 陸を並べる（出撃位置がワールドの原点に来るように、陸をずらしてある。雲・嵐・編隊は原点のまわりに作ってあるため）
-	TileDef defs[MAX_TILES];
+	TileDef defs[MAX_TILES];   // ずらすので、const にしない
 	m_tileCount = LayoutFor(type, defs);
 	m_hasLand = m_tileCount > 0;
 	if (!m_hasLand) return;
@@ -140,7 +179,9 @@ void Terrain::InitCommon(TerrainType type, bool withHeight)
 	bool built[MODEL_KINDS] = {};
 	float minX = 1e9f, maxX = -1e9f, minZ = 1e9f, maxZ = -1e9f;
 	for (int i = 0; i < m_tileCount; i++) {
-		const TileDef& d = defs[i];
+		TileDef& d = defs[i];
+		d.dx += shift.x;   // 基地の地形は、作戦から離れた場所へずらして置く
+		d.dz += shift.z;
 		m_tiles[i] = { d.model, d.dx, d.dz };
 		m_lands[i].Init(MODEL_PATHS[d.model], nullptr, 0, enModelUpAxisZ, false, true);
 		m_lands[i].SetPosition({ d.dx, 0.0f, d.dz });   // モデルの真ん中 (0, 0) を置く場所
@@ -167,6 +208,7 @@ void Terrain::Update()
 void Terrain::Draw(RenderContext& rc)
 {
 	m_sea.Draw();
+	if (!m_landVisible) return;
 	for (int i = 0; i < m_tileCount; i++) m_lands[i].Draw(rc);
 }
 
@@ -174,7 +216,7 @@ void Terrain::CrashAircraft()
 {
 	if (pauseflag::IsPaused()) return;
 	for (Aircraft* a : Aircraft::GetAll()) {
-		if (a->IsDead() || a->IsShip()) continue;   // 船は海面を走る（作業表 No.42）
+		if (a->IsDead() || a->IsShip() || a->IsTakingOff()) continue;   // 地上にいる・浮いたばかりの自機は、墜落ではない   // 船は海面を走る（作業表 No.42）
 		const Vector3 p = a->GetPosition();
 		if (p.y <= HeightAt(p.x, p.z) + CRASH_MARGIN) a->Crash();   // 海面は高さ 0 なので、海も同じ判定
 	}

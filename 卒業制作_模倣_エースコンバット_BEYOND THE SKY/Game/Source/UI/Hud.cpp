@@ -186,7 +186,7 @@ void Hud::Init()
 	m_enemy = AddText(L"", INFO_LEFT, INFO_ENEMY_Y, INFO_ENEMY_SCALE, green, 0.0f);
 
 	// 戦闘の始めの案内（照準の下）。数秒で消える
-	m_bannerTitle = m_ui.AddText(L"MISSION START", 0.0f, -H * 0.17f, BANNER_SCALE, Vector4(1.0f, 1.0f, 1.0f, 0.0f));
+	m_bannerTitle = m_ui.AddText(L"", 0.0f, -H * 0.17f, BANNER_SCALE, Vector4(1.0f, 1.0f, 1.0f, 0.0f));
 	m_bannerTitle->SetShadow(true, 2.0f, Vector4(0.0f, 0.0f, 0.0f, 0.8f));
 	m_bannerSub = m_ui.AddText(L"", 0.0f, -H * 0.235f, 1.0f, Vector4(1.0f, 0.85f, 0.35f, 0.0f));
 	m_bannerSub->SetShadow(true, 2.0f, Vector4(0.0f, 0.0f, 0.0f, 0.8f));
@@ -196,7 +196,7 @@ void Hud::Init()
 	m_icingText = AddText(L"", 0.0f, H * 0.262f, 1.0f, Vector4(1.0f, 0.9f, 0.3f, 0.95f), 0.5f);
 
 	// 警告：ミサイルに狙われている（上）・地面が近い／高すぎる（照準の少し上）
-	m_missileAlert = AddText(lang::T(L"MISSILE ALERT", L"ミサイル警報"), 0.0f, H * 0.36f, 1.1f, Vector4(1.0f, 0.2f, 0.15f, 1.0f), 0.5f);
+	m_missileAlert = AddText(lang::T(L"MISSILE ALERT", L"ミサイル接近"), 0.0f, H * 0.36f, 1.1f, Vector4(1.0f, 0.2f, 0.15f, 1.0f), 0.5f);
 	m_groundAlert = AddText(L"", 0.0f, H * 0.21f, 1.2f, Vector4(1.0f, 0.2f, 0.15f, 1.0f), 0.5f);
 	m_engineText = AddText(L"", 0.0f, H * 0.155f, 1.0f, Vector4(1.0f, 0.9f, 0.3f, 0.95f), 0.5f);
 	// 作戦空域（照準の下）：境目に近い = 橙、外 = 赤く点滅して残りの秒
@@ -217,7 +217,7 @@ void Hud::Init()
 
 	// 撃墜の表示（照準の上）。落としたときだけ、少しの間出す
 	// 文字の位置（作業表 No.34）：機体は照準の下に映るので、短く出す知らせは照準の上（STALL・PULL UP の下）にまとめる
-	m_killTitle = m_ui.AddText(L"DESTROYED", 0.0f, H * 0.165f, BANNER_SCALE, Vector4(1.0f, 0.85f, 0.35f, 0.0f));
+	m_killTitle = m_ui.AddText(L"", 0.0f, H * 0.165f, BANNER_SCALE, Vector4(1.0f, 0.85f, 0.35f, 0.0f));
 	m_killTitle->SetShadow(true, 2.0f, Vector4(0.0f, 0.0f, 0.0f, 0.8f));
 	m_killSub = m_ui.AddText(L"", 0.0f, H * 0.125f, 0.8f, Vector4(1.0f, 1.0f, 1.0f, 0.0f));
 	m_killSub->SetShadow(true, 1.5f, Vector4(0.0f, 0.0f, 0.0f, 0.8f));
@@ -254,6 +254,7 @@ void Hud::Update(const Aircraft* p, float dt)
 	if (m_lang != GameSettings::Get().language) {
 		m_lang = GameSettings::Get().language;
 		m_objective->SetText(lang::T(m_objEn, m_objJa));
+		m_bannerTitle->SetText(lang::T(L"MISSION START", L"作戦開始"));
 		m_bannerSub->SetText(lang::T(m_bannerEn, m_bannerJa));
 		m_cloudText->SetText(lang::T(L"IN CLOUD", L"雲の中"));
 	}
@@ -370,7 +371,7 @@ void Hud::UpdateWarnings(const Aircraft& p)
 		tint = 0.30f * t;
 		m_groundAlert->visible = true;
 		if (clearance < m_groundDanger) {
-			m_groundAlert->SetText(lang::T(L"PULL UP", L"機首上げ"));
+			m_groundAlert->SetText(lang::T(L"PULL UP", L"機首を上げろ"));
 			m_groundAlert->color = Vector4(1.0f, 0.2f, 0.15f, blink);
 			tint *= blink + 0.4f;                                 // 危険なときは、赤も点滅
 		}
@@ -402,14 +403,14 @@ void Hud::UpdateWarnings(const Aircraft& p)
 		return true;
 	});
 	if (targeted) {
-		m_missileAlert->SetText(lang::T(L"MISSILE ALERT", L"ミサイル警報"));
+		m_missileAlert->SetText(lang::T(L"MISSILE ALERT", L"ミサイル接近"));
 		m_missileAlert->color = Vector4(1.0f, 0.2f, 0.15f, blink);
 		m_missileAlert->visible = true;
 	}
 	else if (WeaponSystem::FindLockThreat(p) == WeaponSystem::LockThreat::Locked) {
 		// ミサイルはまだ来ていないが、敵にロックされている（AI は少し待ってから撃つ）。いまのうちに、よける準備
 		const float fast = 0.55f + 0.45f * std::sin(m_time * 22.0f);
-		m_missileAlert->SetText(lang::T(L"LOCKED", L"ロックされた"));
+		m_missileAlert->SetText(lang::T(L"LOCKED", L"敵にロックされた"));
 		m_missileAlert->color = Vector4(1.0f, 0.55f, 0.1f, fast);
 		m_missileAlert->visible = true;
 	}
@@ -457,8 +458,8 @@ void Hud::UpdateLock(const Aircraft& p)
 
 		if (w.IsLocked()) {
 			const int locked = w.GetLockedCount();
-			if (locked >= 2) swprintf_s(buf, lang::T(L"LOCK x%d", L"ロック x%d"), locked);   // MLM：何機ロックできたか
-			else             swprintf_s(buf, L"%ls", lang::T(L"LOCK", L"ロック"));
+			if (locked >= 2) swprintf_s(buf, L"LOCK x%d", locked);   // MLM：何機ロックできたか
+			else             swprintf_s(buf, L"%ls", L"LOCK");
 			m_lockText->SetText(buf);
 			m_lockText->pos = { sx, sy + half + 28.0f };
 			m_lockText->color = Vector4(1.0f, 0.25f, 0.2f, col.w);
@@ -526,7 +527,7 @@ void Hud::OnEnemyDowned(bool byPlayer)
 	for (const Aircraft* a : Aircraft::GetAll()) {
 		if (a->GetTeam() == Team::Enemy && !a->IsDead()) remaining++;
 	}
-	m_killTitle->SetText(byPlayer ? L"DESTROYED" : L"ENEMY DOWN");   // 味方が落としたときは、控えめに
+	m_killTitle->SetText(byPlayer ? lang::T(L"DESTROYED", L"撃墜") : lang::T(L"ENEMY DOWN", L"味方が撃墜"));   // 味方が落としたときは、控えめに
 	const float scale = byPlayer ? 1.5f : 1.1f;
 	m_killTitle->scale = scale * 0.6f;   // 小さく出して、はずみながら大きくする
 	wchar_t buf[48];

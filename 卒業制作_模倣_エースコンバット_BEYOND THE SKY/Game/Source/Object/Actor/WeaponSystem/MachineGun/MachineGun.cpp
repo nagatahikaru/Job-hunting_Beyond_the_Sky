@@ -2,6 +2,7 @@
 #include "stdafx.h"
 #include "MachineGun.h"
 #include "../../Aircraft.h"
+#include "../../ShipHull.h"
 #include "../../../../Effect/ParticleSystem.h"
 #include "../../../../SoundManager/SoundManager.h"
 
@@ -11,10 +12,6 @@ namespace {
     const float GUN_INTERVAL = 0.05f;       // 発射間隔（毎秒 20 発）
     const float GUN_RANGE = 800.0f;         // 届く距離（本物の機関砲は 1 km 前後）
     const float GUN_HIT_RADIUS = 5.0f;      // 弾の線から、この距離以内の機体に当たる（胴体の太さくらい）
-    // 船（全長 526 m・幅 56 m。ModelProfile.cpp の ship.tkm の倍率）：船体の真ん中を通る前後の線に、弾の線がこの距離まで近づけば当たり
-    const float SHIP_HULL_HALF = 240.0f;     // 船体の線の、中心から舳先・船尾までの長さ（端の丸みの分、少し短く）
-    const float SHIP_HULL_RADIUS = 32.0f;    // 船体の太さ（幅の半分より少し大きく。艦橋に撃ち込んでも当たるように）
-    const float SHIP_HULL_Y = 18.0f;         // 船体の線の、水面からの高さ
     const float SHIP_SPARK = 0.3f;           // 船に当たったときの火花の大きさ（機体より大きく）
     const float GUN_DAMAGE = 2.0f;          // 1 発の威力（耐久 100。当て続けて約 3 秒で撃墜）
     const float GUN_SPREAD = 0.012f;        // 弾のばらつき（ラジアン）
@@ -49,25 +46,6 @@ namespace {
 
     float RandSigned() { return (static_cast<float>(rand()) / RAND_MAX) * 2.0f - 1.0f; }
 
-    float ClampF(float v, float lo, float hi) { return v < lo ? lo : (v > hi ? hi : v); }
-
-    // 弾の線（muzzle から dir の向きに range まで）と、船体の線（center を通り、fwd の向きに前後 half）の、いちばん近い距離。
-    // along に、弾の線のどこで近いか（銃口からの距離）を返す
-    float DistanceToHull(const Vector3& muzzle, const Vector3& dir, float range,
-        const Vector3& center, const Vector3& fwd, float half, float& along)
-    {
-        const Vector3 r = muzzle - center;
-        const float b = dir.Dot(fwd), c = dir.Dot(r), f = fwd.Dot(r);
-        const float denom = 1.0f - b * b;                       // 0 に近い = 2 本の線が平行
-        float t = (denom > 1.0e-4f) ? ClampF((b * f - c) / denom, 0.0f, range) : 0.0f;
-        float s = f + b * t;                                    // 船体の線の上の、いちばん近い点
-        if (s < -half || s > half) {                            // 舳先・船尾より先：端の点で、もう一度、弾の線の近い所を探す
-            s = ClampF(s, -half, half);
-            t = ClampF(b * s - c, 0.0f, range);
-        }
-        along = t;
-        return (muzzle + dir * t - (center + fwd * s)).Length();
-    }
 }
 
 // 機関砲：押している間、一定の間隔で 1 発ずつ。弾は瞬間に届く（線に近い敵に当たる）
@@ -110,8 +88,7 @@ void MachineGun::Update(Aircraft& owner, bool trigger, float dt)
         if (a == &owner || a->GetTeam() == owner.GetTeam() || a->IsDead()) continue;
         if (a->IsShip()) {
             float along = 0.0f;
-            const Vector3 hull = a->GetPosition() + Vector3(0.0f, SHIP_HULL_Y, 0.0f);
-            if (DistanceToHull(muzzle, dir, GUN_RANGE, hull, a->GetForward(), SHIP_HULL_HALF, along) < SHIP_HULL_RADIUS && along < hitAlong) {
+            if (shiphull::DistanceTo(muzzle, dir, GUN_RANGE, a->GetPosition(), a->GetForward(), along) < shiphull::HULL_RADIUS && along < hitAlong) {
                 hit = a; hitAlong = along; hitPos = muzzle + dir * along;
             }
             continue;

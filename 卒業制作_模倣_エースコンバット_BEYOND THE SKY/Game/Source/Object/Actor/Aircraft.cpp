@@ -11,6 +11,10 @@
 #include "../../UI/DamageNumbers/DamageNumbers.h"
 #include "WeaponSystem/Missile/Missile.h"
 #include "ShipFleet.h"
+#include "ShipHull.h"
+#include "../Wreck/Wreck.h"
+#include "../CombatHold.h"
+#include "../Terrain/GroundField.h"
 #include "../../Debug/FrameProfiler.h"
 
 std::vector<Aircraft*> Aircraft::s_all;
@@ -55,14 +59,46 @@ namespace {
     const float EVADE_TURN_DEG = 2.5f;       // 回避の舵（いっぱいに切ったとき）で、1 秒に曲がる角度
     const float EVADE_HOLD = 8.0f;           // 最後のミサイルの警告から、この秒数たったら回避を終えて陣形へ戻る
     const float SLOT_SPEED_GAIN = 0.02f;     // 持ち場との前後のずれ（m）から、速さを変える割合
-    const float WAKE_BACK = 270.0f;          // 航跡を出す位置（船の中心から、後ろへ。全長 526 m の半分くらい）
+
     const float WAKE_RATE = 12.0f;           // 航跡の粒を、1 秒に出す数（多いと FPS が落ちる）
     const float SHIP_DAMAGE_MUL = 0.5f;      // 船は硬い（傷を 0.5 倍に。威力 50 のミサイルなら 25 で、4 発で沈む）
-    const float SHIP_EXPLOSION = 14.0f;      // 沈むときの爆発の大きさ（船を全長 526 m にしたので、7.0 から 2 倍にした）
     const float SAM_RANGE = 7000.0f;         // 対空ミサイルを撃つ距離
     const float SAM_MIN_ALT = 80.0f;         // これより低い機体は狙わない（海面すれすれは、レーダーに映りにくい）
     const float SAM_RETRY = 1.0f;            // 相手がいなかったとき、次に探すまで
-    const float SAM_LAUNCH_HEIGHT = 24.0f;   // 発射する高さ（甲板の上）
+
+
+    // 滑走路の走りと離陸
+    const char* const GEAR_MODEL = "Assets/modelData/fighter_gear.tkm";   // 原点は機体の中心
+    const float GEAR_HEIGHT = 1.95f;         // 車輪の底から、機体の中心まで（m）
+    const float GROUND_ACCEL = 13.0f;        // RT で全開のときの加速（m/s2。約 7 秒で浮ける速さになる）
+    const float GROUND_BRAKE = 11.0f;        // LT のブレーキ
+    const float GROUND_DRAG = 1.2f;          // 何もしないときに落ちる速さ（m/s2）
+    const float GROUND_IDLE_THROTTLE = 0.66f;   // これより上のスロットルで加速する（離しているときの 0.65 では走り出さない）
+    const float GROUND_STEER_DEG = 9.0f;     // 舵をいっぱいに切ったとき、1 秒に曲がる角度
+    const float GROUND_YAW_MAX = 7.0f;       // 滑走路からそれてよい角度（度）
+    const float GROUND_CENTERING = 1.2f;     // 舵を離したとき、まっすぐへ戻る速さ
+    const float GROUND_SIDE_MAX = 20.0f;     // 真ん中からこれより横へは出ない（滑走路は ±30 m）
+    const float ROTATE_SPEED = 88.0f;        // 機首を上げると浮く速さ（m/s。約 320 km/h）
+    const float ROTATE_PULL = 0.3f;          // スティックをこれより手前に引いたら、機首を上げる
+    const float NOSE_UP_SPEED = 11.0f;       // 地上で機首が上がる速さ（度/秒）
+    const float NOSE_LIFT_DEG = 8.0f;        // 機首がここまで上がったら浮く
+    const float AUTO_ROTATE_DIST = 560.0f;   // 滑走路の残りがこれより短いと、自動で加速して機首を上げる
+    const float LIFT_FREE_SPEED = 310.0f;    // ここまで速くなったら、ふつうの飛行に戻す
+    const float LIFT_TIME_MAX = 25.0f;       // 遅いままでも、この秒でふつうの飛行に戻す
+    const float LIFT_CONTROL_MIN = 0.65f;    // 浮いた直後の、舵の効きの下限
+    const float SAFE_FLOOR = 2.0f;           // 守られている間と浮いた直後は、地面からこの高さ（機体の中心）より下へ行かせない（車輪が地面に付く高さ）
+    const float SAFE_LEVEL_HEIGHT = 40.0f;   // 地面からこの高さより低い所で機首が下を向いていたら、水平へ戻す
+    const float SAFE_LEVEL_SPEED = 45.0f;    // 機首を戻す速さ（度/秒）
+    const float GEAR_FOLD_DELAY = 1.0f;      // 浮いてから、車輪をしまい始めるまで
+    const float GEAR_FOLD_TIME = 1.6f;       // しまい終わるまで
+    const float GEAR_FOLD_UP = 1.5f;         // しまうとき、胴体の中へ上げる高さ
+
+    // 落ち方（Wreck）の選び方
+    const float MISSILE_DAMAGE = 30.0f;      // 最後の傷がこれより大きければ、ミサイルで落ちた
+    const float BLAST_CHANCE_MISSILE = 0.55f, WING_CHANCE_MISSILE = 0.25f;   // 残りは、燃えてから爆発
+    const float BLAST_CHANCE_GUN = 0.15f, WING_CHANCE_GUN = 0.55f;
+
+    float Rand01() { return static_cast<float>(std::rand()) / static_cast<float>(RAND_MAX); }
 
     // 誤差で歪まないように、クォータニオンを正規化する
     void NormalizeQuat(Quaternion& q)
@@ -104,10 +140,11 @@ Aircraft::~Aircraft()
 
 void Aircraft::TakeDamage(float d, const Aircraft* attacker)
 {
-    if (IsDead()) return;                         // 落ちたあとの弾は、戦果を書き換えない
+    if (IsDead() || m_protected) return;          // 落ちたあとの弾は、戦果を書き換えない。守られている間は傷つかない
     if (m_isShip) d *= SHIP_DAMAGE_MUL;           // 船は硬い
     d *= m_upDamage;                              // 装甲の改造（作業表 No.48）
     m_hp -= d;
+    m_lastDamage = d;
     DamageNumbers::Report(*this, d, attacker);   // damage number on HUD
     if (attacker != nullptr) m_lastAttacker = attacker;
     if (d >= HIT_FEEDBACK_MIN) {   // 雲の傷み（少しずつ）では、演出を出さない
@@ -147,6 +184,7 @@ bool Aircraft::Start()
         m_wake.rate = WAKE_RATE;
         m_speed = CRUISE_SPEED;
     }
+    if (m_hasGear) m_gearModel.Init(GEAR_MODEL, nullptr, 0, enModelUpAxisY, /*影を落とす*/true, /*影を受ける*/false);
     m_aero.Init();                  // 空気の流れのエフェクト
     UpdateAxes();
     s_all.push_back(this);
@@ -158,13 +196,8 @@ void Aircraft::Update()
     ProfScope ps(prof::Id::Aircraft);   // 全機の合計の時間を測る（FPS の調査）
     if (pauseflag::IsPaused()) return;     // ポーズ中は動かさない（描画はそのまま）
 
-    if (IsDead()) {                                          // 撃墜：爆発させて、消す
-        DownedRecord rec;                                    // 撃墜の記録を積む（DeleteGO の後は 1 回も来ないので、1 機につき 1 件）
-        rec.team = m_team;
-        rec.attacker = m_lastAttacker;
-        s_downed.push_back(rec);
-        if (ParticleSystem* ps = ParticleSystem::Get()) ps->Explosion(m_position, m_isShip ? SHIP_EXPLOSION : 1.8f);
-        SoundManager::Get().PlaySE3D(snd::Id::SeExplosion, m_position, 1.0f, 12000.0f);   // 爆発音
+    if (IsDead()) {                                          // 撃墜：残骸に替えて、消す（DeleteGO の後は 1 回も来ないので、1 機につき 1 回）
+        BecomeWreck();
         DeleteGO(this);
         return;
     }
@@ -183,6 +216,21 @@ void Aircraft::Update()
         return;
     }
 
+    UpdateGear(dt);
+    if (m_ground == GroundMode::Scripted) {   // 演出で走っている間：場所はもう決まっている
+        UpdateAxes();
+        ApplyModel();
+        return;
+    }
+    if (m_ground == GroundMode::Roll) {       // 滑走路を走っている：天候も武器も使わない
+        FlightInput in;
+        if (m_pilot) in = m_pilot->Decide(*this, dt);
+        UpdateRoll(in, dt);
+        m_aero.Update(*this, 0.0f, false, dt);
+        ApplyModel();
+        return;
+    }
+
     // 天候：いま居る場所の雲の濃さから、着氷と揺れを更新
     m_weather.Update(dt, CloudField::Get().DensityAt(m_position), m_position.y);
     m_engine.Update(dt, m_position.y, m_speed);   // 高い所で遅いと、エンジンが止まる（フレームアウト）
@@ -195,15 +243,147 @@ void Aircraft::Update()
         in = m_pilot->Decide(*this, dt);  // ★ここだけが、自機と AI の違い
     }
     ApplyInput(in, dt);
-    m_weapon.Update(*this, in, dt);
+    if (m_ground == GroundMode::None) m_weapon.Update(*this, in, dt);   // 離陸の途中は撃てない
     m_aero.Update(*this, m_lastPull, in.sharpTurn, dt);   // 空気の流れ（翼端の白い筋など）   // ミサイル・機関砲・種類と相手の切り替え・フレア
 
+    ApplyModel();
+}
+
+void Aircraft::ApplyModel()
+{
     // モデルの向きの補正を掛けた回転（補正の中身は ModelProfile.h の表）
     const Quaternion visualRot = m_profile->Compose(m_rot);
 
     m_model.SetPosition(m_position);
     m_model.SetRotation(visualRot);     // ← m_rot ではなく visualRot
     m_model.Update();
+    if (m_hasGear && m_gearOut > 0.0f) {   // しまうときは、胴体の中へ縮めながら上げる
+        m_gearModel.SetPosition(m_position + m_up * (GEAR_FOLD_UP * (1.0f - m_gearOut) * 0.4f));
+        m_gearModel.SetRotation(m_rot);
+        m_gearModel.SetScale(Vector3(1.0f, (std::max)(0.05f, m_gearOut), 1.0f));
+        m_gearModel.Update();
+    }
+}
+
+// 落ちた機体を、残骸に替える。敵・味方・自機・船の、どれも必ずここを通る
+void Aircraft::BecomeWreck()
+{
+    DownedRecord rec;
+    rec.team = m_team;
+    rec.attacker = m_lastAttacker;
+    rec.self = this;
+
+    const Wreck::Look look = m_isShip ? Wreck::Look::Ship : (m_team == Team::Ally ? Wreck::Look::Ally : Wreck::Look::Enemy);
+    WreckKind kind;
+    if (m_isShip)         kind = WreckKind::Ship;
+    else if (m_crashed)   kind = WreckKind::Crash;        // ぶつかった：その場で爆発
+    else if (m_lastAttacker == nullptr) kind = WreckKind::Burn;   // 天候の傷み
+    else {
+        const bool missile = m_lastDamage >= MISSILE_DAMAGE;
+        const float blast = missile ? BLAST_CHANCE_MISSILE : BLAST_CHANCE_GUN;
+        const float wing = missile ? WING_CHANCE_MISSILE : WING_CHANCE_GUN;
+        const float r = Rand01();
+        kind = (r < blast) ? WreckKind::Blast : (r < blast + wing ? WreckKind::WingLost : WreckKind::Burn);
+        // 最後の 1 機は、カメラで見せるので、すぐには爆発させない（落ちていく所 → 大爆発 の順に見せる）
+        if (kind == WreckKind::Blast && m_team == Team::Enemy) {
+            bool last = true;
+            for (const Aircraft* a : s_all) if (a != this && a->m_team == Team::Enemy && !a->IsDead()) last = false;
+            if (last) kind = WreckKind::WingLost;
+        }
+    }
+    rec.wreck = Wreck::Spawn(look, kind, m_position, m_rot, m_forward * m_speed);
+    s_downed.push_back(rec);
+}
+
+// ---- 地上の走りと離陸 ----
+
+float Aircraft::RotateSpeed() { return ROTATE_SPEED; }
+
+void Aircraft::SetScripted(const Vector3& pos, const Quaternion& rot, float speed)
+{
+    m_ground = GroundMode::Scripted;
+    m_position = pos;
+    m_rot = rot;
+    m_speed = speed;
+    m_throttle = 0.65f;
+    m_gearOut = 1.0f;
+    UpdateAxes();
+}
+
+void Aircraft::PlaceInAir(const Vector3& pos, const Quaternion& rot, float speed)
+{
+    m_ground = GroundMode::None;
+    m_position = pos;
+    m_rot = rot;
+    m_speed = speed;
+    m_throttle = (std::min)(1.0f, speed / (SPEED_MAX * m_speedScale));   // 今の速さを保つスロットル
+    m_gearOut = 0.0f;
+    UpdateAxes();
+    ApplyModel();
+}
+
+void Aircraft::BeginTakeoffRoll(float centerX, float deckY, float endZ)
+{
+    m_ground = GroundMode::Roll;
+    m_deckX = centerX;
+    m_deckY = deckY;
+    m_deckEndZ = endZ;
+    m_nose = 0.0f;
+    m_gearOut = 1.0f;
+}
+
+void Aircraft::UpdateRoll(const FlightInput& in, float dt)
+{
+    const float left = m_deckEndZ - m_position.z;        // 滑走路の残り
+    const bool autoRun = left < AUTO_ROTATE_DIST;        // 残りが短い：自動で走らせて、浮かせる
+    m_throttle = util::ClampFloat(m_throttle + in.throttle * THROTTLE_CHANGE_RATE * 2.0f * dt, 0.0f, 1.0f);
+
+    // 速さ：RT で加速、LT でブレーキ、どちらも無ければ少しずつ遅くなる
+    const float push = autoRun ? 1.0f : util::ClampFloat((m_throttle - GROUND_IDLE_THROTTLE) / (1.0f - GROUND_IDLE_THROTTLE), 0.0f, 1.0f);
+    if (push > 0.0f)             m_speed += GROUND_ACCEL * push * dt;
+    else if (m_throttle < 0.5f)  m_speed -= GROUND_BRAKE * dt;
+    else                         m_speed -= GROUND_DRAG * dt;
+    m_speed = (std::max)(0.0f, m_speed);
+
+    // 向き：スティックの左右と RB・LB で少し曲がる。離すと、滑走路の向きへ戻る
+    float yawDeg = atan2f(m_forward.x, m_forward.z) * 180.0f / 3.14159265f;
+    const float steer = util::ClampFloat(in.roll + in.yaw, -1.0f, 1.0f);
+    const float grip = util::ClampFloat(m_speed / 15.0f, 0.0f, 1.0f);   // 止まっている間は曲がらない
+    yawDeg += steer * GROUND_STEER_DEG * grip * dt;
+    if (fabsf(steer) < 0.1f) yawDeg -= yawDeg * (std::min)(1.0f, GROUND_CENTERING * grip * dt);
+    yawDeg = util::ClampFloat(yawDeg, -GROUND_YAW_MAX, GROUND_YAW_MAX);
+
+    // 機首：浮ける速さになってから引くと上がる。戻すと下りる
+    const bool pull = autoRun || in.pitch < -ROTATE_PULL;
+    if (m_speed >= ROTATE_SPEED && pull) m_nose += NOSE_UP_SPEED * dt;
+    else                                 m_nose = (std::max)(0.0f, m_nose - NOSE_UP_SPEED * dt);
+
+    Quaternion pitch, yaw;
+    pitch.SetRotationDeg(Vector3::AxisX, -m_nose);
+    yaw.SetRotationDeg(Vector3::AxisY, yawDeg);
+    m_rot = pitch;
+    m_rot.Multiply(yaw);
+    NormalizeQuat(m_rot);
+    UpdateAxes();
+
+    Vector3 flat(m_forward.x, 0.0f, m_forward.z);
+    flat.Normalize();
+    m_position += flat * (m_speed * dt);
+    m_position.x = util::ClampFloat(m_position.x, m_deckX - GROUND_SIDE_MAX, m_deckX + GROUND_SIDE_MAX);
+    m_position.y = m_deckY + GEAR_HEIGHT;
+
+    if (m_nose >= NOSE_LIFT_DEG) {   // 浮いた
+        m_ground = GroundMode::LiftOff;
+        m_liftTime = 0.0f;
+        m_throttle = 1.0f;
+    }
+}
+
+void Aircraft::UpdateGear(float dt)
+{
+    if (!m_hasGear || IsOnGround()) return;
+    if (m_ground == GroundMode::LiftOff && m_liftTime < GEAR_FOLD_DELAY) return;
+    m_gearOut = (std::max)(0.0f, m_gearOut - dt / GEAR_FOLD_TIME);
 }
 
 void Aircraft::UpdateShip(float dt)
@@ -251,9 +431,10 @@ void Aircraft::UpdateShip(float dt)
     m_position.y = 0.0f;
 
     // 航跡（白い波）：船尾から出す
-    m_wake.Update(m_position - m_forward * WAKE_BACK + Vector3(0.0f, 1.0f, 0.0f), dt);
+    m_wake.Update(m_position - m_forward * shiphull::WAKE_BACK + Vector3(0.0f, 1.0f, 0.0f), dt);
 
     // 対空ミサイル：いちばん近い、低すぎない敵機を狙う
+    if (combathold::IsHeld()) return;   // 自機が離陸するまでは、撃たない
     m_samTimer -= dt;
     if (m_samTimer > 0.0f) return;
     Aircraft* best = nullptr;
@@ -271,7 +452,7 @@ void Aircraft::UpdateShip(float dt)
     dir.Normalize();
     dir += Vector3::AxisY;
     dir.Normalize();
-    Missile::Launch(m_position + Vector3(0.0f, SAM_LAUNCH_HEIGHT, 0.0f), dir, m_team, best, this, weapons::Spec(WeaponType::Standard).missile);
+    Missile::Launch(m_position + Vector3(0.0f, shiphull::LAUNCH_HEIGHT, 0.0f), dir, m_team, best, this, weapons::Spec(WeaponType::Standard).missile);
 }
 
 void Aircraft::WarnMissile(const Vector3& missilePos)
@@ -289,10 +470,16 @@ void Aircraft::UpdateAxes()
     m_forward = Vector3::AxisZ; m_rot.Apply(m_forward);
 }
 
-void Aircraft::ApplyInput(const FlightInput& in, float dt)
+void Aircraft::ApplyInput(const FlightInput& input, float dt)
 {
+    FlightInput in = input;
+    if (m_pitchDownLocked) in.pitch = (std::min)(in.pitch, 0.0f);   // 離陸の間は、下（プラス）を受け付けない。上・左右はそのまま
     const float alt = m_position.y;   // 高いほど空気が薄い（推力・舵・失速の速さが変わる）
-    const float turnMul = m_weather.TurnMultiplier() * flightmodel::ControlFactor(m_speed, alt) * flightmodel::ControlMultiplier(alt) * m_upTurn;   // 着氷・失速・薄い空気で、旋回が鈍る
+    float turnMul = m_weather.TurnMultiplier() * flightmodel::ControlFactor(m_speed, alt) * flightmodel::ControlMultiplier(alt) * m_upTurn;   // 着氷・失速・薄い空気で、旋回が鈍る
+    // 浮いた直後は遅いので、そのままでは失速して落ちる。速くなるまで、失速・沈み・上昇で失う速さを弱める
+    const bool lifting = (m_ground == GroundMode::LiftOff);
+    const float fall = lifting ? util::ClampFloat((m_speed - ROTATE_SPEED) / (LIFT_FREE_SPEED - ROTATE_SPEED), 0.0f, 1.0f) * 0.5f : 1.0f;
+    if (lifting) turnMul = (std::max)(turnMul, LIFT_CONTROL_MIN);
     UpdateAxes();
 
     // 小さな回転を3つ作って、順に掛ける（世界空間の軸で表した、機体の軸まわり）
@@ -301,7 +488,7 @@ void Aircraft::ApplyInput(const FlightInput& in, float dt)
     const float speedTurn = SpeedTurnMul(m_speed);                          // 遅いほど小さく曲がれる（作業表 No.45）
     m_lastPull = fabsf(in.pitch) * turnMul * pitchBoost;   // 翼にかかる力の目安（空気の流れのエフェクトの濃さに使う）
     Quaternion pitch, roll, yaw;
-    pitch.SetRotationDeg(m_right, (in.pitch * turnMul * pitchBoost * speedTurn + flightmodel::StallPitch(m_speed, alt)) * PITCH_SPEED * dt);   // 失速中は、機首が勝手に下がる
+    pitch.SetRotationDeg(m_right, (in.pitch * turnMul * pitchBoost * speedTurn + flightmodel::StallPitch(m_speed, alt) * (lifting ? 0.0f : 1.0f)) * PITCH_SPEED * dt);   // 失速中は、機首が勝手に下がる
     roll.SetRotationDeg(m_forward, in.roll * -ROLL_SPEED * turnMul * rollBoost * dt);
     yaw.SetRotationDeg(m_up, in.yaw * YAW_SPEED * turnMul * dt);
     m_rot.Multiply(pitch);     // ← 回転が意図と違う軸のときは、掛ける順を入れ替える
@@ -324,15 +511,15 @@ void Aircraft::ApplyInput(const FlightInput& in, float dt)
         m_speed -= (m_speed - targetSpeed) * AIR_DRAG_K * dt;                 // 空気抵抗：速いほど強く効く。0% でもすぐには止まらず、滑空する
     }
     // 降下で速度を得て、上昇で失う（位置エネルギーと速度の入れ替わり）。滑空の沈みも、速度に変わる
-    m_speed -= m_forward.y * GRAVITY_ACCEL * dt;
-    m_speed += flightmodel::SinkRate(m_speed, alt) * SINK_TO_SPEED * dt;
+    m_speed -= m_forward.y * GRAVITY_ACCEL * fall * dt;
+    m_speed += flightmodel::SinkRate(m_speed, alt) * fall * SINK_TO_SPEED * dt;
     if (in.sharpTurn) m_speed -= SHARP_TURN_BLEED * fabsf(in.pitch) * dt;   // 急旋回：強く引くほど、速度を失う
     m_speed = util::ClampFloat(m_speed, SPEED_MIN, SPEED_MAX);                // 速度の最低は 0。それ以上は保証しない
 
     // 前進（回転後の前方向で）
     UpdateAxes();
     m_position += m_forward * m_speed * dt;
-    m_position.y -= flightmodel::SinkRate(m_speed, alt) * dt;   // 遅いと、揚力が足りず、高度が落ちる（滑空）
+    m_position.y -= flightmodel::SinkRate(m_speed, alt) * (lifting ? 0.0f : 1.0f) * dt;   // 遅いと、揚力が足りず、高度が落ちる（滑空）
 
     // 風で流される（向きは変わらず、位置だけずれる。機首を風上へ向けて補正する必要が出る）
     float wx, wy, wz;
@@ -340,9 +527,30 @@ void Aircraft::ApplyInput(const FlightInput& in, float dt)
     m_position.x += wx * dt;
     m_position.y += wy * dt;
     m_position.z += wz * dt;
+
+    if (lifting) {
+        m_liftTime += dt;
+        m_speed = (std::max)(m_speed, ROTATE_SPEED);
+        if (m_speed >= LIFT_FREE_SPEED || m_liftTime > LIFT_TIME_MAX) m_ground = GroundMode::None;
+    }
+    // 守られている間（離陸・最後の撃破）は Crash が効かない。浮いた直後と合わせて、ここで地面の下へ行かせない
+    //（前は浮いた直後だけだったので、それが終わったあとに下を入れると、地面を通り抜けた）
+    if (lifting || m_protected) {
+        const float floorY = GroundField::Get().HeightAt(m_position.x, m_position.z) + SAFE_FLOOR;
+        if (m_position.y < floorY + SAFE_LEVEL_HEIGHT && m_forward.y < 0.0f) {
+            const float downDeg = asinf((std::min)(1.0f, -m_forward.y)) * 180.0f / 3.14159265f;
+            Quaternion up;
+            up.SetRotationDeg(m_right, -(std::min)(downDeg, SAFE_LEVEL_SPEED * dt));   // マイナスで機首が上がる
+            m_rot.Multiply(up);
+            NormalizeQuat(m_rot);
+            UpdateAxes();
+        }
+        m_position.y = (std::max)(m_position.y, floorY);
+    }
 }
 
 void Aircraft::Render(RenderContext& rc)
 {
     if (m_modelVisible) m_model.Draw(rc);   // 操縦席の視点の自機は描かない（SetModelVisible）
+    if (m_modelVisible && m_hasGear && m_gearOut > 0.0f) m_gearModel.Draw(rc);
 }

@@ -1,6 +1,7 @@
 ﻿#pragma once
 #include <string>
 #include "../Object/Terrain/TerrainType.h"
+#include "../Object/Base/BaseKind.h"
 
 // ミッションの表。天候の「段階ごとの効果表」（WeatherStatus）と同じ考えで、
 // 中身は表（MissionTable.cpp）にまとめ、ここには型と窓口だけを置く。
@@ -24,7 +25,8 @@ enum class EnemyLevel { Easy, Normal, Hard };
 /// ミッションの内容（地形には関係しない部分）
 struct MissionContent
 {
-	const wchar_t* name;     // ミッション名（UI は英語だけ）
+	const wchar_t* name;     // ミッション名（英語）
+	const wchar_t* nameJa;   // ミッション名（日本語）。画面に出すときは missions::Name を使う
 	const wchar_t* brief;    // 一行の説明
 	int enemyCount;          // 敵の数
 	EnemyLevel enemyLevel;   // 敵の強さ
@@ -50,10 +52,12 @@ struct Sortie
 	int index = 0;                             // その種類の中での番号
 	TerrainType terrain = TerrainType::Sea;    // 地形
 	int contentIndex = 0;                      // 出撃時に確定した内容の番号（RandomContent はここで抽選）
+	BaseKind base = BaseKind::Sea;             // 離陸する基地（出撃ごとに抽選。やり直しは同じ基地）
 };
 
 namespace missions
 {
+	const wchar_t* Name(const MissionContent& content);      // ミッション名。いまの言語で
 	int CategoryCount();
 	const wchar_t* CategoryName(MissionCategory category);
 	int Count(MissionCategory category);                     // その種類のミッションの数

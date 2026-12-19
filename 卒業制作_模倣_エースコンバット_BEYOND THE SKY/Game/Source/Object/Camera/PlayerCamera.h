@@ -14,6 +14,10 @@ public:
     bool Start() override;
     void Update() override;
     void SetTarget(Aircraft* target);
+    /// <summary>止める・戻す（演出のカメラ EventCamera が映している間は止める）。戻すと、自機の後ろからすぐ始まる。</summary>
+    void SetPaused(bool paused);
+    /// <summary>次のフレームで、カメラを一気に正しい場所へ置く（機体を遠くへ移したとき）。</summary>
+    void Snap() { m_initialized = false; }
     void Render(RenderContext& rc) override;   // 操縦席の視点のときだけ、操縦席の中（計器盤・ひさし・枠・計器の画面）を描く
     ~PlayerCamera() override;   // 画角を元に戻す（ほかの画面のカメラに、広げた画角を残さない）
 
@@ -28,6 +32,7 @@ private:
     Aircraft* m_target = nullptr;
     Vector3   m_cameraPos = Vector3::Zero;   // 後ろからの視点：機体からのカメラのずれ（操縦席の視点：カメラの位置）
     bool      m_initialized = false;
+    bool      m_paused = false;
 
     View  m_view = View::Chase;
     float m_lookYaw = 0.0f;      // 見回している左右の角度（ラジアン。+ = 右）

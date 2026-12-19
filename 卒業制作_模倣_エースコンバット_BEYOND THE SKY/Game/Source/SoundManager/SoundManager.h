@@ -54,6 +54,12 @@ namespace snd {
 		VoiceAreaWarn,   ///< 司令部：作戦空域の境界に近づいている。
 		VoiceAreaOut,    ///< 司令部：作戦空域を離脱している。直ちに戻れ。
 		VoiceAreaFail,   ///< 司令部：作戦空域を離脱した。作戦は失敗だ。
+		VoiceTowerTaxi,  ///< 管制塔：滑走路への進入を許可する。
+		VoiceTowerClear, ///< 管制塔：離陸を許可する。ここから操縦を渡す。
+		VoiceTowerRotate,///< 管制塔：速度よし。機首を上げろ。
+		VoiceTowerGo,    ///< 管制塔：離陸を確認。
+		VoiceTowerHome,  ///< 管制塔：お帰りなさい（帰還のリザルト）。
+		VoiceLastDown,   ///< 司令部：最後の敵機の撃墜を確認。自動操縦に切り替える。
 		COUNT
 	};
 

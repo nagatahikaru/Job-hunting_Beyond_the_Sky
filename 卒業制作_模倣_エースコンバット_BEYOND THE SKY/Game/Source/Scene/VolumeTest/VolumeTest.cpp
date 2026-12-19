@@ -65,6 +65,15 @@ void VolumeTest::Update()
 				sm.PlaySE(snd::Id::SeCursor);
 			}
 		}
+		else if (m_selected == VolumeUI::TAKEOFF_ROW) {
+			// 出撃の演出：左右で ON ⇔ OFF（保存して、次の出撃から使う）
+			if (m_nav.Fired(MenuRepeat::Right) || m_nav.Fired(MenuRepeat::Left)) {
+				GameSettings& gs = GameSettings::Get();
+				gs.takeoffScene = !gs.takeoffScene;
+				gs.Save();
+				sm.PlaySE(snd::Id::SeCursor);
+			}
+		}
 		else if (m_selected == VolumeUI::RESET_ROW) {
 			// 初期の音量に戻す（言語はそのまま。保存は、B で戻るとき）
 			if (g_pad[0]->IsTrigger(enButtonA)) {

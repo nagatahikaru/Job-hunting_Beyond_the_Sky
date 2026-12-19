@@ -50,9 +50,28 @@ public:
 	/// </summary>
 	float MaxHeightAlong(const Vector3& pos, const Vector3& dir, float distance, float step = 500.0f) const;
 
+	/// <summary>地形の上に置いた四角い物（基地の島・格納庫など）を足す。高さの答えに混ざる。</summary>
+	void AddBox(float minX, float maxX, float minZ, float maxZ, float top) { m_boxes.push_back({ minX, maxX, minZ, maxZ, top }); }
+	/// <summary>足した四角を全部消す。</summary>
+	void ClearBoxes() { m_boxes.clear(); }
+	/// <summary>足した四角だけの高さ（無い所は 0）。</summary>
+	float BoxHeightAt(float x, float z) const;
+
+	/// <summary>
+	/// 基地の区域を決める（中心 (x, z) から half m の四角）。区域の中は、作戦の地形と内陸の床を見ず、
+	/// 足した四角（基地の島と建物）だけで高さを答える。基地は作戦から遠く離れた別の場所にあるため。
+	/// </summary>
+	void SetBaseZone(float x, float z, float half) { m_zoneX = x; m_zoneZ = z; m_zoneHalf = half; }
+	void ClearBaseZone() { m_zoneHalf = 0.0f; }
+	/// <summary>(x, z) が基地の区域の中か。</summary>
+	bool InBaseZone(float x, float z) const { return m_zoneHalf > 0.0f && x > m_zoneX - m_zoneHalf && x < m_zoneX + m_zoneHalf && z > m_zoneZ - m_zoneHalf && z < m_zoneZ + m_zoneHalf; }
+
 private:
+	struct Box { float minX, maxX, minZ, maxZ, top; };
+	std::vector<Box> m_boxes;
 	struct Source { const TerrainHeight* height; float dx, dz; };
 	std::vector<Source> m_sources;   // 登録された高さの表（空なら、海だけ）
 	float m_floor = 0.0f;            // 地面のいちばん低い高さ（ふつうは海面の 0）
 	const void* m_floorOwner = nullptr;
+	float m_zoneX = 0.0f, m_zoneZ = 0.0f, m_zoneHalf = 0.0f;   // 基地の区域（half が 0 なら無い）
 };

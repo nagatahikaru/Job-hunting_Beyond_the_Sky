@@ -48,6 +48,7 @@ public:
 	void MoveCategory(int dir);      // 種類を切り替える
 	void MoveSelection(int dir);     // ミッションを上下に動かす
 	void ToggleDifficulty();         // 難易度を EASY ⇔ HARD に切り替える（X。設定に保存する）
+	void ToggleTakeoff();            // 出撃の演出を ON ⇔ OFF に切り替える（Y。設定に保存する）
 	void Depart();                   // 出撃を決める（Sortie を GameLoop に渡して、戦闘へ）
 	void BackToTitle();              // タイトルへ戻る
 	void FadeOut(float seconds);

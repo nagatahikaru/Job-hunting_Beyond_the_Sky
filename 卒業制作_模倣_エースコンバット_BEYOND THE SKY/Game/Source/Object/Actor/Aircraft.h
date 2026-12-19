@@ -12,12 +12,15 @@
 enum class Team { Ally, Enemy };
 
 class Aircraft;
+class Wreck;
 
 /// 撃墜の記録 1 件（どちらの陣営の機体が、誰に落とされたか）
 struct DownedRecord
 {
     Team team = Team::Enemy;              // 落ちた機体の陣営
     const Aircraft* attacker = nullptr;   // 落とした機体（撃たれずに落ちたら nullptr）。比べるだけに使う
+    const Aircraft* self = nullptr;       // 落ちた機体（もう消えるので、比べるだけに使う）
+    Wreck* wreck = nullptr;               // 落ちた機体の残骸（カメラで追うときに使う）
 };
 
 class Aircraft : public IGameObject
@@ -61,7 +64,33 @@ public:
     int   GetHitCount() const { return m_hitCount; }
     /// <summary>最後に当てられたとき、撃った機体がいた場所。撃った機体が分からないときは false。</summary>
     bool  GetLastHitFrom(Vector3& out) const { out = m_lastHitFrom; return m_hasHitFrom; }
-    void Crash() { m_hp = 0.0f; m_crashed = true; }
+    void Crash() { if (m_protected) return; m_hp = 0.0f; m_crashed = true; }
+    /// <summary>守られている間は、傷も墜落も受けない（離陸と、最後の撃破の演出の間の自機）。</summary>
+    void SetProtected(bool on) { m_protected = on; }
+    bool IsProtected() const { return m_protected; }
+    /// <summary>下向きの操縦（機首下げ）を受け付けないようにする。離陸してから、作戦の空へ移るまで（TakeoffDirector）。</summary>
+    void SetPitchDownLocked(bool on) { m_pitchDownLocked = on; }
+    /// <summary>操縦する人を入れ替える（自機を、自動操縦に渡すとき）。</summary>
+    void SetPilot(std::unique_ptr<IPilot> pilot) { m_pilot = std::move(pilot); }
+
+    // ---- 地上の走りと離陸（TakeoffDirector が使う）----
+    /// <summary>車輪のモデルを用意する（Start の前に呼ぶ。自機だけ）。</summary>
+    void UseGear() { m_hasGear = true; }
+    /// <summary>決められた場所・向きに置く（誘導路を走る演出。毎フレーム呼ぶ）。この間、操縦も天候も見ない。</summary>
+    void SetScripted(const Vector3& pos, const Quaternion& rot, float speed);
+    /// <summary>滑走路の走りを始める（ここからプレイヤーが操縦する）。滑走路は +Z 向き。</summary>
+    /// <param name="centerX">滑走路の真ん中の x。</param>
+    /// <param name="deckY">滑走路の高さ。</param>
+    /// <param name="endZ">滑走路の終わりの z（近づいても浮いていなければ、自動で機首を上げる）。</param>
+    void BeginTakeoffRoll(float centerX, float deckY, float endZ);
+    /// <summary>車輪が地面に付いているか。</summary>
+    bool IsOnGround() const { return m_ground == GroundMode::Scripted || m_ground == GroundMode::Roll; }
+    /// <summary>離陸の途中か（地上にいる間と、浮いてから速くなるまで）。この間は、墜落と失速の警告をしない。</summary>
+    bool IsTakingOff() const { return m_ground != GroundMode::None; }
+    /// <summary>空中の pos へ移す（基地から作戦の空へ）。地上の動きをやめ、車輪をしまった形にする。</summary>
+    void PlaceInAir(const Vector3& pos, const Quaternion& rot, float speed);
+    /// <summary>機首を上げれば浮ける速さ（m/s）。</summary>
+    static float RotateSpeed();
     /// <summary>地面・海にぶつかって落ちたか（撃たれて落ちたときは false）。リザルトの背景を選ぶのに使う。</summary>
     bool IsCrashed() const { return m_crashed; }   // 地面・海に触れた：即、撃墜と同じ扱い（次の Update で爆発して消える）
 
@@ -108,6 +137,29 @@ private:
     void ApplyInput(const FlightInput& in, float dt);
     void UpdateAxes();
     void UpdateShip(float dt);   // 船の動きと、対空ミサイル
+    void BecomeWreck();          // 落ちた：残骸を出して、撃墜の記録を積む
+    void UpdateRoll(const FlightInput& in, float dt);   // 滑走路を走る
+    void UpdateGear(float dt);   // 車輪の出し入れ
+    void ApplyModel();           // 位置と向きを、モデルに渡す
+
+    // 地上・離陸の段階。None がふつうの飛行
+    enum class GroundMode
+    {
+        None,
+        Scripted,   // 演出で走っている（TakeoffDirector が場所を決める）
+        Roll,       // 滑走路をプレイヤーが走らせている
+        LiftOff,    // 浮いた直後（まだ遅いので、失速と沈みを弱める）
+    };
+    GroundMode m_ground = GroundMode::None;
+    float m_deckX = 0.0f, m_deckY = 0.0f, m_deckEndZ = 0.0f;   // 滑走路（BeginTakeoffRoll）
+    float m_nose = 0.0f;         // 地上で機首を上げている角度（度）
+    float m_liftTime = 0.0f;     // 浮いてからの秒
+    bool  m_protected = false;   // 傷も墜落も受けない
+    bool  m_pitchDownLocked = false;   // 下向きの操縦を受け付けない（離陸の間）
+    bool  m_hasGear = false;
+    float m_gearOut = 0.0f;      // 車輪の出ている割合（1 = 出ている、0 = しまった）
+    ModelRender m_gearModel;
+    float m_lastDamage = 0.0f;   // 最後に受けた傷（大きければミサイル。落ち方を選ぶのに使う）
 
     ModelRender m_model;
     bool m_modelVisible = true;   // 機体のモデルを描くか（SetModelVisible で切り替える）

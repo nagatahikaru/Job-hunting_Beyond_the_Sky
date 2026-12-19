@@ -7,18 +7,18 @@
 namespace {
 	// ---- ミッションの内容の表。新しいミッションは、ここに 1 行足すだけ ----
 	const MissionContent CONTENTS[] = {
-		//  名前               説明                           敵  敵の強さ          味方 味方の強さ          日本語の説明                                制限時間（秒）
-		{ L"SCRAMBLE",       L"INTERCEPT A LONE BANDIT",    1, EnemyLevel::Normal, 1, EnemyLevel::Normal, L"近づいてくる敵 1 機を迎え撃つ",             300.0f },
-		{ L"SQUADRON SWEEP", L"DESTROY AN ENEMY FLIGHT",    3, EnemyLevel::Normal, 2, EnemyLevel::Normal, L"敵の編隊 3 機を、味方と一緒に全機落とす",   480.0f },
-		{ L"ACE HUNTER",     L"A LONE ACE. NO WINGMEN",     1, EnemyLevel::Hard,   0, EnemyLevel::Normal, L"よく動く強い敵 1 機と、味方なしで戦う",     420.0f },
+		//  名前（英語・日本語）                  説明                           敵  敵の強さ          味方 味方の強さ          日本語の説明                                制限時間（秒）
+		{ L"SCRAMBLE",       L"緊急発進",   L"INTERCEPT A LONE BANDIT",    1, EnemyLevel::Normal, 1, EnemyLevel::Normal, L"近づいてくる敵 1 機を迎え撃つ",             300.0f },
+		{ L"SQUADRON SWEEP", L"編隊撃滅",   L"DESTROY AN ENEMY FLIGHT",    3, EnemyLevel::Normal, 2, EnemyLevel::Normal, L"敵の編隊 3 機を、味方と一緒に全機落とす",   480.0f },
+		{ L"ACE HUNTER",     L"エース狩り", L"A LONE ACE. NO WINGMEN",     1, EnemyLevel::Hard,   0, EnemyLevel::Normal, L"よく動く強い敵 1 機と、味方なしで戦う",     420.0f },
 		// 対艦戦（作業表 No.42）：敵の艦隊 3 隻（対空ミサイルを撃ってくる）と、護衛の戦闘機 2 機。最後の数字が船の数
-		{ L"FLEET STRIKE",   L"SINK THE ENEMY FLEET",       2, EnemyLevel::Normal, 2, EnemyLevel::Normal, L"敵の艦隊 3 隻と護衛 2 機を、味方と一緒に全部落とす", 540.0f, 3 },
+		{ L"FLEET STRIKE",   L"艦隊攻撃",   L"SINK THE ENEMY FLEET",       2, EnemyLevel::Normal, 2, EnemyLevel::Normal, L"敵の艦隊 3 隻と護衛 2 機を、味方と一緒に全部落とす", 540.0f, 3 },
 	};
 	const int CONTENT_COUNT = static_cast<int>(sizeof(CONTENTS) / sizeof(CONTENTS[0]));
 
 	// チュートリアルの内容。敵は最初は出さない（練習相手は、操作を全部試したあとに Tutorial が出す）
 	const MissionContent TUTORIAL_CONTENT =
-		{ L"TUTORIAL", L"TRY EVERY CONTROL, THEN FIGHT A TRAINEE", 0, EnemyLevel::Easy, 0, EnemyLevel::Easy,
+		{ L"TUTORIAL", L"訓練", L"TRY EVERY CONTROL, THEN FIGHT A TRAINEE", 0, EnemyLevel::Easy, 0, EnemyLevel::Easy,
 		  L"操作を 1 つずつ試してから、撃ってこない練習相手と戦う", 0.0f };   // チュートリアルは時間の制限なし
 
 	// ---- 地形の表 ----
@@ -29,14 +29,16 @@ namespace {
 	int Clamp(int v, int lo, int hi) { return v < lo ? lo : (v > hi ? hi : v); }
 }
 
+const wchar_t* missions::Name(const MissionContent& content) { return lang::T(content.name, content.nameJa); }
+
 int missions::CategoryCount() { return 3; }
 
 const wchar_t* missions::CategoryName(MissionCategory category)
 {
 	switch (category) {
-	case MissionCategory::FixedTerrain:  return L"FIXED";
-	case MissionCategory::RandomContent: return L"RANDOM";
-	default:                             return L"TUTORIAL";
+	case MissionCategory::FixedTerrain:  return lang::T(L"MISSIONS", L"通常任務");
+	case MissionCategory::RandomContent: return lang::T(L"RANDOM", L"遭遇戦");
+	default:                             return lang::T(L"TUTORIAL", L"訓練");
 	}
 }
 
@@ -102,12 +104,12 @@ int missions::ResolveContent(const Mission& mission)
 const wchar_t* missions::TerrainName(TerrainType terrain)
 {
 	switch (terrain) {
-	case TerrainType::Sea:          return L"OCEAN";
-	case TerrainType::Mountain:     return L"MOUNTAINS";
-	case TerrainType::City:         return L"CITY";
-	case TerrainType::MountainCity: return L"MOUNTAIN CITY";
-	case TerrainType::Coast:        return L"COASTLINE";
-	case TerrainType::Inland:       return L"INLAND";
+	case TerrainType::Sea:          return lang::T(L"OCEAN", L"海");
+	case TerrainType::Mountain:     return lang::T(L"MOUNTAINS", L"山岳");
+	case TerrainType::City:         return lang::T(L"CITY", L"市街");
+	case TerrainType::MountainCity: return lang::T(L"MOUNTAIN CITY", L"山あいの町");
+	case TerrainType::Coast:        return lang::T(L"COASTLINE", L"海岸");
+	case TerrainType::Inland:       return lang::T(L"INLAND", L"内陸");
 	}
 	return L"";
 }
@@ -115,9 +117,9 @@ const wchar_t* missions::TerrainName(TerrainType terrain)
 const wchar_t* missions::LevelName(EnemyLevel level)
 {
 	switch (level) {
-	case EnemyLevel::Easy: return L"EASY";
-	case EnemyLevel::Hard: return L"HARD";
-	default:               return L"NORMAL";
+	case EnemyLevel::Easy: return lang::T(L"EASY", L"弱い");
+	case EnemyLevel::Hard: return lang::T(L"HARD", L"強い");
+	default:               return lang::T(L"NORMAL", L"普通");
 	}
 }
 

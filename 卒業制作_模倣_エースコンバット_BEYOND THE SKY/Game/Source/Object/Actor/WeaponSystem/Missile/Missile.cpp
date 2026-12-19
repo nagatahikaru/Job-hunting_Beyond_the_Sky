@@ -2,6 +2,7 @@
 #include "stdafx.h"
 #include "Missile.h"
 #include <vector>
+#include "../../ShipHull.h"
 #include "../../../MathUtil.h"
 #include "../../../PauseFlag.h"
 #include "../../../../Weather/Wind/WindField.h"
@@ -19,7 +20,7 @@ namespace {
     // 船の回避（作業表 No.42）：遠くから撃たれて、回避の時間が十分あれば、よけられる。近くから撃たれると、間に合わずに当たる
     const float EVADE_CHECK_DIST = 1500.0f;  // 船までこの距離に来たときに、よけられたかを決める
     const float EVADE_TIME_NEEDED = 7.0f;    // そのとき船が、この秒数以上回避していれば、よけられる（速さ 1200 m/s なら、約 9.9 km より遠くから撃つと、よけられる）
-    const float MISS_OFFSET = 600.0f;        // よけられたミサイルが落ちる場所（船の中心から、横へ。船体を通り抜けないように）
+
     const int   SPLASH_COUNT = 24;           // 海に落ちたときの水しぶきの粒の数
 
     // 海に落ちたときの水しぶき：白い粒が上に跳ねて、落ちながら消える
@@ -141,7 +142,7 @@ void Missile::Update()
                 toShip.Normalize();
                 Vector3 side(toShip.z, 0.0f, -toShip.x);                  // 飛んでくる向きに直角な、水平の向き
                 if (side.Dot(m_target->GetForward()) > 0.0f) side = side * -1.0f;   // 船尾の側へ
-                Vector3 miss = shipPos + side * MISS_OFFSET;
+                Vector3 miss = shipPos + side * shiphull::EVADE_OFFSET;
                 miss.y = 0.0f;
                 m_dir = miss - m_pos;
                 m_dir.Normalize();
@@ -195,9 +196,18 @@ void Missile::Update()
     m_flame.Update(m_pos, dt);
 
     // ---- 命中判定：敵陣営の機体との距離 ----
+    // 船は大きいので、中心の 1 点ではなく、船体の線で調べる（機関砲と同じ。中心だけだと、船体に深く入ってから爆発する）
+    Vector3 step = m_pos - prevPos;
+    const float stepLen = step.Length();
+    if (stepLen > 0.0f) step.Normalize();
     for (Aircraft* a : Aircraft::GetAll()) {
         if (a->GetTeam() == m_team || a->IsDead()) continue;
-        if (DistanceToSegment(a->GetPosition(), prevPos, m_pos) < m_spec.hitRadius) {
+        float along = 0.0f;
+        const bool hit = a->IsShip()
+            ? shiphull::DistanceTo(prevPos, step, stepLen, a->GetPosition(), a->GetForward(), along) < shiphull::HULL_RADIUS
+            : DistanceToSegment(a->GetPosition(), prevPos, m_pos) < m_spec.hitRadius;
+        if (hit) {
+            if (a->IsShip()) m_pos = prevPos + step * along;   // 爆発は、船体に触れた所で
             a->TakeDamage(m_spec.damage, m_shooter);
             if (ParticleSystem* ps = ParticleSystem::Get()) ps->Explosion(m_pos, 1.0f);   // 命中の爆発
             SoundManager::Get().PlaySE3D(snd::Id::SeHit, m_pos);                          // 命中音

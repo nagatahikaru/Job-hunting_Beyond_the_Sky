@@ -18,6 +18,8 @@ public:
 	void Refresh(MissionCategory category, int top, int selected);
 	/// <summary>難易度の表示を合わせる（右の詳細の下。EASY は緑、HARD は橙）。</summary>
 	void ShowDifficulty(bool easy);
+	/// <summary>出撃の演出の ON・OFF を出す（Y で切り替え）。</summary>
+	void ShowTakeoff(bool on);
 	/// <summary>後ろのステージに掛ける黒い幕の濃さ（0〜1）。ステージを入れ替えるときに暗くする（StagePreview::BackFade）。</summary>
 	void SetBackFade(float amount) { if (m_backFade) m_backFade->color.w = amount; }
 
@@ -46,4 +48,5 @@ private:
 	static const int INFO_ROWS = 5;  // 右の詳細の行数（地形・敵・味方・目的・ベストタイム）
 	ui::UIText* m_info[INFO_ROWS] = {};
 	ui::UIText* m_difficulty = nullptr;          // 「DIFFICULTY : EASY」（X で切り替え）
+	ui::UIText* m_takeoff = nullptr;             // 「出撃の演出：ON」（Y で切り替え）
 };

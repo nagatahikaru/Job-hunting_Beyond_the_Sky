@@ -57,10 +57,11 @@ private:
 	static const int ROW_CONTROLS = 3;    // 操作一覧（A で、下の子の一覧に入れ替わる）
 	static const int ROW_RETRY = 4;       // ミッションをやり直す（もう一度 A で決定）
 	static const int ROW_HOME = 5;        // ミッション選択へ戻る
-	static const int SUB_ROWS = 3;        // 操作一覧の中（子）の行の並び
+	static const int SUB_ROWS = 4;        // 操作一覧の中（子）の行の並び
 	static const int SUB_VIEW = 0;        // 操作の一覧を見る
 	static const int SUB_DAMAGE = 1;      // ダメージの数字の ON・OFF
 	static const int SUB_LANGUAGE = 2;    // 言語（日本語 / English。作業表 No.23）
+	static const int SUB_TAKEOFF = 3;     // 出撃の演出の ON・OFF（次の出撃・やり直しから効く）
 	static const int VOL_ROWS = 4;
 	static constexpr float BAR_LEFT = -250.0f;      // 音量の棒の左端
 	static constexpr float BAR_W = 700.0f;          // 棒の長さ（音量 1 のとき）

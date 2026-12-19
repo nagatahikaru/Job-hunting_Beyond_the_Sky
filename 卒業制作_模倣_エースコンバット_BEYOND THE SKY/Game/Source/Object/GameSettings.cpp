@@ -21,6 +21,7 @@ void GameSettings::Load()
 		if (strcmp(key, "showControlGuide") == 0)       showControlGuide = (value != 0);
 		else if (strcmp(key, "showDamageNumbers") == 0) showDamageNumbers = (value != 0);
 		else if (strcmp(key, "showButtonIcons") == 0)   showButtonIcons = (value != 0);
+		else if (strcmp(key, "takeoffScene") == 0)      takeoffScene = (value != 0);
 		else if (strcmp(key, "specialWeapon") == 0)     specialWeapon = (value >= 1 && value <= 3) ? value : 1;
 		else if (strcmp(key, "difficulty") == 0)        difficulty = (value == DIFFICULTY_EASY) ? DIFFICULTY_EASY : DIFFICULTY_HARD;
 		else if (strcmp(key, "language") == 0)          language = (value == LANGUAGE_EN) ? LANGUAGE_EN : LANGUAGE_JA;
@@ -41,6 +42,7 @@ void GameSettings::Save() const
 	fprintf(fp, "showDamageNumbers=%d\n", showDamageNumbers ? 1 : 0);
 	fprintf(fp, "difficulty=%d\n", difficulty);
 	fprintf(fp, "showButtonIcons=%d\n", showButtonIcons ? 1 : 0);
+	fprintf(fp, "takeoffScene=%d\n", takeoffScene ? 1 : 0);
 	fprintf(fp, "specialWeapon=%d\n", specialWeapon);
 	fprintf(fp, "language=%d\n", language);
 	fprintf(fp, "credits=%d\n", credits);
